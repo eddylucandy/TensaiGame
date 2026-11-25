@@ -40,6 +40,8 @@ public class CartasDB_U
     /// Lista de cartas de la categoría Ciencia.
     /// </summary>
     public List<Carta_U> ciencia;
+    public List<Carta_U> deportes;
+    public List<Carta_U> artes;
 
     // =============================
     // CARTAS ESPECIALES

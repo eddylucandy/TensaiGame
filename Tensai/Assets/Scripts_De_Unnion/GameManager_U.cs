@@ -13,6 +13,7 @@ using UnityEngine;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Random = UnityEngine.Random;
 
 public class GameManager_U : MonoBehaviour
@@ -50,6 +51,13 @@ public class GameManager_U : MonoBehaviour
     [Header("Distribución en Casilla")]
     public float tileSeparationRadius = 0.35f;
 
+    [Header("Puntuación")]
+    [SerializeField, Min(0)] private int puntosAcierto = 10;
+    [SerializeField, Min(0)] private int puntosError = 10;
+    [SerializeField, Min(0)] private int puntosBeneficio = 5;
+    [SerializeField, Min(0)] private int puntosPenalidad = 5;
+    [SerializeField] private TMP_Text textoPuntuacion;
+
     // ============================================
     // SECCIÓN 2: VARIABLES DE JUEGO
     // ============================================
@@ -61,6 +69,7 @@ public class GameManager_U : MonoBehaviour
     private readonly Dictionary<MovePlayer_U, int> turnosSaltados = new();
     private readonly HashSet<MovePlayer_U> repetirTirada = new();
     private readonly Dictionary<MovePlayer_U, List<Carta_U>> inventario = new();
+    private readonly Dictionary<MovePlayer_U, int> puntuaciones = new();
 
     // Posiciones relativas cuando varios jugadores comparten casilla
     private readonly Vector3[] offsets = new Vector3[]
@@ -131,13 +140,17 @@ public class GameManager_U : MonoBehaviour
         {
             if (!turnosSaltados.ContainsKey(p)) turnosSaltados[p] = 0;
             if (!inventario.ContainsKey(p)) inventario[p] = new List<Carta_U>(maxInventario);
+            puntuaciones[p] = 0;
         }
+
+        if (textoPuntuacion != null) textoPuntuacion.text = "Tus puntos  0";
 
         // Dado inicial
         if (dadoUI != null)
         {
+            dadoUI.OnRollStarted = DeshabilitarUsoDeCartas;
             dadoUI.OnRolled = null;
-            dadoUI.BloquearDado(false);
+            dadoUI.BloquearDado(true);
         }
 
         // Cámara
@@ -229,6 +242,11 @@ public class GameManager_U : MonoBehaviour
         StartCoroutine(ResolverTurno(jugador, numero, true));
     }
 
+    void DeshabilitarUsoDeCartas()
+    {
+        if (bonusUI != null) bonusUI.SetUsoHabilitado(false);
+    }
+
     IEnumerator TurnoBot(MovePlayer_U bot)
     {
         // 1) Usar beneficio pendiente (si lo hay) ANTES de tirar
@@ -310,63 +328,79 @@ public class GameManager_U : MonoBehaviour
         yield return new WaitForSeconds(0.25f);
 
         Tile_U tile = peon.GetCurrentTile();
+        int cambio = 0;
+        string motivo = "Casilla neutral";
         if (tile == null)
         {
             Debug.LogWarning("⚠️ No se encontró Tile bajo el peón.");
-            TerminarTurnoORepetir(peon, esHumano);
-            yield break;
+            motivo = "Sin casilla";
         }
-
-        switch (tile.tipo)
+        else
         {
-            case Tile_U.TipoCasilla.Neutral:
-                TerminarTurnoORepetir(peon, esHumano);
-                break;
-
-            case Tile_U.TipoCasilla.Pregunta:
-                {
+            switch (tile.tipo)
+            {
+                case Tile_U.TipoCasilla.Pregunta:
+                    bool respondida = false;
                     bool? resultado = null;
-                    cartaManager.HacerPregunta(tile.categoria, esHumano, ProbAciertoBots(), (bool correcta) => resultado = correcta);
-                    while (resultado == null) yield return null;
-
-                    if (resultado == false)
+                    cartaManager.HacerPregunta(tile.categoria, esHumano, ProbAciertoBots(), correcta =>
                     {
-                        yield return StartCoroutine(peon.Retroceder(pasos));
-                        ArrangeAllTiles();
+                        resultado = correcta;
+                        respondida = true;
+                    });
+                    while (!respondida) yield return null;
+
+                    motivo = "Sin pregunta";
+                    if (resultado.HasValue)
+                    {
+                        motivo = resultado.Value ? "Acierto" : "Error";
+                        cambio = resultado.Value ? puntosAcierto : -puntosError;
+                        if (!resultado.Value)
+                            yield return StartCoroutine(peon.Retroceder(pasos));
                     }
-
-                    TerminarTurnoORepetir(peon, esHumano);
                     break;
-                }
 
-            case Tile_U.TipoCasilla.Beneficio:
-                yield return StartCoroutine(cartaManager.EjecutarBeneficioCasilla(peon, esHumano));
-                TerminarTurnoORepetir(peon, esHumano);
-                break;
+                case Tile_U.TipoCasilla.Beneficio:
+                    cambio = puntosBeneficio;
+                    motivo = "Beneficio";
+                    yield return StartCoroutine(cartaManager.EjecutarBeneficioCasilla(peon, esHumano));
+                    break;
 
-            case Tile_U.TipoCasilla.Penalidad:
-                yield return StartCoroutine(cartaManager.EjecutarPenalidadCasilla(peon, esHumano));
-                TerminarTurnoORepetir(peon, esHumano);
-                break;
+                case Tile_U.TipoCasilla.Penalidad:
+                    cambio = -puntosPenalidad;
+                    motivo = "Penalidad";
+                    yield return StartCoroutine(cartaManager.EjecutarPenalidadCasilla(peon, esHumano));
+                    break;
+            }
         }
+
+        ArrangeAllTiles();
+        RegistrarPuntos(peon, cambio, motivo);
+        TerminarTurnoORepetir(peon);
+    }
+
+    void RegistrarPuntos(MovePlayer_U peon, int cambio, string motivo)
+    {
+        puntuaciones[peon] += cambio;
+        if (textoPuntuacion == null) return;
+
+        string nombre = peon == jugador ? "Tú" : Nombre(peon);
+        string color = cambio > 0 ? "#A9F5BA" : cambio < 0 ? "#FFB1B1" : "#FFFFFF";
+        string variacion = cambio.ToString("+0;-0;0");
+        textoPuntuacion.text = $"Tus puntos  {puntuaciones[jugador]}\n" +
+                               $"<size=80%>{nombre} · {motivo}  <color={color}>{variacion} pts</color></size>";
     }
 
     // ============================================
     // SECCIÓN 6: CONTROL DE TURNO
     // ============================================
 
-    void TerminarTurnoORepetir(MovePlayer_U peon, bool esHumano)
+    void TerminarTurnoORepetir(MovePlayer_U peon)
     {
         if (repetirTirada.Contains(peon))
         {
             repetirTirada.Remove(peon);
             Debug.Log($"🔁 {Nombre(peon)} repite tirada.");
 
-            if (peon == jugador)
-            {
-                dadoUI.OnRolled = OnJugadorTiroDado;
-                dadoUI.BloquearDado(false);
-            }
             turnoEnCurso = false;
             return;
         }

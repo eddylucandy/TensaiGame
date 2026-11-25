@@ -65,6 +65,8 @@ public class DiceController_U : MonoBehaviour
     /// Evento disparado cuando el dado termina de girar (devuelve el número final).
     /// </summary>
     public Action<int> OnRolled;
+    public Action OnRollStarted;
+    public bool EstaBloqueado => dadoBloqueado;
 
     // ============================================
     // SECCIÓN 5: INICIALIZACIÓN
@@ -93,6 +95,7 @@ public class DiceController_U : MonoBehaviour
     {
         isRolling = true;
         if (diceButton != null) diceButton.interactable = false;
+        OnRollStarted?.Invoke();
 
         float elapsed = 0f;
         int numero = minNumber;

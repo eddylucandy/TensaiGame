@@ -38,8 +38,9 @@ public class BonusUI_U : MonoBehaviour
         storageSlots.Add(storageCard2);
         storageSlots.Add(storageCard3);
 
-        foreach (var slot in storageSlots) slot.SetActive(false);
-        if (cardExplaining) cardExplaining.SetActive(false);
+        foreach (var slot in storageSlots)
+            if (slot) slot.SetActive(false);
+        CerrarPanelExplicacion();
 
         if (btnUsarCarta != null)
         {
@@ -61,11 +62,8 @@ public class BonusUI_U : MonoBehaviour
     /// </summary>
     public void SetUsoHabilitado(bool habilitar)
     {
+        if (puedeUsarAhora != habilitar) CerrarPanelExplicacion();
         puedeUsarAhora = habilitar;
-
-        // Si el panel está abierto, refleja el estado en el botón "Usar"
-        if (cardExplaining && cardExplaining.activeSelf && btnUsarCarta != null)
-            btnUsarCarta.interactable = puedeUsarAhora && cartaSeleccionadaIndex >= 0;
     }
 
     /// <summary>
@@ -73,28 +71,29 @@ public class BonusUI_U : MonoBehaviour
     /// </summary>
     public void ActualizarUI(List<Carta_U> cartas)
     {
-        foreach (var slot in storageSlots) slot.SetActive(false);
-
-        if (cardExplaining && cardExplaining.activeSelf && cartaSeleccionadaIndex >= cartas.Count)
-            CerrarPanelExplicacion();
+        CerrarPanelExplicacion();
+        foreach (var slot in storageSlots)
+            if (slot) slot.SetActive(false);
 
         for (int i = 0; i < cartas.Count && i < storageSlots.Count; i++)
         {
             GameObject slot = storageSlots[i];
+            if (!slot) continue;
             slot.SetActive(true);
 
             TextMeshProUGUI txt = slot.GetComponentInChildren<TextMeshProUGUI>();
             if (txt != null)
             {
-                // usa iconos ASCII seguros para evitar warnings de fuentes
-                string tipoIcono = (cartas[i].accion.Contains("Avanza") || cartas[i].accion == "RepiteTurno") ? "[+]" : "[!]";
-                txt.text = $"{tipoIcono} {ObtenerResumenCarta(cartas[i])}";
+                txt.text = $"<b>Beneficio</b>\n{ObtenerResumenCarta(cartas[i])}";
             }
 
             Button boton = slot.GetComponent<Button>() ?? slot.AddComponent<Button>();
             int index = i;
             boton.onClick.RemoveAllListeners();
-            boton.onClick.AddListener(() => MostrarInfoCarta(index, cartas[index]));
+            boton.onClick.AddListener(() =>
+            {
+                if (index < cartas.Count) MostrarInfoCarta(index, cartas[index]);
+            });
 
             var trigger = slot.GetComponent<EventTrigger>();
             if (trigger != null) Destroy(trigger);
@@ -130,13 +129,16 @@ public class BonusUI_U : MonoBehaviour
 
         if (cardExplaining) cardExplaining.SetActive(true);
 
-        string tipoIcono = (carta.accion.Contains("Avanza") || carta.accion == "RepiteTurno") ? "[+]" : "[!]";
         if (cardExplainingText)
-            cardExplainingText.text = $"{tipoIcono} {carta.pregunta}\n\n" +
+            cardExplainingText.text = $"<b>Beneficio</b>\n\n{carta.pregunta}\n\n" +
                                       (puedeUsarAhora ? "Pulsa 'Usar' para activar esta carta." : "Sólo puedes usar cartas al inicio de tu turno, antes de tirar.");
 
-        // Botón usar solo activo si se puede usar ahora
-        if (btnUsarCarta) btnUsarCarta.interactable = puedeUsarAhora;
+        if (btnUsarCarta)
+        {
+            btnUsarCarta.interactable = puedeUsarAhora;
+            btnUsarCarta.gameObject.SetActive(true);
+        }
+        if (btnCerrarPanel) btnCerrarPanel.gameObject.SetActive(true);
     }
 
     private void UsarCartaSeleccionada()
@@ -170,7 +172,8 @@ public class BonusUI_U : MonoBehaviour
     private void CerrarPanelExplicacion()
     {
         if (cardExplaining) cardExplaining.SetActive(false);
+        if (btnUsarCarta) btnUsarCarta.gameObject.SetActive(false);
+        if (btnCerrarPanel) btnCerrarPanel.gameObject.SetActive(false);
         cartaSeleccionadaIndex = -1;
-        // Mantén el estado de puedeUsarAhora como esté (lo controla GameManager)
     }
 }

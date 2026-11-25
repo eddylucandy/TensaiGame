@@ -36,6 +36,7 @@ public class Tile_UEditor : Editor
             EditorGUILayout.HelpBox("La categoría solo aplica cuando el tipo es 'Pregunta'.", MessageType.Info);
         }
 
-        serializedObject.ApplyModifiedProperties();
+        if (serializedObject.ApplyModifiedProperties())
+            ((Tile_U)target).ActualizarColor();
     }
 }

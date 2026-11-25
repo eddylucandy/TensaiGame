@@ -30,9 +30,8 @@ public class CartaUI_U : MonoBehaviour
     public Button boton2;
     public Button boton3;
 
-    [Header("Vista efecto / mensaje")]
-    public TextMeshProUGUI textoTituloEfecto;
-    public TextMeshProUGUI textoDescripcion;
+    [Header("Título de la carta")]
+    public TextMeshProUGUI textoTitulo;
 
     [Header("Botones efecto")]
     public GameObject bloquePenalidad;
@@ -42,9 +41,6 @@ public class CartaUI_U : MonoBehaviour
     public Button btnGuardarBeneficio;
 
     [Header("Colores y tiempos")]
-    public Color colorBeneficio = new Color(0.2f, 0.6f, 0.2f);
-    public Color colorPenalidad = new Color(0.75f, 0.25f, 0.25f);
-    public Color colorNeutral = Color.white;
     public float delayCierreJugador = 1.5f;
     public float delayCierreBot = 1.8f;
     public float delayEfectoAuto = 1.6f;
@@ -54,6 +50,7 @@ public class CartaUI_U : MonoBehaviour
 
     // ---- estado / callbacks ----
     private Carta_U cartaActual;
+    private readonly int[] ordenRespuestas = new int[3];
     private Action<bool> onRespondidaBool;            // preguntas (true=acierta)
     private Action onAceptarPenalidadCB;              // penalidad (Aceptar)
     private Action<bool> onBeneficioDecisionCB;       // beneficio (true=guardar)
@@ -67,8 +64,8 @@ public class CartaUI_U : MonoBehaviour
 
 
     // colores de feedback
-    private readonly Color colOK  = new(0.2f, 0.8f, 0.2f);
-    private readonly Color colBAD = new(0.9f, 0.25f, 0.25f);
+    private readonly Color colOK  = new(0.58f, 0.89f, 0.63f);
+    private readonly Color colBAD = new(1f, 0.58f, 0.57f);
     private readonly Color colCOR = new(1f, 0.9f, 0.2f);
 
     // =================== Inicio ===================
@@ -135,14 +132,9 @@ public class CartaUI_U : MonoBehaviour
 
     void ResetVisual()
     {
-        if (panelFondo) panelFondo.color = colorNeutral;
-
         if (bloqueRespuestas) bloqueRespuestas.SetActive(false);
         if (bloquePenalidad)  bloquePenalidad.SetActive(false);
         if (bloqueBeneficio)  bloqueBeneficio.SetActive(false);
-
-        if (textoTituloEfecto) textoTituloEfecto.text = "";
-        if (textoDescripcion)  textoDescripcion.text  = "";
 
         CachearColores();
         if (boton1 && boton1.targetGraphic) boton1.targetGraphic.color = defaultBtn1;
@@ -175,8 +167,7 @@ public class CartaUI_U : MonoBehaviour
                 btnAceptarPenalidad.targetGraphic.color = defaultBtnPenalAceptar;
         }
 
-        // por defecto, respuestas visibles (solo las ocultamos en beneficios/penalidades)
-        SetRespuestasVisible(true);
+        SetRespuestasVisible(false);
     }
 
     void Abrir()
@@ -198,7 +189,7 @@ public class CartaUI_U : MonoBehaviour
     }
 
     // =================== Preguntas (jugador) ===================
-    public void MostrarCartaJugador(Carta_U carta, Action<bool> callback)
+    public void MostrarCartaJugador(Carta_U carta, Tile_U.Categoria categoria, Action<bool> callback)
     {
         Cerrar(); // asegura estado limpio
         modoActual = Modo.PreguntaHumano;
@@ -206,21 +197,38 @@ public class CartaUI_U : MonoBehaviour
         cartaActual = carta;
         onRespondidaBool = callback;
 
-        ResetVisual();
-        if (bloqueRespuestas) bloqueRespuestas.SetActive(true);
+        PrepararPregunta(carta, categoria);
 
-        if (textoPregunta)   textoPregunta.text   = carta.pregunta;
-        if (textoRespuesta1) textoRespuesta1.text = carta.respuesta1;
-        if (textoRespuesta2) textoRespuesta2.text = carta.respuesta2;
-        if (textoRespuesta3) textoRespuesta3.text = carta.respuesta3;
-
-        // jugador puede pulsar
-        if (boton1) boton1.interactable = true;
-        if (boton2) boton2.interactable = true;
-        if (boton3) boton3.interactable = true;
-
-        SetRespuestasVisible(true);
         Abrir();
+    }
+
+    void PrepararPregunta(Carta_U carta, Tile_U.Categoria categoria)
+    {
+        var respuestas = new[] { carta.respuesta1, carta.respuesta2, carta.respuesta3 };
+        for (int i = 0; i < ordenRespuestas.Length; i++)
+            ordenRespuestas[i] = i + 1;
+
+        for (int i = ordenRespuestas.Length - 1; i > 0; i--)
+        {
+            int otro = UnityEngine.Random.Range(0, i + 1);
+            (ordenRespuestas[i], ordenRespuestas[otro]) = (ordenRespuestas[otro], ordenRespuestas[i]);
+        }
+
+        AplicarTema(Tile_U.NombreCategoria(categoria), carta.pregunta, Tile_U.ColorCategoria(categoria));
+        if (bloqueRespuestas) bloqueRespuestas.SetActive(true);
+        if (textoRespuesta1) textoRespuesta1.text = respuestas[ordenRespuestas[0] - 1];
+        if (textoRespuesta2) textoRespuesta2.text = respuestas[ordenRespuestas[1] - 1];
+        if (textoRespuesta3) textoRespuesta3.text = respuestas[ordenRespuestas[2] - 1];
+        SetRespuestasVisible(true);
+    }
+
+    int PosicionVisibleRespuesta(int respuesta) => Array.IndexOf(ordenRespuestas, respuesta) + 1;
+
+    void AplicarTema(string titulo, string descripcion, Color color)
+    {
+        if (panelFondo) panelFondo.color = color;
+        if (textoTitulo) textoTitulo.text = titulo;
+        if (textoPregunta) textoPregunta.text = descripcion;
     }
 
     void PulsarJugador(int seleccion)
@@ -231,9 +239,10 @@ public class CartaUI_U : MonoBehaviour
         if (boton2) boton2.interactable = false;
         if (boton3) boton3.interactable = false;
 
-        bool correcta = (seleccion == cartaActual.respuestaCorrecta);
+        int posicionCorrecta = PosicionVisibleRespuesta(cartaActual.respuestaCorrecta);
+        bool correcta = seleccion == posicionCorrecta;
         PintarSeleccion(seleccion, correcta);
-        if (!correcta) PintarCorrecta(cartaActual.respuestaCorrecta);
+        if (!correcta) PintarCorrecta(posicionCorrecta);
 
         StartCoroutine(CerrarTras(delayCierreJugador, correcta));
     }
@@ -247,20 +256,14 @@ public class CartaUI_U : MonoBehaviour
     }
 
     // =================== Preguntas (bot – visual) ===================
-    public void MostrarCartaBot(Carta_U carta, int seleccion, bool esCorrecta, Action alCerrar)
+    public void MostrarCartaBot(Carta_U carta, Tile_U.Categoria categoria, int seleccion, bool esCorrecta, Action alCerrar)
     {
         Cerrar();
         modoActual = Modo.PreguntaBot;
 
         cartaActual = carta;
 
-        ResetVisual();
-        if (bloqueRespuestas) bloqueRespuestas.SetActive(true);
-
-        if (textoPregunta)   textoPregunta.text   = carta.pregunta;
-        if (textoRespuesta1) textoRespuesta1.text = carta.respuesta1;
-        if (textoRespuesta2) textoRespuesta2.text = carta.respuesta2;
-        if (textoRespuesta3) textoRespuesta3.text = carta.respuesta3;
+        PrepararPregunta(carta, categoria);
 
         // desactivar inputs para que el jugador no pueda tocar
         if (boton1) boton1.interactable = false;
@@ -268,10 +271,9 @@ public class CartaUI_U : MonoBehaviour
         if (boton3) boton3.interactable = false;
 
         // pintar resultado del bot
-        PintarSeleccion(seleccion, esCorrecta);
-        if (!esCorrecta) PintarCorrecta(carta.respuestaCorrecta);
+        PintarSeleccion(PosicionVisibleRespuesta(seleccion), esCorrecta);
+        if (!esCorrecta) PintarCorrecta(PosicionVisibleRespuesta(carta.respuestaCorrecta));
 
-        SetRespuestasVisible(true);
         Abrir();
 
         StartCoroutine(CerrarBotTras(delayCierreBot, alCerrar));
@@ -290,11 +292,7 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Beneficio;
 
-        ResetVisual();
-        SetRespuestasVisible(false);                 // <- oculta 1/2/3
-        if (panelFondo)        panelFondo.color = colorBeneficio;
-        if (textoTituloEfecto) textoTituloEfecto.text = string.IsNullOrEmpty(titulo) ? "Beneficio" : titulo;
-        if (textoDescripcion)  textoDescripcion.text  = descripcion;
+        AplicarTema(string.IsNullOrEmpty(titulo) ? "Beneficio" : titulo, descripcion, Tile_U.ColorEspecial);
 
         if (bloqueBeneficio)   bloqueBeneficio.SetActive(true);
         Abrir();
@@ -306,11 +304,7 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Penalidad;
 
-        ResetVisual();
-        SetRespuestasVisible(false);                 // <- oculta 1/2/3
-        if (panelFondo)        panelFondo.color = colorPenalidad;
-        if (textoTituloEfecto) textoTituloEfecto.text = string.IsNullOrEmpty(titulo) ? "Penalidad" : titulo;
-        if (textoDescripcion)  textoDescripcion.text  = descripcion;
+        AplicarTema(string.IsNullOrEmpty(titulo) ? "Penalidad" : titulo, descripcion, Tile_U.ColorEspecial);
 
         if (bloquePenalidad)   bloquePenalidad.SetActive(true);
         Abrir();
@@ -323,11 +317,7 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Beneficio;
 
-        ResetVisual();
-        SetRespuestasVisible(false);
-        if (panelFondo)        panelFondo.color = colorBeneficio;
-        if (textoTituloEfecto) textoTituloEfecto.text = "¡Carta de Beneficio!";
-        if (textoDescripcion)  textoDescripcion.text  = carta != null ? carta.pregunta : "";
+        AplicarTema("Beneficio", carta?.pregunta, Tile_U.ColorEspecial);
 
         if (bloqueBeneficio)   bloqueBeneficio.SetActive(true);
 
@@ -344,11 +334,7 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Penalidad;
 
-        ResetVisual();
-        SetRespuestasVisible(false);
-        if (panelFondo)        panelFondo.color = colorPenalidad;
-        if (textoTituloEfecto) textoTituloEfecto.text = "¡Carta de Penalidad!";
-        if (textoDescripcion)  textoDescripcion.text  = carta != null ? carta.pregunta : "";
+        AplicarTema("Penalidad", carta?.pregunta, Tile_U.ColorEspecial);
 
         if (bloquePenalidad)   bloquePenalidad.SetActive(true);
 
@@ -369,17 +355,13 @@ public class CartaUI_U : MonoBehaviour
     void PintarSeleccion(int idx, bool ok)
     {
         Button b = idx == 1 ? boton1 : (idx == 2 ? boton2 : boton3);
-        TextMeshProUGUI t = idx == 1 ? textoRespuesta1 : (idx == 2 ? textoRespuesta2 : textoRespuesta3);
         var c = ok ? colOK : colBAD;
         if (b && b.targetGraphic) b.targetGraphic.color = c;
-        if (t) t.color = c;
     }
 
     void PintarCorrecta(int idx)
     {
         Button b = idx == 1 ? boton1 : (idx == 2 ? boton2 : boton3);
-        TextMeshProUGUI t = idx == 1 ? textoRespuesta1 : (idx == 2 ? textoRespuesta2 : textoRespuesta3);
         if (b && b.targetGraphic) b.targetGraphic.color = colCOR;
-        if (t) t.color = colCOR;
     }
 }

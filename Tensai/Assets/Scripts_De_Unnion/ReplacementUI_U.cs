@@ -52,6 +52,7 @@ public class ReplacementUI_U : MonoBehaviour
     private Carta_U nuevaCartaPendiente; // CAMBIADO: Carta → Carta_U
     private int indiceSeleccionado = -1;
     private System.Action callbackOnComplete;
+    private bool dadoEstabaBloqueado;
 
     // ============================================
     // SECCIÓN 3: INICIALIZACIÓN
@@ -98,12 +99,20 @@ public class ReplacementUI_U : MonoBehaviour
         nuevaCartaPendiente = nuevaCarta;
         callbackOnComplete = onComplete;
 
-        if (!selectionCanvas) return;
+        if (!selectionCanvas)
+        {
+            callbackOnComplete = null;
+            onComplete?.Invoke();
+            return;
+        }
         selectionCanvas.SetActive(true);
 
         // Bloquear el dado mientras el jugador decide
         if (CartaManager_U.instancia && CartaManager_U.instancia.dadoController)
+        {
+            dadoEstabaBloqueado = CartaManager_U.instancia.dadoController.EstaBloqueado;
             CartaManager_U.instancia.dadoController.BloquearDado(true);
+        }
 
         // Mostrar descripción de la nueva carta
         string icono = nuevaCarta.accion.Contains("Avanza") || nuevaCarta.accion == "RepiteTurno" ? "✨" : "⚡";
@@ -201,7 +210,7 @@ public class ReplacementUI_U : MonoBehaviour
         indiceSeleccionado = -1;
 
         if (CartaManager_U.instancia && CartaManager_U.instancia.dadoController)
-            CartaManager_U.instancia.dadoController.BloquearDado(false);
+            CartaManager_U.instancia.dadoController.BloquearDado(dadoEstabaBloqueado);
 
         callbackOnComplete?.Invoke();
         callbackOnComplete = null;

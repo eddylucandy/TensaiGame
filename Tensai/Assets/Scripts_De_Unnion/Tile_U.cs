@@ -13,6 +13,7 @@ using UnityEngine;
 /// - MovePlayer detecta el tipo/categoría al caer en ella.
 /// - CartaManager maneja el comportamiento según el tipo.
 /// </summary>
+[ExecuteAlways]
 public class Tile_U : MonoBehaviour
 {
     // ============================================
@@ -65,7 +66,9 @@ public class Tile_U : MonoBehaviour
         /// <summary>
         /// Preguntas de ciencia: física, biología, tecnología.
         /// </summary>
-        Ciencia
+        Ciencia,
+        Deportes,
+        Artes
     }
 
     // ============================================
@@ -79,6 +82,44 @@ public class Tile_U : MonoBehaviour
     [Header("Solo si es Pregunta")]
     [Tooltip("Categoría de pregunta asociada (solo válida si tipo = Pregunta).")]
     public Categoria categoria = Categoria.Historia;
+
+    private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+    private static readonly int LegacyColor = Shader.PropertyToID("_Color");
+    private static MaterialPropertyBlock coloresCasilla;
+
+    public static Color ColorEspecial => new Color32(144, 153, 165, 255);
+
+    public static Color ColorCategoria(Categoria categoria) => categoria switch
+    {
+        Categoria.Geografia => new Color32(228, 100, 105, 255),
+        Categoria.Historia => new Color32(241, 200, 71, 255),
+        Categoria.Deportes => new Color32(98, 144, 240, 255),
+        Categoria.Artes => new Color32(176, 125, 215, 255),
+        Categoria.Ciencia => new Color32(70, 196, 200, 255),
+        _ => ColorEspecial
+    };
+
+    public static string NombreCategoria(Categoria categoria) =>
+        categoria == Categoria.Geografia ? "Geografía" : categoria.ToString();
+
+    private void OnEnable() => ActualizarColor();
+
+    public void ActualizarColor()
+    {
+        if (!TryGetComponent(out Renderer renderer)) return;
+
+        Color color = tipo switch
+        {
+            TipoCasilla.Pregunta => ColorCategoria(categoria),
+            TipoCasilla.Neutral => new Color32(65, 171, 99, 255),
+            _ => ColorEspecial
+        };
+        coloresCasilla ??= new MaterialPropertyBlock();
+        renderer.GetPropertyBlock(coloresCasilla);
+        coloresCasilla.SetColor(BaseColor, color);
+        coloresCasilla.SetColor(LegacyColor, color);
+        renderer.SetPropertyBlock(coloresCasilla);
+    }
 
     // ============================================
     // SECCIÓN 3: UTILIDAD / FUNCIONAMIENTO
@@ -95,7 +136,7 @@ public class Tile_U : MonoBehaviour
     public string ObtenerDescripcion()
     {
         if (tipo == TipoCasilla.Pregunta)
-            return $"Pregunta de {categoria}";
+            return $"Pregunta de {NombreCategoria(categoria)}";
         return tipo.ToString();
     }
 }

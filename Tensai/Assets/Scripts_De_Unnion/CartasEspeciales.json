@@ -3,85 +3,85 @@
         {
         "benefits": [
             {
-            "pregunta": "¡Beneficio! Avanzas 1 casilla extra",
+            "pregunta": "Avanzas 1 casilla extra",
             "accion": "Avanza1"
             },
             {
-            "pregunta": "¡Beneficio! Avanzas 2 casillas extra",
+            "pregunta": "Avanzas 2 casillas extra",
             "accion": "Avanza2"
             },
             {
-            "pregunta": "¡Beneficio! Repites tu turno",
+            "pregunta": "Repites tu turno",
             "accion": "RepiteTurno"
             },
             {
-            "pregunta": "¡Beneficio! Intercambias posición con otro jugador",
+            "pregunta": "Intercambias posición con otro jugador",
             "accion": "Intercambia"
             },
             {
-            "pregunta": "¡Beneficio! Avanzas 3 casillas extra",
+            "pregunta": "Avanzas 3 casillas extra",
             "accion": "Avanza3"
             },
             {
-            "pregunta": "¡Beneficio! Inmune a penalidades por 1 turno",
+            "pregunta": "Inmune a penalidades por 1 turno",
             "accion": "Inmunidad"
             },
             {
-            "pregunta": "¡Beneficio! Doble dado en próximo turno",
+            "pregunta": "Doble dado en próximo turno",
             "accion": "DobleDado"
             },
             {
-            "pregunta": "¡Beneficio! Teletransporte a casilla aleatoria adelante",
+            "pregunta": "Teletransporte a casilla aleatoria adelante",
             "accion": "TeletransporteAdelante"
             },
             {
-            "pregunta": "¡Beneficio! Eliges el resultado del próximo dado",
+            "pregunta": "Eliges el resultado del próximo dado",
             "accion": "ElegirDado"
             },
             {
-            "pregunta": "¡Beneficio! Robas una carta especial de otro jugador",
+            "pregunta": "Robas una carta especial de otro jugador",
             "accion": "RobarCarta"
             }
         ],
         "penalty": [
             {
-            "pregunta": "¡Penalidad! Retrocedes 1 casilla",
+            "pregunta": "Retrocedes 1 casilla",
             "accion": "Retrocede1"
             },
             {
-            "pregunta": "¡Penalidad! Retrocedes 2 casillas",
+            "pregunta": "Retrocedes 2 casillas",
             "accion": "Retrocede2"
             },
             {
-            "pregunta": "¡Penalidad! Retrocedes 3 casillas",
+            "pregunta": "Retrocedes 3 casillas",
             "accion": "Retrocede3"
             },
             {
-            "pregunta": "¡Penalidad! Pierdes el siguiente turno",
+            "pregunta": "Pierdes el siguiente turno",
             "accion": "PierdeTurno"
             },
             {
-            "pregunta": "¡Penalidad! Regresas a la casilla de salida",
+            "pregunta": "Regresas a la casilla de salida",
             "accion": "IrSalida"
             },
             {
-            "pregunta": "¡Penalidad! Intercambias posición con el último jugador",
+            "pregunta": "Intercambias posición con el último jugador",
             "accion": "IntercambiaUltimo"
             },
             {
-            "pregunta": "¡Penalidad! Pierdes todas tus cartas especiales",
+            "pregunta": "Pierdes todas tus cartas especiales",
             "accion": "PerderCartas"
             },
             {
-            "pregunta": "¡Penalidad! Dados bloqueados por 2 turnos",
+            "pregunta": "Dados bloqueados por 2 turnos",
             "accion": "BloquearDados"
             },
             {
-            "pregunta": "¡Penalidad! Teletransporte a casilla aleatoria atrás",
+            "pregunta": "Teletransporte a casilla aleatoria atrás",
             "accion": "TeletransporteAtras"
             },
             {
-            "pregunta": "¡Penalidad! Solo puedes moverte 1 casilla por 3 turnos",
+            "pregunta": "Solo puedes moverte 1 casilla por 3 turnos",
             "accion": "MovimientoLimitado"
             }
         ]

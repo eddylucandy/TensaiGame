@@ -73,6 +73,7 @@ public class MovePlayer_U : MonoBehaviour
 
         if (isMoving || tiles.Length == 0 || cantidad <= 0) yield break;
 
+        bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
 
         for (int i = 0; i < cantidad; i++)
@@ -81,7 +82,7 @@ public class MovePlayer_U : MonoBehaviour
             yield return JumpTo(tiles[currentIndex].position);
         }
 
-        if (dado != null) dado.BloquearDado(false);
+        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
     // --------------------------
@@ -91,6 +92,7 @@ public class MovePlayer_U : MonoBehaviour
     {
         if (isMoving || tiles.Length == 0 || pasos <= 0) yield break;
 
+        bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
 
         for (int i = 0; i < pasos; i++)
@@ -99,7 +101,7 @@ public class MovePlayer_U : MonoBehaviour
             yield return JumpTo(tiles[currentIndex].position);
         }
 
-        if (dado != null) dado.BloquearDado(false);
+        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
     // --------------------------
@@ -109,13 +111,14 @@ public class MovePlayer_U : MonoBehaviour
     {
         if (isMoving || tiles.Length == 0) yield break;
 
+        bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
 
         int destino = Mathf.Clamp(indiceCasilla, 0, tiles.Length - 1);
         currentIndex = destino;
         yield return JumpTo(tiles[currentIndex].position);
 
-        if (dado != null) dado.BloquearDado(false);
+        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
     public void TeleportAIndiceSeguro(int indice)

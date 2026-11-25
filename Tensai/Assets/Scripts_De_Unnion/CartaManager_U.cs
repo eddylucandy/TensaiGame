@@ -25,12 +25,8 @@ public class CartaManager_U : MonoBehaviour
     [Header("UI Trivia")]
     public CartaUI_U cartaUI;
 
-    private List<Carta_U> historia = new();
-    private List<Carta_U> geografia = new();
-    private List<Carta_U> ciencia   = new();
-
-    // barajas para evitar repeticiones hasta agotar
-    private readonly Dictionary<Tile_U.Categoria, List<Carta_U>> baraja = new();
+    private readonly Dictionary<Tile_U.Categoria, List<Carta_U>> preguntas = new();
+    private readonly Dictionary<Tile_U.Categoria, List<Carta_U>> barajas = new();
 
     // =========================
     // 2) Especiales (JSON)
@@ -72,7 +68,6 @@ public class CartaManager_U : MonoBehaviour
         if (gameManager == null) gameManager = FindObjectOfType<GameManager_U>();
         CargarCartasTriviaDesdeJSON();
         CargarCartasEspecialesDesdeJSON();
-        InicializarBarajas();
     }
 
     void Start()
@@ -105,11 +100,11 @@ public class CartaManager_U : MonoBehaviour
                 return;
             }
 
-            historia  = db.historia  != null ? new List<Carta_U>(db.historia)  : new();
-            geografia = db.geografia != null ? new List<Carta_U>(db.geografia) : new();
-            ciencia   = db.ciencia   != null ? new List<Carta_U>(db.ciencia)   : new();
-
-            Debug.Log($"✅ Trivia: H={historia.Count} G={geografia.Count} C={ciencia.Count}");
+            preguntas[Tile_U.Categoria.Historia] = db.historia ?? new();
+            preguntas[Tile_U.Categoria.Geografia] = db.geografia ?? new();
+            preguntas[Tile_U.Categoria.Ciencia] = db.ciencia ?? new();
+            preguntas[Tile_U.Categoria.Deportes] = db.deportes ?? new();
+            preguntas[Tile_U.Categoria.Artes] = db.artes ?? new();
         }
         catch (Exception e)
         {
@@ -146,64 +141,47 @@ public class CartaManager_U : MonoBehaviour
         }
     }
 
-    void InicializarBarajas()
-    {
-        baraja.Clear();
-        baraja[Tile_U.Categoria.Historia]  = new List<Carta_U>(historia);
-        baraja[Tile_U.Categoria.Geografia] = new List<Carta_U>(geografia);
-        baraja[Tile_U.Categoria.Ciencia]   = new List<Carta_U>(ciencia);
-    }
-
     // =========================
     // 6) Trivia
     // =========================
     Carta_U SacarCarta(Tile_U.Categoria cat)
     {
-        if (!baraja.ContainsKey(cat)) baraja[cat] = new();
+        if (!preguntas.TryGetValue(cat, out var cartas) || cartas.Count == 0) return null;
+        if (!barajas.TryGetValue(cat, out var baraja))
+            barajas[cat] = baraja = new List<Carta_U>();
+        if (baraja.Count == 0)
+            baraja.AddRange(cartas);
 
-        if (baraja[cat].Count == 0)
-        {
-            switch (cat)
-            {
-                case Tile_U.Categoria.Historia:  baraja[cat].AddRange(historia);  break;
-                case Tile_U.Categoria.Geografia: baraja[cat].AddRange(geografia); break;
-                case Tile_U.Categoria.Ciencia:   baraja[cat].AddRange(ciencia);   break;
-            }
-        }
-
-        if (baraja[cat].Count == 0) return null;
-
-        int idx = UnityEngine.Random.Range(0, baraja[cat].Count);
-        var carta = baraja[cat][idx];
-        baraja[cat].RemoveAt(idx);
+        int idx = UnityEngine.Random.Range(0, baraja.Count);
+        var carta = baraja[idx];
+        baraja.RemoveAt(idx);
         return carta;
     }
 
-    public void HacerPregunta(Tile_U.Categoria categoria, bool esHumano, float probAciertoBot, Action<bool> onRespondida)
+    public void HacerPregunta(Tile_U.Categoria categoria, bool esHumano, float probAciertoBot, Action<bool?> onRespondida)
     {
         var carta = SacarCarta(categoria);
         if (carta == null)
         {
-            onRespondida?.Invoke(true);
+            onRespondida?.Invoke(null);
             return;
         }
 
         if (cartaUI == null)
         {
-            bool correctSim = esHumano || UnityEngine.Random.value < probAciertoBot;
-            onRespondida?.Invoke(correctSim);
+            onRespondida?.Invoke(esHumano ? null : UnityEngine.Random.value < probAciertoBot);
             return;
         }
 
         if (esHumano)
         {
-            cartaUI.MostrarCartaJugador(carta, onRespondida);
+            cartaUI.MostrarCartaJugador(carta, categoria, correcta => onRespondida?.Invoke(correcta));
         }
         else
         {
             bool correcta  = UnityEngine.Random.value < probAciertoBot;
             int  seleccion = correcta ? carta.respuestaCorrecta : OpcionAleatoriaDistintaDe(carta.respuestaCorrecta);
-            cartaUI.MostrarCartaBot(carta, seleccion, correcta, () => onRespondida?.Invoke(correcta));
+            cartaUI.MostrarCartaBot(carta, categoria, seleccion, correcta, () => onRespondida?.Invoke(correcta));
         }
     }
 
@@ -261,26 +239,38 @@ public class CartaManager_U : MonoBehaviour
         var carta = ObtenerCartaBeneficioAleatoria();
         if (carta == null) yield break;
 
-        if (esHumano || cartaUI == null)
+        if (esHumano)
         {
-            bool decidido = false;
-            cartaUI?.MostrarBeneficio(
-                "¡Carta de Beneficio!",
-                carta.pregunta,
-                guardar =>
-                {
-                    if (guardar) IntentarAgregarCarta(carta); // -> va al storage del jugador
-                    else         EjecutarBeneficio(carta, pj); // -> efecto inmediato
-                    decidido = true;
-                });
+            if (cartaUI == null) yield break;
 
-            while (!decidido) yield return null;
+            bool? guardar = null;
+            cartaUI.MostrarBeneficio(
+                "Beneficio",
+                carta.pregunta,
+                decision => guardar = decision);
+
+            while (!guardar.HasValue) yield return null;
+
+            if (guardar.Value)
+            {
+                bool completado = false;
+                IntentarAgregarCarta(carta, () => completado = true);
+                while (!completado) yield return null;
+            }
+            else
+            {
+                yield return EjecutarBeneficioAplicando(pj, carta);
+            }
         }
         else
         {
             // BOT: visualizar “Guardar” en amarillo y auto-cerrar
-            cartaUI?.MostrarBeneficioBotAutoGuardar(carta, botSpecialDelay, () => { });
-            yield return new WaitForSeconds(botSpecialDelay);
+            if (cartaUI != null)
+            {
+                bool cerrado = false;
+                cartaUI.MostrarBeneficioBotAutoGuardar(carta, botSpecialDelay, () => cerrado = true);
+                while (!cerrado) yield return null;
+            }
 
             // En lugar de storage del jugador, lo guardamos para ESTE bot
             if (gameManager != null)
@@ -306,13 +296,9 @@ public class CartaManager_U : MonoBehaviour
         {
             bool acepto = false;
             cartaUI.MostrarPenalidad(
-                "¡Carta de Penalidad!",
+                "Penalidad",
                 carta.pregunta,
-                () =>
-                {
-                    acepto = true;
-                    instancia.StartCoroutine(instancia.EjecutarPenalidadAplicando(pj, carta, () => { }));
-                });
+                () => acepto = true);
 
             while (!acepto) yield return null;
         }
@@ -322,8 +308,8 @@ public class CartaManager_U : MonoBehaviour
             bool fin = false;
             cartaUI.MostrarPenalidadBotAutoAceptar(carta, botSpecialDelay, () => fin = true);
             while (!fin) yield return null;
-            yield return StartCoroutine(EjecutarPenalidadAplicando(pj, carta));
         }
+        yield return StartCoroutine(EjecutarPenalidadAplicando(pj, carta));
     }
 
     // =========================
@@ -406,34 +392,35 @@ public class CartaManager_U : MonoBehaviour
     // =========================
     // 9) Inventario
     // =========================
-// Antes:
-// public void IntentarAgregarCarta(Carta_U nuevaCarta)
-
-public bool IntentarAgregarCarta(Carta_U nuevaCarta)
-{
-    if (nuevaCarta == null) return false;
-
-    // hay espacio: guardo y devuelvo true
-    if (storage.Count < maxStorage)
+    public bool IntentarAgregarCarta(Carta_U nuevaCarta, Action alCompletar = null)
     {
-        storage.Add(nuevaCarta);
-        ActualizarUIStorage();
-        Debug.Log($"💾 Carta guardada: {nuevaCarta.accion}");
-        return true;
+        if (nuevaCarta == null)
+        {
+            alCompletar?.Invoke();
+            return false;
+        }
+
+        if (storage.Count < maxStorage)
+        {
+            storage.Add(nuevaCarta);
+            ActualizarUIStorage();
+            Debug.Log($"💾 Carta guardada: {nuevaCarta.accion}");
+            alCompletar?.Invoke();
+            return true;
+        }
+
+        if (replacementUI != null)
+        {
+            replacementUI.MostrarPanelReemplazo(storage, nuevaCarta, alCompletar);
+        }
+        else
+        {
+            Debug.LogWarning("⚠️ Inventario lleno y no hay UI de reemplazo");
+            alCompletar?.Invoke();
+        }
+
+        return false;
     }
-
-    // inventario lleno: si tienes UI de reemplazo, la muestras (aquí no sabes aún si se guardará)
-    if (replacementUI != null)
-    {
-        replacementUI.MostrarPanelReemplazo(storage, nuevaCarta);
-        return false; // de momento no se ha guardado
-    }
-
-    // inventario lleno sin UI
-    Debug.LogWarning("⚠️ Inventario lleno y no hay UI de reemplazo");
-    return false;
-}
-
 
     public void ReemplazarCartaEnStorage(int index, Carta_U nuevaCarta)
     {

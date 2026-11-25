@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 31321ba15b8f8eb4c954353edc038b1d, type: 2}
+  - {fileID: 2100000, guid: 65bcbcac297d7c94f83fafde86b1898f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -118,10 +118,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 8030578171304121352}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f444ff362c83d09449ecab779f305d09, type: 3}
+  m_Script: {fileID: 11500000, guid: 55c44de8f43c44b33b3369dbac0bace5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  categoria:
-  - Historia
-  - "Geograf\xEDa"
-  - Ciencia
+  tipo: 1
+  categoria: 0

@@ -1,0 +1,5088 @@
+{
+  "nome": "Tensai · Angola",
+  "sentido": "horário",
+  "partida": 1,
+  "sistemaDeCoordenadas": {
+    "Blender": "X leste, Y norte, Z altura",
+    "Unity": "X leste, Y altura, Z norte"
+  },
+  "pontos": {
+    "acerto": 10,
+    "erro": -10,
+    "beneficio": 5,
+    "penalidade": -5
+  },
+  "casas": [
+    {
+      "numero": 1,
+      "indiceUnity": 0,
+      "seguinte": 2,
+      "anterior": 84,
+      "tipo": "Neutral",
+      "tipoId": 1,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Partida",
+      "nome": "Partida",
+      "cor": "#41ab63",
+      "provinciaProxima": "Luanda",
+      "centroBlender": [
+        -3.707,
+        2.744,
+        0.463
+      ],
+      "centroUnity": [
+        -3.707,
+        0.463,
+        2.744
+      ],
+      "raioFicha": 0.2566,
+      "contornoBlenderXY": [
+        [
+          -3.257,
+          2.96
+        ],
+        [
+          -3.384,
+          2.822
+        ],
+        [
+          -3.417,
+          2.724
+        ],
+        [
+          -3.268,
+          2.455
+        ],
+        [
+          -3.801,
+          2.21
+        ],
+        [
+          -3.899,
+          2.377
+        ],
+        [
+          -3.988,
+          2.622
+        ],
+        [
+          -3.997,
+          2.748
+        ],
+        [
+          -3.946,
+          3.002
+        ],
+        [
+          -3.888,
+          3.114
+        ],
+        [
+          -3.745,
+          3.275
+        ]
+      ]
+    },
+    {
+      "numero": 2,
+      "indiceUnity": 1,
+      "seguinte": 3,
+      "anterior": 1,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Bengo",
+      "centroBlender": [
+        -3.213,
+        3.509,
+        0.463
+      ],
+      "centroUnity": [
+        -3.213,
+        0.463,
+        3.509
+      ],
+      "raioFicha": 0.2598,
+      "contornoBlenderXY": [
+        [
+          -3.705,
+          3.32
+        ],
+        [
+          -3.515,
+          3.538
+        ],
+        [
+          -3.521,
+          3.591
+        ],
+        [
+          -3.636,
+          3.815
+        ],
+        [
+          -3.095,
+          4.045
+        ],
+        [
+          -2.958,
+          3.758
+        ],
+        [
+          -2.885,
+          3.265
+        ],
+        [
+          -3.088,
+          3.139
+        ],
+        [
+          -3.215,
+          3.004
+        ]
+      ]
+    },
+    {
+      "numero": 3,
+      "indiceUnity": 2,
+      "seguinte": 4,
+      "anterior": 2,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -3.587,
+        4.387,
+        0.463
+      ],
+      "centroUnity": [
+        -3.587,
+        0.463,
+        4.387
+      ],
+      "raioFicha": 0.2605,
+      "contornoBlenderXY": [
+        [
+          -3.536,
+          4.887
+        ],
+        [
+          -3.287,
+          4.444
+        ],
+        [
+          -3.121,
+          4.099
+        ],
+        [
+          -3.664,
+          3.868
+        ],
+        [
+          -4.074,
+          4.667
+        ]
+      ]
+    },
+    {
+      "numero": 4,
+      "indiceUnity": 3,
+      "seguinte": 5,
+      "anterior": 3,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -3.945,
+        5.264,
+        0.463
+      ],
+      "centroUnity": [
+        -3.945,
+        0.463,
+        5.264
+      ],
+      "raioFicha": 0.2593,
+      "contornoBlenderXY": [
+        [
+          -3.876,
+          5.823
+        ],
+        [
+          -3.704,
+          5.613
+        ],
+        [
+          -3.619,
+          5.039
+        ],
+        [
+          -3.566,
+          4.94
+        ],
+        [
+          -4.102,
+          4.72
+        ],
+        [
+          -4.166,
+          4.846
+        ],
+        [
+          -4.254,
+          5.362
+        ],
+        [
+          -4.372,
+          5.513
+        ]
+      ]
+    },
+    {
+      "numero": 5,
+      "indiceUnity": 4,
+      "seguinte": 6,
+      "anterior": 4,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -4.442,
+        6.056,
+        0.463
+      ],
+      "centroUnity": [
+        -4.442,
+        0.463,
+        6.056
+      ],
+      "raioFicha": 0.2606,
+      "contornoBlenderXY": [
+        [
+          -4.963,
+          6.321
+        ],
+        [
+          -4.411,
+          6.529
+        ],
+        [
+          -4.289,
+          6.326
+        ],
+        [
+          -3.915,
+          5.87
+        ],
+        [
+          -4.41,
+          5.559
+        ],
+        [
+          -4.736,
+          5.956
+        ]
+      ]
+    },
+    {
+      "numero": 6,
+      "indiceUnity": 5,
+      "seguinte": 7,
+      "anterior": 5,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -4.767,
+        6.92,
+        0.463
+      ],
+      "centroUnity": [
+        -4.767,
+        0.463,
+        6.92
+      ],
+      "raioFicha": 0.2619,
+      "contornoBlenderXY": [
+        [
+          -4.549,
+          7.407
+        ],
+        [
+          -4.322,
+          7.373
+        ],
+        [
+          -4.146,
+          7.044
+        ],
+        [
+          -4.44,
+          6.953
+        ],
+        [
+          -4.458,
+          6.938
+        ],
+        [
+          -4.487,
+          6.669
+        ],
+        [
+          -4.442,
+          6.582
+        ],
+        [
+          -4.987,
+          6.376
+        ],
+        [
+          -5.065,
+          6.597
+        ],
+        [
+          -5.057,
+          6.969
+        ],
+        [
+          -5.212,
+          7.125
+        ]
+      ]
+    },
+    {
+      "numero": 7,
+      "indiceUnity": 6,
+      "seguinte": 8,
+      "anterior": 6,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -5.075,
+        7.642,
+        0.463
+      ],
+      "centroUnity": [
+        -5.075,
+        0.463,
+        7.642
+      ],
+      "raioFicha": 0.2586,
+      "contornoBlenderXY": [
+        [
+          -4.811,
+          8.139
+        ],
+        [
+          -4.695,
+          7.938
+        ],
+        [
+          -4.794,
+          7.791
+        ],
+        [
+          -4.771,
+          7.515
+        ],
+        [
+          -4.707,
+          7.438
+        ],
+        [
+          -4.662,
+          7.424
+        ],
+        [
+          -5.239,
+          7.178
+        ],
+        [
+          -5.328,
+          7.354
+        ],
+        [
+          -5.373,
+          7.708
+        ],
+        [
+          -5.357,
+          7.914
+        ],
+        [
+          -5.4,
+          8.009
+        ]
+      ]
+    },
+    {
+      "numero": 8,
+      "indiceUnity": 7,
+      "seguinte": 9,
+      "anterior": 7,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -5.272,
+        8.538,
+        0.463
+      ],
+      "centroUnity": [
+        -5.272,
+        0.463,
+        8.538
+      ],
+      "raioFicha": 0.2482,
+      "contornoBlenderXY": [
+        [
+          -4.822,
+          8.793
+        ],
+        [
+          -4.942,
+          8.688
+        ],
+        [
+          -4.985,
+          8.588
+        ],
+        [
+          -4.964,
+          8.403
+        ],
+        [
+          -4.843,
+          8.194
+        ],
+        [
+          -5.428,
+          8.064
+        ],
+        [
+          -5.533,
+          8.27
+        ],
+        [
+          -5.557,
+          8.694
+        ],
+        [
+          -5.479,
+          8.93
+        ],
+        [
+          -5.366,
+          9.068
+        ]
+      ]
+    },
+    {
+      "numero": 9,
+      "indiceUnity": 8,
+      "seguinte": 10,
+      "anterior": 8,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -4.857,
+        9.359,
+        0.463
+      ],
+      "centroUnity": [
+        -4.857,
+        0.463,
+        9.359
+      ],
+      "raioFicha": 0.2566,
+      "contornoBlenderXY": [
+        [
+          -4.291,
+          9.318
+        ],
+        [
+          -4.397,
+          9.246
+        ],
+        [
+          -4.46,
+          9.142
+        ],
+        [
+          -4.612,
+          9.155
+        ],
+        [
+          -4.694,
+          9.119
+        ],
+        [
+          -4.761,
+          8.846
+        ],
+        [
+          -4.774,
+          8.835
+        ],
+        [
+          -5.327,
+          9.115
+        ],
+        [
+          -5.3,
+          9.151
+        ],
+        [
+          -5.209,
+          9.395
+        ],
+        [
+          -5.027,
+          9.596
+        ],
+        [
+          -4.913,
+          9.665
+        ],
+        [
+          -4.722,
+          9.726
+        ],
+        [
+          -4.629,
+          9.788
+        ]
+      ]
+    },
+    {
+      "numero": 10,
+      "indiceUnity": 9,
+      "seguinte": 11,
+      "anterior": 9,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -4.101,
+        9.902,
+        0.463
+      ],
+      "centroUnity": [
+        -4.101,
+        0.463,
+        9.902
+      ],
+      "raioFicha": 0.2578,
+      "contornoBlenderXY": [
+        [
+          -3.743,
+          9.705
+        ],
+        [
+          -3.817,
+          9.73
+        ],
+        [
+          -3.905,
+          9.689
+        ],
+        [
+          -4.09,
+          9.447
+        ],
+        [
+          -4.24,
+          9.35
+        ],
+        [
+          -4.579,
+          9.821
+        ],
+        [
+          -4.488,
+          9.883
+        ],
+        [
+          -4.281,
+          10.134
+        ],
+        [
+          -4.167,
+          10.215
+        ],
+        [
+          -3.896,
+          10.305
+        ],
+        [
+          -3.757,
+          10.307
+        ],
+        [
+          -3.603,
+          10.262
+        ]
+      ]
+    },
+    {
+      "numero": 11,
+      "indiceUnity": 10,
+      "seguinte": 12,
+      "anterior": 10,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -3.276,
+        9.695,
+        0.463
+      ],
+      "centroUnity": [
+        -3.276,
+        0.463,
+        9.695
+      ],
+      "raioFicha": 0.257,
+      "contornoBlenderXY": [
+        [
+          -3.248,
+          9.287
+        ],
+        [
+          -3.691,
+          9.664
+        ],
+        [
+          -3.546,
+          10.245
+        ],
+        [
+          -3.483,
+          10.226
+        ],
+        [
+          -2.845,
+          9.716
+        ],
+        [
+          -2.742,
+          9.611
+        ],
+        [
+          -2.69,
+          9.507
+        ]
+      ]
+    },
+    {
+      "numero": 12,
+      "indiceUnity": 11,
+      "seguinte": 13,
+      "anterior": 11,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -2.968,
+        8.914,
+        0.463
+      ],
+      "centroUnity": [
+        -2.968,
+        0.463,
+        8.914
+      ],
+      "raioFicha": 0.2488,
+      "contornoBlenderXY": [
+        [
+          -3.493,
+          8.839
+        ],
+        [
+          -3.327,
+          8.899
+        ],
+        [
+          -3.176,
+          9.13
+        ],
+        [
+          -3.178,
+          9.216
+        ],
+        [
+          -3.196,
+          9.243
+        ],
+        [
+          -2.664,
+          9.453
+        ],
+        [
+          -2.611,
+          9.347
+        ],
+        [
+          -2.59,
+          9.205
+        ],
+        [
+          -2.638,
+          8.915
+        ],
+        [
+          -2.908,
+          8.498
+        ],
+        [
+          -3.06,
+          8.388
+        ]
+      ]
+    },
+    {
+      "numero": 13,
+      "indiceUnity": 12,
+      "seguinte": 14,
+      "anterior": 12,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cabinda",
+      "centroBlender": [
+        -3.633,
+        8.275,
+        0.463
+      ],
+      "centroUnity": [
+        -3.633,
+        0.463,
+        8.275
+      ],
+      "raioFicha": 0.2595,
+      "contornoBlenderXY": [
+        [
+          -3.109,
+          8.352
+        ],
+        [
+          -3.248,
+          8.3
+        ],
+        [
+          -3.335,
+          8.206
+        ],
+        [
+          -3.345,
+          8.052
+        ],
+        [
+          -3.898,
+          7.708
+        ],
+        [
+          -3.93,
+          7.759
+        ],
+        [
+          -3.919,
+          8.419
+        ],
+        [
+          -3.576,
+          8.812
+        ],
+        [
+          -3.557,
+          8.818
+        ]
+      ]
+    },
+    {
+      "numero": 14,
+      "indiceUnity": 13,
+      "seguinte": 15,
+      "anterior": 13,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -3.24,
+        7.645,
+        0.463
+      ],
+      "centroUnity": [
+        -3.24,
+        0.463,
+        7.645
+      ],
+      "raioFicha": 0.2604,
+      "contornoBlenderXY": [
+        [
+          -3.346,
+          7.981
+        ],
+        [
+          -3.344,
+          7.95
+        ],
+        [
+          -3.314,
+          7.931
+        ],
+        [
+          -2.811,
+          7.966
+        ],
+        [
+          -2.771,
+          7.387
+        ],
+        [
+          -3.283,
+          7.352
+        ],
+        [
+          -3.456,
+          7.328
+        ],
+        [
+          -3.623,
+          7.254
+        ],
+        [
+          -3.867,
+          7.656
+        ]
+      ]
+    },
+    {
+      "numero": 15,
+      "indiceUnity": 14,
+      "seguinte": 16,
+      "anterior": 14,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -2.282,
+        7.71,
+        0.463
+      ],
+      "centroUnity": [
+        -2.282,
+        0.463,
+        7.71
+      ],
+      "raioFicha": 0.2625,
+      "contornoBlenderXY": [
+        [
+          -2.751,
+          7.97
+        ],
+        [
+          -1.94,
+          8.026
+        ],
+        [
+          -1.837,
+          8.024
+        ],
+        [
+          -1.828,
+          7.446
+        ],
+        [
+          -2.711,
+          7.391
+        ]
+      ]
+    },
+    {
+      "numero": 16,
+      "indiceUnity": 15,
+      "seguinte": 17,
+      "anterior": 15,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Zaire",
+      "centroBlender": [
+        -1.323,
+        7.726,
+        0.463
+      ],
+      "centroUnity": [
+        -1.323,
+        0.463,
+        7.726
+      ],
+      "raioFicha": 0.26,
+      "contornoBlenderXY": [
+        [
+          -0.877,
+          8.009
+        ],
+        [
+          -0.869,
+          7.429
+        ],
+        [
+          -1.768,
+          7.445
+        ],
+        [
+          -1.777,
+          8.023
+        ]
+      ]
+    },
+    {
+      "numero": 17,
+      "indiceUnity": 16,
+      "seguinte": 18,
+      "anterior": 16,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Uíge",
+      "centroBlender": [
+        -0.363,
+        7.74,
+        0.463
+      ],
+      "centroUnity": [
+        -0.363,
+        0.463,
+        7.74
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          0.1,
+          7.471
+        ],
+        [
+          -0.809,
+          7.431
+        ],
+        [
+          -0.817,
+          8.011
+        ],
+        [
+          0.074,
+          8.05
+        ]
+      ]
+    },
+    {
+      "numero": 18,
+      "indiceUnity": 17,
+      "seguinte": 19,
+      "anterior": 17,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Uíge",
+      "centroBlender": [
+        0.597,
+        7.782,
+        0.463
+      ],
+      "centroUnity": [
+        0.597,
+        0.463,
+        7.782
+      ],
+      "raioFicha": 0.2603,
+      "contornoBlenderXY": [
+        [
+          0.134,
+          8.053
+        ],
+        [
+          1.034,
+          8.093
+        ],
+        [
+          1.059,
+          7.513
+        ],
+        [
+          0.16,
+          7.473
+        ]
+      ]
+    },
+    {
+      "numero": 19,
+      "indiceUnity": 18,
+      "seguinte": 20,
+      "anterior": 18,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Uíge",
+      "centroBlender": [
+        1.556,
+        7.824,
+        0.463
+      ],
+      "centroUnity": [
+        1.556,
+        0.463,
+        7.824
+      ],
+      "raioFicha": 0.2614,
+      "contornoBlenderXY": [
+        [
+          1.732,
+          7.414
+        ],
+        [
+          1.696,
+          7.511
+        ],
+        [
+          1.623,
+          7.536
+        ],
+        [
+          1.119,
+          7.516
+        ],
+        [
+          1.094,
+          8.095
+        ],
+        [
+          1.586,
+          8.117
+        ],
+        [
+          1.722,
+          8.11
+        ],
+        [
+          1.98,
+          8.017
+        ],
+        [
+          2.152,
+          7.863
+        ]
+      ]
+    },
+    {
+      "numero": 20,
+      "indiceUnity": 19,
+      "seguinte": 21,
+      "anterior": 19,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Uíge",
+      "centroBlender": [
+        2.197,
+        7.225,
+        0.463
+      ],
+      "centroUnity": [
+        2.197,
+        0.463,
+        7.225
+      ],
+      "raioFicha": 0.2562,
+      "contornoBlenderXY": [
+        [
+          2.193,
+          7.818
+        ],
+        [
+          2.253,
+          7.719
+        ],
+        [
+          2.314,
+          7.539
+        ],
+        [
+          2.464,
+          7.345
+        ],
+        [
+          2.516,
+          7.216
+        ],
+        [
+          2.556,
+          6.839
+        ],
+        [
+          1.989,
+          6.735
+        ],
+        [
+          1.958,
+          7.056
+        ],
+        [
+          1.8,
+          7.21
+        ],
+        [
+          1.753,
+          7.349
+        ]
+      ]
+    },
+    {
+      "numero": 21,
+      "indiceUnity": 20,
+      "seguinte": 22,
+      "anterior": 20,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Uíge",
+      "centroBlender": [
+        2.367,
+        6.292,
+        0.463
+      ],
+      "centroUnity": [
+        2.367,
+        0.463,
+        6.292
+      ],
+      "raioFicha": 0.2625,
+      "contornoBlenderXY": [
+        [
+          2.562,
+          6.779
+        ],
+        [
+          2.593,
+          6.485
+        ],
+        [
+          2.769,
+          6.194
+        ],
+        [
+          2.801,
+          6.028
+        ],
+        [
+          2.262,
+          5.757
+        ],
+        [
+          2.22,
+          6.006
+        ],
+        [
+          2.083,
+          6.182
+        ],
+        [
+          2.022,
+          6.362
+        ],
+        [
+          1.994,
+          6.675
+        ]
+      ]
+    },
+    {
+      "numero": 22,
+      "indiceUnity": 21,
+      "seguinte": 23,
+      "anterior": 21,
+      "tipo": "Neutral",
+      "tipoId": 1,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Neutral",
+      "nome": "Neutra",
+      "cor": "#41ab63",
+      "provinciaProxima": "Malanje",
+      "centroBlender": [
+        2.781,
+        5.468,
+        0.463
+      ],
+      "centroUnity": [
+        2.781,
+        0.463,
+        5.468
+      ],
+      "raioFicha": 0.2575,
+      "contornoBlenderXY": [
+        [
+          2.813,
+          5.966
+        ],
+        [
+          2.846,
+          5.817
+        ],
+        [
+          3.026,
+          5.625
+        ],
+        [
+          3.253,
+          5.288
+        ],
+        [
+          2.8,
+          4.931
+        ],
+        [
+          2.543,
+          5.304
+        ],
+        [
+          2.3,
+          5.531
+        ],
+        [
+          2.272,
+          5.695
+        ]
+      ]
+    },
+    {
+      "numero": 23,
+      "indiceUnity": 22,
+      "seguinte": 24,
+      "anterior": 22,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        3.355,
+        4.74,
+        0.463
+      ],
+      "centroUnity": [
+        3.355,
+        0.463,
+        4.74
+      ],
+      "raioFicha": 0.2599,
+      "contornoBlenderXY": [
+        [
+          3.287,
+          5.238
+        ],
+        [
+          3.428,
+          5.034
+        ],
+        [
+          3.537,
+          5.033
+        ],
+        [
+          3.704,
+          5.113
+        ],
+        [
+          3.854,
+          4.539
+        ],
+        [
+          3.683,
+          4.45
+        ],
+        [
+          3.13,
+          4.452
+        ],
+        [
+          2.834,
+          4.881
+        ]
+      ]
+    },
+    {
+      "numero": 24,
+      "indiceUnity": 23,
+      "seguinte": 25,
+      "anterior": 23,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        4.249,
+        4.973,
+        0.463
+      ],
+      "centroUnity": [
+        4.249,
+        0.463,
+        4.973
+      ],
+      "raioFicha": 0.2495,
+      "contornoBlenderXY": [
+        [
+          4.634,
+          4.709
+        ],
+        [
+          4.384,
+          4.709
+        ],
+        [
+          4.297,
+          4.662
+        ],
+        [
+          4.235,
+          4.56
+        ],
+        [
+          3.977,
+          4.598
+        ],
+        [
+          3.908,
+          4.568
+        ],
+        [
+          3.759,
+          5.139
+        ],
+        [
+          4.01,
+          5.176
+        ],
+        [
+          4.27,
+          5.28
+        ],
+        [
+          4.681,
+          5.282
+        ]
+      ]
+    },
+    {
+      "numero": 25,
+      "indiceUnity": 24,
+      "seguinte": 26,
+      "anterior": 24,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        5.117,
+        4.901,
+        0.463
+      ],
+      "centroUnity": [
+        5.117,
+        0.463,
+        4.901
+      ],
+      "raioFicha": 0.2553,
+      "contornoBlenderXY": [
+        [
+          4.742,
+          5.282
+        ],
+        [
+          4.853,
+          5.291
+        ],
+        [
+          4.908,
+          5.394
+        ],
+        [
+          5.551,
+          5.252
+        ],
+        [
+          5.472,
+          5.218
+        ],
+        [
+          5.418,
+          5.149
+        ],
+        [
+          5.38,
+          4.586
+        ],
+        [
+          4.931,
+          4.549
+        ],
+        [
+          4.868,
+          4.655
+        ],
+        [
+          4.804,
+          4.702
+        ],
+        [
+          4.694,
+          4.708
+        ]
+      ]
+    },
+    {
+      "numero": 26,
+      "indiceUnity": 25,
+      "seguinte": 27,
+      "anterior": 25,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        5.318,
+        5.811,
+        0.463
+      ],
+      "centroUnity": [
+        5.318,
+        0.463,
+        5.811
+      ],
+      "raioFicha": 0.2596,
+      "contornoBlenderXY": [
+        [
+          5.688,
+          5.963
+        ],
+        [
+          5.62,
+          5.881
+        ],
+        [
+          5.564,
+          5.504
+        ],
+        [
+          5.587,
+          5.305
+        ],
+        [
+          4.936,
+          5.449
+        ],
+        [
+          4.99,
+          5.56
+        ],
+        [
+          5.046,
+          5.964
+        ],
+        [
+          5.148,
+          6.238
+        ],
+        [
+          5.34,
+          6.438
+        ]
+      ]
+    },
+    {
+      "numero": 27,
+      "indiceUnity": 26,
+      "seguinte": 28,
+      "anterior": 26,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        5.992,
+        6.307,
+        0.463
+      ],
+      "centroUnity": [
+        5.992,
+        0.463,
+        6.307
+      ],
+      "raioFicha": 0.2545,
+      "contornoBlenderXY": [
+        [
+          5.387,
+          6.475
+        ],
+        [
+          5.618,
+          6.576
+        ],
+        [
+          6.396,
+          6.605
+        ],
+        [
+          6.475,
+          6.027
+        ],
+        [
+          5.731,
+          6.007
+        ]
+      ]
+    },
+    {
+      "numero": 28,
+      "indiceUnity": 27,
+      "seguinte": 29,
+      "anterior": 27,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        6.924,
+        6.434,
+        0.463
+      ],
+      "centroUnity": [
+        6.924,
+        0.463,
+        6.434
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          6.456,
+          6.608
+        ],
+        [
+          6.701,
+          6.71
+        ],
+        [
+          6.846,
+          6.725
+        ],
+        [
+          7.442,
+          6.711
+        ],
+        [
+          7.475,
+          6.698
+        ],
+        [
+          7.242,
+          6.142
+        ],
+        [
+          6.825,
+          6.143
+        ],
+        [
+          6.646,
+          6.031
+        ],
+        [
+          6.535,
+          6.028
+        ]
+      ]
+    },
+    {
+      "numero": 29,
+      "indiceUnity": 28,
+      "seguinte": 30,
+      "anterior": 28,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        7.727,
+        6.097,
+        0.463
+      ],
+      "centroUnity": [
+        7.727,
+        0.463,
+        6.097
+      ],
+      "raioFicha": 0.2625,
+      "contornoBlenderXY": [
+        [
+          7.53,
+          6.675
+        ],
+        [
+          7.695,
+          6.608
+        ],
+        [
+          7.799,
+          6.524
+        ],
+        [
+          7.912,
+          6.384
+        ],
+        [
+          7.996,
+          6.223
+        ],
+        [
+          8.142,
+          6.212
+        ],
+        [
+          8.014,
+          5.635
+        ],
+        [
+          7.406,
+          5.641
+        ],
+        [
+          7.453,
+          5.997
+        ],
+        [
+          7.402,
+          6.099
+        ],
+        [
+          7.338,
+          6.141
+        ],
+        [
+          7.307,
+          6.142
+        ]
+      ]
+    },
+    {
+      "numero": 30,
+      "indiceUnity": 29,
+      "seguinte": 31,
+      "anterior": 29,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        8.527,
+        5.919,
+        0.463
+      ],
+      "centroUnity": [
+        8.527,
+        0.463,
+        5.919
+      ],
+      "raioFicha": 0.2567,
+      "contornoBlenderXY": [
+        [
+          8.853,
+          5.627
+        ],
+        [
+          8.075,
+          5.634
+        ],
+        [
+          8.203,
+          6.211
+        ],
+        [
+          9.068,
+          6.193
+        ]
+      ]
+    },
+    {
+      "numero": 31,
+      "indiceUnity": 30,
+      "seguinte": 32,
+      "anterior": 30,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        9.347,
+        5.608,
+        0.463
+      ],
+      "centroUnity": [
+        9.347,
+        0.463,
+        5.608
+      ],
+      "raioFicha": 0.2575,
+      "contornoBlenderXY": [
+        [
+          9.161,
+          5.176
+        ],
+        [
+          9.042,
+          5.582
+        ],
+        [
+          8.961,
+          5.623
+        ],
+        [
+          8.917,
+          5.626
+        ],
+        [
+          9.125,
+          6.175
+        ],
+        [
+          9.322,
+          6.097
+        ],
+        [
+          9.511,
+          5.923
+        ],
+        [
+          9.626,
+          5.689
+        ],
+        [
+          9.751,
+          5.197
+        ],
+        [
+          9.748,
+          5.171
+        ]
+      ]
+    },
+    {
+      "numero": 32,
+      "indiceUnity": 31,
+      "seguinte": 33,
+      "anterior": 31,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Lunda Norte",
+      "centroBlender": [
+        9.339,
+        4.681,
+        0.463
+      ],
+      "centroUnity": [
+        9.339,
+        0.463,
+        4.681
+      ],
+      "raioFicha": 0.261,
+      "contornoBlenderXY": [
+        [
+          9.171,
+          5.116
+        ],
+        [
+          9.741,
+          5.111
+        ],
+        [
+          9.72,
+          4.925
+        ],
+        [
+          9.619,
+          4.594
+        ],
+        [
+          9.747,
+          4.332
+        ],
+        [
+          9.171,
+          4.196
+        ],
+        [
+          8.99,
+          4.536
+        ]
+      ]
+    },
+    {
+      "numero": 33,
+      "indiceUnity": 32,
+      "seguinte": 34,
+      "anterior": 32,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Lunda Sul",
+      "centroBlender": [
+        9.552,
+        3.779,
+        0.463
+      ],
+      "centroUnity": [
+        9.552,
+        0.463,
+        3.779
+      ],
+      "raioFicha": 0.2544,
+      "contornoBlenderXY": [
+        [
+          9.771,
+          4.276
+        ],
+        [
+          9.848,
+          3.849
+        ],
+        [
+          9.766,
+          3.291
+        ],
+        [
+          9.199,
+          3.378
+        ],
+        [
+          9.267,
+          3.821
+        ],
+        [
+          9.217,
+          4.107
+        ],
+        [
+          9.2,
+          4.141
+        ]
+      ]
+    },
+    {
+      "numero": 34,
+      "indiceUnity": 33,
+      "seguinte": 35,
+      "anterior": 33,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Lunda Sul",
+      "centroBlender": [
+        9.407,
+        2.83,
+        0.463
+      ],
+      "centroUnity": [
+        9.407,
+        0.463,
+        2.83
+      ],
+      "raioFicha": 0.26,
+      "contornoBlenderXY": [
+        [
+          9.758,
+          3.232
+        ],
+        [
+          9.664,
+          2.583
+        ],
+        [
+          9.682,
+          2.518
+        ],
+        [
+          9.154,
+          2.266
+        ],
+        [
+          9.068,
+          2.527
+        ],
+        [
+          9.19,
+          3.319
+        ]
+      ]
+    },
+    {
+      "numero": 35,
+      "indiceUnity": 34,
+      "seguinte": 36,
+      "anterior": 34,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Lunda Sul",
+      "centroBlender": [
+        9.778,
+        2.054,
+        0.463
+      ],
+      "centroUnity": [
+        9.778,
+        0.463,
+        2.054
+      ],
+      "raioFicha": 0.2522,
+      "contornoBlenderXY": [
+        [
+          9.714,
+          2.467
+        ],
+        [
+          9.873,
+          2.373
+        ],
+        [
+          9.97,
+          2.281
+        ],
+        [
+          10.107,
+          2.046
+        ],
+        [
+          10.162,
+          1.754
+        ],
+        [
+          10.183,
+          1.713
+        ],
+        [
+          9.607,
+          1.55
+        ],
+        [
+          9.543,
+          1.889
+        ],
+        [
+          9.341,
+          2.005
+        ],
+        [
+          9.184,
+          2.175
+        ],
+        [
+          9.173,
+          2.208
+        ]
+      ]
+    },
+    {
+      "numero": 36,
+      "indiceUnity": 35,
+      "seguinte": 37,
+      "anterior": 35,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Lunda Sul",
+      "centroBlender": [
+        10.033,
+        1.152,
+        0.463
+      ],
+      "centroUnity": [
+        10.033,
+        0.463,
+        1.152
+      ],
+      "raioFicha": 0.2584,
+      "contornoBlenderXY": [
+        [
+          9.772,
+          0.561
+        ],
+        [
+          9.757,
+          0.819
+        ],
+        [
+          9.698,
+          0.975
+        ],
+        [
+          9.754,
+          1.293
+        ],
+        [
+          9.638,
+          1.496
+        ],
+        [
+          10.212,
+          1.658
+        ],
+        [
+          10.296,
+          1.5
+        ],
+        [
+          10.329,
+          1.373
+        ],
+        [
+          10.338,
+          1.241
+        ],
+        [
+          10.304,
+          1.029
+        ],
+        [
+          10.315,
+          0.97
+        ]
+      ]
+    },
+    {
+      "numero": 37,
+      "indiceUnity": 36,
+      "seguinte": 38,
+      "anterior": 36,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        10.449,
+        0.6,
+        0.463
+      ],
+      "centroUnity": [
+        10.449,
+        0.463,
+        0.6
+      ],
+      "raioFicha": 0.26,
+      "contornoBlenderXY": [
+        [
+          10.332,
+          0.907
+        ],
+        [
+          10.355,
+          0.894
+        ],
+        [
+          10.597,
+          0.886
+        ],
+        [
+          10.816,
+          1.002
+        ],
+        [
+          10.922,
+          0.394
+        ],
+        [
+          10.757,
+          0.301
+        ],
+        [
+          10.322,
+          0.315
+        ],
+        [
+          10.081,
+          0.272
+        ],
+        [
+          9.821,
+          0.372
+        ],
+        [
+          9.735,
+          0.329
+        ],
+        [
+          9.652,
+          0.194
+        ],
+        [
+          9.607,
+          0.164
+        ],
+        [
+          9.571,
+          0.335
+        ]
+      ]
+    },
+    {
+      "numero": 38,
+      "indiceUnity": 37,
+      "seguinte": 39,
+      "anterior": 37,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        11.357,
+        0.759,
+        0.463
+      ],
+      "centroUnity": [
+        11.357,
+        0.463,
+        0.759
+      ],
+      "raioFicha": 0.2606,
+      "contornoBlenderXY": [
+        [
+          11.769,
+          0.49
+        ],
+        [
+          11.66,
+          0.412
+        ],
+        [
+          11.13,
+          0.503
+        ],
+        [
+          10.978,
+          0.425
+        ],
+        [
+          10.871,
+          1.032
+        ],
+        [
+          11.003,
+          1.072
+        ],
+        [
+          11.127,
+          1.084
+        ],
+        [
+          11.501,
+          1.031
+        ],
+        [
+          11.707,
+          1.138
+        ],
+        [
+          11.767,
+          1.152
+        ]
+      ]
+    },
+    {
+      "numero": 39,
+      "indiceUnity": 38,
+      "seguinte": 40,
+      "anterior": 38,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        12.24,
+        0.762,
+        0.463
+      ],
+      "centroUnity": [
+        12.24,
+        0.463,
+        0.762
+      ],
+      "raioFicha": 0.2539,
+      "contornoBlenderXY": [
+        [
+          12.102,
+          0.296
+        ],
+        [
+          12.098,
+          0.452
+        ],
+        [
+          12.049,
+          0.548
+        ],
+        [
+          11.92,
+          0.593
+        ],
+        [
+          11.829,
+          0.533
+        ],
+        [
+          11.827,
+          1.166
+        ],
+        [
+          12.084,
+          1.155
+        ],
+        [
+          12.248,
+          1.097
+        ],
+        [
+          12.47,
+          0.947
+        ],
+        [
+          12.621,
+          0.726
+        ],
+        [
+          12.661,
+          0.601
+        ],
+        [
+          12.669,
+          0.397
+        ]
+      ]
+    },
+    {
+      "numero": 40,
+      "indiceUnity": 39,
+      "seguinte": 41,
+      "anterior": 39,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        12.402,
+        -0.154,
+        0.463
+      ],
+      "centroUnity": [
+        12.402,
+        0.463,
+        -0.154
+      ],
+      "raioFicha": 0.26,
+      "contornoBlenderXY": [
+        [
+          12.05,
+          -0.572
+        ],
+        [
+          12.117,
+          -0.307
+        ],
+        [
+          12.103,
+          0.235
+        ],
+        [
+          12.672,
+          0.336
+        ],
+        [
+          12.697,
+          -0.289
+        ],
+        [
+          12.633,
+          -0.619
+        ]
+      ]
+    },
+    {
+      "numero": 41,
+      "indiceUnity": 40,
+      "seguinte": 42,
+      "anterior": 40,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        12.325,
+        -1.101,
+        0.463
+      ],
+      "centroUnity": [
+        12.325,
+        0.463,
+        -1.101
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          12.084,
+          -1.493
+        ],
+        [
+          12.021,
+          -1.387
+        ],
+        [
+          12.006,
+          -1.23
+        ],
+        [
+          12.058,
+          -0.958
+        ],
+        [
+          12.034,
+          -0.631
+        ],
+        [
+          12.622,
+          -0.678
+        ],
+        [
+          12.64,
+          -0.962
+        ],
+        [
+          12.6,
+          -1.222
+        ],
+        [
+          12.676,
+          -1.383
+        ],
+        [
+          12.698,
+          -1.546
+        ]
+      ]
+    },
+    {
+      "numero": 42,
+      "indiceUnity": 41,
+      "seguinte": 43,
+      "anterior": 41,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        12.249,
+        -1.98,
+        0.463
+      ],
+      "centroUnity": [
+        12.249,
+        0.463,
+        -1.98
+      ],
+      "raioFicha": 0.2648,
+      "contornoBlenderXY": [
+        [
+          12.12,
+          -1.556
+        ],
+        [
+          12.706,
+          -1.607
+        ],
+        [
+          12.714,
+          -1.664
+        ],
+        [
+          12.638,
+          -1.937
+        ],
+        [
+          12.516,
+          -2.116
+        ],
+        [
+          12.597,
+          -2.292
+        ],
+        [
+          12.61,
+          -2.396
+        ],
+        [
+          11.97,
+          -2.376
+        ],
+        [
+          11.865,
+          -2.25
+        ],
+        [
+          11.907,
+          -2.151
+        ],
+        [
+          11.918,
+          -1.931
+        ],
+        [
+          12.128,
+          -1.651
+        ],
+        [
+          12.134,
+          -1.628
+        ]
+      ]
+    },
+    {
+      "numero": 43,
+      "indiceUnity": 42,
+      "seguinte": 44,
+      "anterior": 42,
+      "tipo": "Neutral",
+      "tipoId": 1,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Neutral",
+      "nome": "Neutra",
+      "cor": "#41ab63",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        12.221,
+        -2.848,
+        0.463
+      ],
+      "centroUnity": [
+        12.221,
+        0.463,
+        -2.848
+      ],
+      "raioFicha": 0.2522,
+      "contornoBlenderXY": [
+        [
+          11.757,
+          -2.684
+        ],
+        [
+          11.928,
+          -2.683
+        ],
+        [
+          12.021,
+          -2.641
+        ],
+        [
+          12.052,
+          -2.562
+        ],
+        [
+          12.042,
+          -2.469
+        ],
+        [
+          12.022,
+          -2.437
+        ],
+        [
+          12.617,
+          -2.456
+        ],
+        [
+          12.633,
+          -2.579
+        ],
+        [
+          12.608,
+          -2.742
+        ],
+        [
+          12.494,
+          -2.977
+        ],
+        [
+          12.303,
+          -3.154
+        ],
+        [
+          12.06,
+          -3.25
+        ],
+        [
+          11.835,
+          -3.252
+        ]
+      ]
+    },
+    {
+      "numero": 44,
+      "indiceUnity": 43,
+      "seguinte": 45,
+      "anterior": 43,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        11.295,
+        -2.974,
+        0.463
+      ],
+      "centroUnity": [
+        11.295,
+        0.463,
+        -2.974
+      ],
+      "raioFicha": 0.2548,
+      "contornoBlenderXY": [
+        [
+          10.843,
+          -2.687
+        ],
+        [
+          11.697,
+          -2.684
+        ],
+        [
+          11.774,
+          -3.253
+        ],
+        [
+          10.845,
+          -3.261
+        ]
+      ]
+    },
+    {
+      "numero": 45,
+      "indiceUnity": 44,
+      "seguinte": 46,
+      "anterior": 44,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        10.334,
+        -2.978,
+        0.463
+      ],
+      "centroUnity": [
+        10.334,
+        0.463,
+        -2.978
+      ],
+      "raioFicha": 0.2592,
+      "contornoBlenderXY": [
+        [
+          9.891,
+          -2.69
+        ],
+        [
+          10.783,
+          -2.687
+        ],
+        [
+          10.785,
+          -3.262
+        ],
+        [
+          9.99,
+          -3.269
+        ]
+      ]
+    },
+    {
+      "numero": 46,
+      "indiceUnity": 45,
+      "seguinte": 47,
+      "anterior": 45,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Moxico Leste",
+      "centroBlender": [
+        9.509,
+        -3.118,
+        0.463
+      ],
+      "centroUnity": [
+        9.509,
+        0.463,
+        -3.118
+      ],
+      "raioFicha": 0.2601,
+      "contornoBlenderXY": [
+        [
+          9.929,
+          -3.27
+        ],
+        [
+          9.826,
+          -3.271
+        ],
+        [
+          9.799,
+          -3.289
+        ],
+        [
+          9.79,
+          -3.574
+        ],
+        [
+          9.211,
+          -3.563
+        ],
+        [
+          9.228,
+          -2.72
+        ],
+        [
+          9.263,
+          -2.693
+        ],
+        [
+          9.83,
+          -2.691
+        ]
+      ]
+    },
+    {
+      "numero": 47,
+      "indiceUnity": 46,
+      "seguinte": 48,
+      "anterior": 46,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Moxico",
+      "centroBlender": [
+        9.489,
+        -4.079,
+        0.463
+      ],
+      "centroUnity": [
+        9.489,
+        0.463,
+        -4.079
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          9.789,
+          -3.634
+        ],
+        [
+          9.771,
+          -4.535
+        ],
+        [
+          9.191,
+          -4.523
+        ],
+        [
+          9.209,
+          -3.623
+        ]
+      ]
+    },
+    {
+      "numero": 48,
+      "indiceUnity": 47,
+      "seguinte": 49,
+      "anterior": 47,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Moxico",
+      "centroBlender": [
+        9.47,
+        -5.039,
+        0.463
+      ],
+      "centroUnity": [
+        9.47,
+        0.463,
+        -5.039
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          9.77,
+          -4.595
+        ],
+        [
+          9.751,
+          -5.495
+        ],
+        [
+          9.172,
+          -5.483
+        ],
+        [
+          9.19,
+          -4.583
+        ]
+      ]
+    },
+    {
+      "numero": 49,
+      "indiceUnity": 48,
+      "seguinte": 50,
+      "anterior": 48,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Moxico",
+      "centroBlender": [
+        9.45,
+        -5.999,
+        0.463
+      ],
+      "centroUnity": [
+        9.45,
+        0.463,
+        -5.999
+      ],
+      "raioFicha": 0.26,
+      "contornoBlenderXY": [
+        [
+          9.75,
+          -5.555
+        ],
+        [
+          9.733,
+          -6.423
+        ],
+        [
+          9.152,
+          -6.458
+        ],
+        [
+          9.17,
+          -5.543
+        ]
+      ]
+    },
+    {
+      "numero": 50,
+      "indiceUnity": 49,
+      "seguinte": 51,
+      "anterior": 49,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        9.506,
+        -6.938,
+        0.463
+      ],
+      "centroUnity": [
+        9.506,
+        0.463,
+        -6.938
+      ],
+      "raioFicha": 0.2484,
+      "contornoBlenderXY": [
+        [
+          9.731,
+          -6.483
+        ],
+        [
+          9.728,
+          -6.743
+        ],
+        [
+          9.856,
+          -7.088
+        ],
+        [
+          9.935,
+          -7.182
+        ],
+        [
+          9.446,
+          -7.503
+        ],
+        [
+          9.325,
+          -7.366
+        ],
+        [
+          9.256,
+          -7.083
+        ],
+        [
+          9.142,
+          -6.915
+        ],
+        [
+          9.15,
+          -6.518
+        ]
+      ]
+    },
+    {
+      "numero": 51,
+      "indiceUnity": 50,
+      "seguinte": 52,
+      "anterior": 50,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        10.021,
+        -7.723,
+        0.463
+      ],
+      "centroUnity": [
+        10.021,
+        0.463,
+        -7.723
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          10.138,
+          -8.254
+        ],
+        [
+          10.053,
+          -8.199
+        ],
+        [
+          9.485,
+          -7.549
+        ],
+        [
+          9.975,
+          -7.228
+        ],
+        [
+          10.434,
+          -7.753
+        ],
+        [
+          10.533,
+          -7.824
+        ]
+      ]
+    },
+    {
+      "numero": 52,
+      "indiceUnity": 51,
+      "seguinte": 53,
+      "anterior": 51,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        10.721,
+        -8.365,
+        0.463
+      ],
+      "centroUnity": [
+        10.721,
+        0.463,
+        -8.365
+      ],
+      "raioFicha": 0.2638,
+      "contornoBlenderXY": [
+        [
+          10.868,
+          -8.793
+        ],
+        [
+          10.822,
+          -8.758
+        ],
+        [
+          10.576,
+          -8.691
+        ],
+        [
+          10.426,
+          -8.444
+        ],
+        [
+          10.188,
+          -8.288
+        ],
+        [
+          10.582,
+          -7.859
+        ],
+        [
+          10.852,
+          -8.049
+        ],
+        [
+          10.964,
+          -8.195
+        ],
+        [
+          11.231,
+          -8.337
+        ],
+        [
+          11.298,
+          -8.4
+        ]
+      ]
+    },
+    {
+      "numero": 53,
+      "indiceUnity": 52,
+      "seguinte": 54,
+      "anterior": 52,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        11.322,
+        -9.022,
+        0.463
+      ],
+      "centroUnity": [
+        11.322,
+        0.463,
+        -9.022
+      ],
+      "raioFicha": 0.2596,
+      "contornoBlenderXY": [
+        [
+          10.919,
+          -9.148
+        ],
+        [
+          10.987,
+          -9.126
+        ],
+        [
+          11.034,
+          -8.995
+        ],
+        [
+          10.999,
+          -8.906
+        ],
+        [
+          10.915,
+          -8.832
+        ],
+        [
+          11.342,
+          -8.44
+        ],
+        [
+          11.459,
+          -8.548
+        ],
+        [
+          11.529,
+          -8.654
+        ],
+        [
+          11.609,
+          -8.902
+        ],
+        [
+          11.611,
+          -9.07
+        ],
+        [
+          11.547,
+          -9.325
+        ],
+        [
+          11.396,
+          -9.539
+        ],
+        [
+          11.296,
+          -9.619
+        ],
+        [
+          11.26,
+          -9.634
+        ]
+      ]
+    },
+    {
+      "numero": 54,
+      "indiceUnity": 53,
+      "seguinte": 55,
+      "anterior": 53,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        10.614,
+        -9.518,
+        0.463
+      ],
+      "centroUnity": [
+        10.614,
+        0.463,
+        -9.518
+      ],
+      "raioFicha": 0.2615,
+      "contornoBlenderXY": [
+        [
+          10.112,
+          -9.324
+        ],
+        [
+          10.856,
+          -9.162
+        ],
+        [
+          11.203,
+          -9.658
+        ],
+        [
+          11.052,
+          -9.721
+        ],
+        [
+          10.234,
+          -9.897
+        ]
+      ]
+    },
+    {
+      "numero": 55,
+      "indiceUnity": 54,
+      "seguinte": 56,
+      "anterior": 54,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        9.675,
+        -9.719,
+        0.463
+      ],
+      "centroUnity": [
+        9.675,
+        0.463,
+        -9.719
+      ],
+      "raioFicha": 0.2618,
+      "contornoBlenderXY": [
+        [
+          9.173,
+          -9.528
+        ],
+        [
+          10.053,
+          -9.336
+        ],
+        [
+          10.176,
+          -9.909
+        ],
+        [
+          9.295,
+          -10.098
+        ]
+      ]
+    },
+    {
+      "numero": 56,
+      "indiceUnity": 55,
+      "seguinte": 57,
+      "anterior": 55,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        8.736,
+        -9.92,
+        0.463
+      ],
+      "centroUnity": [
+        8.736,
+        0.463,
+        -9.92
+      ],
+      "raioFicha": 0.261,
+      "contornoBlenderXY": [
+        [
+          8.318,
+          -9.714
+        ],
+        [
+          9.115,
+          -9.541
+        ],
+        [
+          9.237,
+          -10.111
+        ],
+        [
+          8.384,
+          -10.293
+        ],
+        [
+          8.281,
+          -10.292
+        ]
+      ]
+    },
+    {
+      "numero": 57,
+      "indiceUnity": 56,
+      "seguinte": 58,
+      "anterior": 56,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        7.817,
+        -9.863,
+        0.463
+      ],
+      "centroUnity": [
+        7.817,
+        0.463,
+        -9.863
+      ],
+      "raioFicha": 0.2667,
+      "contornoBlenderXY": [
+        [
+          7.379,
+          -9.724
+        ],
+        [
+          7.733,
+          -9.562
+        ],
+        [
+          7.835,
+          -9.549
+        ],
+        [
+          8.257,
+          -9.727
+        ],
+        [
+          8.221,
+          -10.292
+        ],
+        [
+          8.071,
+          -10.29
+        ],
+        [
+          7.796,
+          -10.18
+        ],
+        [
+          7.512,
+          -10.302
+        ],
+        [
+          7.43,
+          -10.31
+        ]
+      ]
+    },
+    {
+      "numero": 58,
+      "indiceUnity": 57,
+      "seguinte": 59,
+      "anterior": 57,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Cuando",
+      "centroBlender": [
+        6.911,
+        -9.942,
+        0.463
+      ],
+      "centroUnity": [
+        6.911,
+        0.463,
+        -9.942
+      ],
+      "raioFicha": 0.2597,
+      "contornoBlenderXY": [
+        [
+          6.543,
+          -9.492
+        ],
+        [
+          6.651,
+          -9.48
+        ],
+        [
+          6.844,
+          -9.623
+        ],
+        [
+          7.32,
+          -9.749
+        ],
+        [
+          7.37,
+          -10.316
+        ],
+        [
+          7.261,
+          -10.326
+        ],
+        [
+          6.712,
+          -10.19
+        ],
+        [
+          6.495,
+          -10.087
+        ],
+        [
+          6.459,
+          -10.084
+        ]
+      ]
+    },
+    {
+      "numero": 59,
+      "indiceUnity": 58,
+      "seguinte": 60,
+      "anterior": 58,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cubango",
+      "centroBlender": [
+        6.005,
+        -9.813,
+        0.463
+      ],
+      "centroUnity": [
+        6.005,
+        0.463,
+        -9.813
+      ],
+      "raioFicha": 0.2576,
+      "contornoBlenderXY": [
+        [
+          5.603,
+          -9.466
+        ],
+        [
+          5.701,
+          -9.457
+        ],
+        [
+          5.885,
+          -9.542
+        ],
+        [
+          6.074,
+          -9.463
+        ],
+        [
+          6.277,
+          -9.522
+        ],
+        [
+          6.481,
+          -9.499
+        ],
+        [
+          6.398,
+          -10.083
+        ],
+        [
+          6.121,
+          -10.081
+        ],
+        [
+          5.941,
+          -10.119
+        ],
+        [
+          5.807,
+          -10.117
+        ],
+        [
+          5.591,
+          -10.053
+        ],
+        [
+          5.533,
+          -10.054
+        ]
+      ]
+    },
+    {
+      "numero": 60,
+      "indiceUnity": 59,
+      "seguinte": 61,
+      "anterior": 59,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Cubango",
+      "centroBlender": [
+        5.071,
+        -9.703,
+        0.463
+      ],
+      "centroUnity": [
+        5.071,
+        0.463,
+        -9.703
+      ],
+      "raioFicha": 0.261,
+      "contornoBlenderXY": [
+        [
+          4.71,
+          -9.425
+        ],
+        [
+          5.126,
+          -9.411
+        ],
+        [
+          5.398,
+          -9.484
+        ],
+        [
+          5.542,
+          -9.472
+        ],
+        [
+          5.473,
+          -10.057
+        ],
+        [
+          5.356,
+          -10.062
+        ],
+        [
+          5.055,
+          -9.995
+        ],
+        [
+          4.737,
+          -10.006
+        ],
+        [
+          4.537,
+          -9.979
+        ]
+      ]
+    },
+    {
+      "numero": 61,
+      "indiceUnity": 60,
+      "seguinte": 62,
+      "anterior": 60,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Cubango",
+      "centroBlender": [
+        4.198,
+        -9.43,
+        0.463
+      ],
+      "centroUnity": [
+        4.198,
+        0.463,
+        -9.43
+      ],
+      "raioFicha": 0.2608,
+      "contornoBlenderXY": [
+        [
+          3.773,
+          -9.396
+        ],
+        [
+          4.02,
+          -8.809
+        ],
+        [
+          4.354,
+          -9.185
+        ],
+        [
+          4.653,
+          -9.406
+        ],
+        [
+          4.479,
+          -9.966
+        ],
+        [
+          4.273,
+          -9.857
+        ],
+        [
+          4.004,
+          -9.648
+        ]
+      ]
+    },
+    {
+      "numero": 62,
+      "indiceUnity": 61,
+      "seguinte": 63,
+      "anterior": 61,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cubango",
+      "centroBlender": [
+        3.396,
+        -9.094,
+        0.463
+      ],
+      "centroUnity": [
+        3.396,
+        0.463,
+        -9.094
+      ],
+      "raioFicha": 0.2606,
+      "contornoBlenderXY": [
+        [
+          3.716,
+          -9.377
+        ],
+        [
+          2.953,
+          -9.396
+        ],
+        [
+          2.938,
+          -8.816
+        ],
+        [
+          3.962,
+          -8.79
+        ]
+      ]
+    },
+    {
+      "numero": 63,
+      "indiceUnity": 62,
+      "seguinte": 64,
+      "anterior": 62,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        2.436,
+        -9.118,
+        0.463
+      ],
+      "centroUnity": [
+        2.436,
+        0.463,
+        -9.118
+      ],
+      "raioFicha": 0.2597,
+      "contornoBlenderXY": [
+        [
+          2.893,
+          -9.398
+        ],
+        [
+          1.993,
+          -9.421
+        ],
+        [
+          1.978,
+          -8.841
+        ],
+        [
+          2.878,
+          -8.818
+        ]
+      ]
+    },
+    {
+      "numero": 64,
+      "indiceUnity": 63,
+      "seguinte": 65,
+      "anterior": 63,
+      "tipo": "Neutral",
+      "tipoId": 1,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Neutral",
+      "nome": "Neutra",
+      "cor": "#41ab63",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        1.476,
+        -9.143,
+        0.463
+      ],
+      "centroUnity": [
+        1.476,
+        0.463,
+        -9.143
+      ],
+      "raioFicha": 0.2606,
+      "contornoBlenderXY": [
+        [
+          1.933,
+          -9.422
+        ],
+        [
+          1.033,
+          -9.445
+        ],
+        [
+          1.018,
+          -8.865
+        ],
+        [
+          1.918,
+          -8.842
+        ]
+      ]
+    },
+    {
+      "numero": 65,
+      "indiceUnity": 64,
+      "seguinte": 66,
+      "anterior": 64,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        0.516,
+        -9.167,
+        0.463
+      ],
+      "centroUnity": [
+        0.516,
+        0.463,
+        -9.167
+      ],
+      "raioFicha": 0.2597,
+      "contornoBlenderXY": [
+        [
+          0.973,
+          -9.447
+        ],
+        [
+          0.073,
+          -9.47
+        ],
+        [
+          0.058,
+          -8.89
+        ],
+        [
+          0.958,
+          -8.867
+        ]
+      ]
+    },
+    {
+      "numero": 66,
+      "indiceUnity": 65,
+      "seguinte": 67,
+      "anterior": 65,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        -0.445,
+        -9.192,
+        0.463
+      ],
+      "centroUnity": [
+        -0.445,
+        0.463,
+        -9.192
+      ],
+      "raioFicha": 0.2604,
+      "contornoBlenderXY": [
+        [
+          0.013,
+          -9.471
+        ],
+        [
+          -0.87,
+          -9.494
+        ],
+        [
+          -0.918,
+          -8.915
+        ],
+        [
+          -0.002,
+          -8.891
+        ]
+      ]
+    },
+    {
+      "numero": 67,
+      "indiceUnity": 66,
+      "seguinte": 68,
+      "anterior": 66,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        -1.399,
+        -9.271,
+        0.463
+      ],
+      "centroUnity": [
+        -1.399,
+        0.463,
+        -9.271
+      ],
+      "raioFicha": 0.257,
+      "contornoBlenderXY": [
+        [
+          -1.76,
+          -9.012
+        ],
+        [
+          -1.718,
+          -9.032
+        ],
+        [
+          -1.07,
+          -8.919
+        ],
+        [
+          -0.978,
+          -8.916
+        ],
+        [
+          -0.93,
+          -9.495
+        ],
+        [
+          -1.013,
+          -9.498
+        ],
+        [
+          -1.72,
+          -9.612
+        ],
+        [
+          -1.926,
+          -9.575
+        ]
+      ]
+    },
+    {
+      "numero": 68,
+      "indiceUnity": 67,
+      "seguinte": 69,
+      "anterior": 67,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Cunene",
+      "centroBlender": [
+        -2.262,
+        -9.017,
+        0.463
+      ],
+      "centroUnity": [
+        -2.262,
+        0.463,
+        -9.017
+      ],
+      "raioFicha": 0.2588,
+      "contornoBlenderXY": [
+        [
+          -2.505,
+          -8.524
+        ],
+        [
+          -2.471,
+          -8.585
+        ],
+        [
+          -2.016,
+          -8.817
+        ],
+        [
+          -1.811,
+          -8.973
+        ],
+        [
+          -1.984,
+          -9.559
+        ],
+        [
+          -2.076,
+          -9.515
+        ],
+        [
+          -2.343,
+          -9.301
+        ],
+        [
+          -2.695,
+          -9.105
+        ]
+      ]
+    },
+    {
+      "numero": 69,
+      "indiceUnity": 68,
+      "seguinte": 70,
+      "anterior": 68,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -3.05,
+        -8.759,
+        0.463
+      ],
+      "centroUnity": [
+        -3.05,
+        0.463,
+        -8.759
+      ],
+      "raioFicha": 0.2554,
+      "contornoBlenderXY": [
+        [
+          -2.749,
+          -9.075
+        ],
+        [
+          -2.864,
+          -9.011
+        ],
+        [
+          -2.888,
+          -9.008
+        ],
+        [
+          -3.183,
+          -9.257
+        ],
+        [
+          -3.3,
+          -9.305
+        ],
+        [
+          -3.494,
+          -8.761
+        ],
+        [
+          -3.011,
+          -8.356
+        ],
+        [
+          -2.635,
+          -8.371
+        ],
+        [
+          -2.56,
+          -8.404
+        ],
+        [
+          -2.542,
+          -8.443
+        ]
+      ]
+    },
+    {
+      "numero": 70,
+      "indiceUnity": 69,
+      "seguinte": 71,
+      "anterior": 69,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -3.896,
+        -9.061,
+        0.463
+      ],
+      "centroUnity": [
+        -3.896,
+        0.463,
+        -9.061
+      ],
+      "raioFicha": 0.2597,
+      "contornoBlenderXY": [
+        [
+          -3.356,
+          -9.327
+        ],
+        [
+          -3.414,
+          -9.351
+        ],
+        [
+          -3.536,
+          -9.365
+        ],
+        [
+          -3.807,
+          -9.338
+        ],
+        [
+          -4.06,
+          -9.385
+        ],
+        [
+          -4.31,
+          -9.334
+        ],
+        [
+          -4.35,
+          -8.7
+        ],
+        [
+          -4.072,
+          -8.805
+        ],
+        [
+          -3.873,
+          -8.74
+        ],
+        [
+          -3.552,
+          -8.779
+        ]
+      ]
+    },
+    {
+      "numero": 71,
+      "indiceUnity": 70,
+      "seguinte": 72,
+      "anterior": 70,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -4.816,
+        -9.119,
+        0.463
+      ],
+      "centroUnity": [
+        -4.816,
+        0.463,
+        -9.119
+      ],
+      "raioFicha": 0.2545,
+      "contornoBlenderXY": [
+        [
+          -4.869,
+          -8.708
+        ],
+        [
+          -4.767,
+          -8.83
+        ],
+        [
+          -4.746,
+          -8.84
+        ],
+        [
+          -4.409,
+          -8.721
+        ],
+        [
+          -4.37,
+          -9.336
+        ],
+        [
+          -4.575,
+          -9.408
+        ],
+        [
+          -4.834,
+          -9.413
+        ],
+        [
+          -5.079,
+          -9.325
+        ],
+        [
+          -5.183,
+          -9.25
+        ],
+        [
+          -5.298,
+          -9.124
+        ],
+        [
+          -5.404,
+          -8.926
+        ]
+      ]
+    },
+    {
+      "numero": 72,
+      "indiceUnity": 71,
+      "seguinte": 73,
+      "anterior": 71,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -5.142,
+        -8.321,
+        0.463
+      ],
+      "centroUnity": [
+        -5.142,
+        0.463,
+        -8.321
+      ],
+      "raioFicha": 0.2617,
+      "contornoBlenderXY": [
+        [
+          -5.422,
+          -8.869
+        ],
+        [
+          -5.451,
+          -8.645
+        ],
+        [
+          -5.409,
+          -7.856
+        ],
+        [
+          -4.829,
+          -7.886
+        ],
+        [
+          -4.867,
+          -8.642
+        ]
+      ]
+    },
+    {
+      "numero": 73,
+      "indiceUnity": 72,
+      "seguinte": 74,
+      "anterior": 72,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -5.091,
+        -7.362,
+        0.463
+      ],
+      "centroUnity": [
+        -5.091,
+        0.463,
+        -7.362
+      ],
+      "raioFicha": 0.2601,
+      "contornoBlenderXY": [
+        [
+          -4.88,
+          -6.923
+        ],
+        [
+          -4.798,
+          -7.293
+        ],
+        [
+          -4.826,
+          -7.826
+        ],
+        [
+          -5.406,
+          -7.796
+        ],
+        [
+          -5.382,
+          -7.345
+        ],
+        [
+          -5.471,
+          -6.938
+        ]
+      ]
+    },
+    {
+      "numero": 74,
+      "indiceUnity": 73,
+      "seguinte": 75,
+      "anterior": 73,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -5.115,
+        -6.436,
+        0.463
+      ],
+      "centroUnity": [
+        -5.115,
+        0.463,
+        -6.436
+      ],
+      "raioFicha": 0.259,
+      "contornoBlenderXY": [
+        [
+          -4.545,
+          -6.241
+        ],
+        [
+          -4.549,
+          -6.295
+        ],
+        [
+          -4.631,
+          -6.435
+        ],
+        [
+          -4.814,
+          -6.514
+        ],
+        [
+          -4.905,
+          -6.644
+        ],
+        [
+          -4.921,
+          -6.738
+        ],
+        [
+          -4.893,
+          -6.863
+        ],
+        [
+          -5.484,
+          -6.879
+        ],
+        [
+          -5.504,
+          -6.728
+        ],
+        [
+          -5.456,
+          -6.457
+        ],
+        [
+          -5.332,
+          -6.234
+        ],
+        [
+          -5.116,
+          -6.014
+        ],
+        [
+          -5.106,
+          -5.986
+        ]
+      ]
+    },
+    {
+      "numero": 75,
+      "indiceUnity": 74,
+      "seguinte": 76,
+      "anterior": 74,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -4.748,
+        -5.629,
+        0.463
+      ],
+      "centroUnity": [
+        -4.748,
+        0.463,
+        -5.629
+      ],
+      "raioFicha": 0.2542,
+      "contornoBlenderXY": [
+        [
+          -5.098,
+          -5.923
+        ],
+        [
+          -5.061,
+          -5.624
+        ],
+        [
+          -4.971,
+          -5.443
+        ],
+        [
+          -4.93,
+          -5.214
+        ],
+        [
+          -4.885,
+          -5.115
+        ],
+        [
+          -4.338,
+          -5.299
+        ],
+        [
+          -4.37,
+          -5.369
+        ],
+        [
+          -4.415,
+          -5.679
+        ],
+        [
+          -4.508,
+          -5.802
+        ],
+        [
+          -4.54,
+          -6.178
+        ]
+      ]
+    },
+    {
+      "numero": 76,
+      "indiceUnity": 75,
+      "seguinte": 77,
+      "anterior": 75,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -4.446,
+        -4.732,
+        0.463
+      ],
+      "centroUnity": [
+        -4.446,
+        0.463,
+        -4.732
+      ],
+      "raioFicha": 0.2598,
+      "contornoBlenderXY": [
+        [
+          -4.86,
+          -5.06
+        ],
+        [
+          -4.76,
+          -4.837
+        ],
+        [
+          -4.719,
+          -4.602
+        ],
+        [
+          -4.722,
+          -4.256
+        ],
+        [
+          -4.146,
+          -4.317
+        ],
+        [
+          -4.137,
+          -4.64
+        ],
+        [
+          -4.203,
+          -5.02
+        ],
+        [
+          -4.311,
+          -5.244
+        ]
+      ]
+    },
+    {
+      "numero": 77,
+      "indiceUnity": 76,
+      "seguinte": 78,
+      "anterior": 76,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Namibe",
+      "centroBlender": [
+        -4.347,
+        -3.789,
+        0.463
+      ],
+      "centroUnity": [
+        -4.347,
+        0.463,
+        -3.789
+      ],
+      "raioFicha": 0.2545,
+      "contornoBlenderXY": [
+        [
+          -3.953,
+          -3.483
+        ],
+        [
+          -3.953,
+          -3.81
+        ],
+        [
+          -4.095,
+          -3.931
+        ],
+        [
+          -4.151,
+          -4.089
+        ],
+        [
+          -4.148,
+          -4.256
+        ],
+        [
+          -4.723,
+          -4.196
+        ],
+        [
+          -4.725,
+          -4.006
+        ],
+        [
+          -4.652,
+          -3.762
+        ],
+        [
+          -4.539,
+          -3.546
+        ],
+        [
+          -4.533,
+          -3.278
+        ]
+      ]
+    },
+    {
+      "numero": 78,
+      "indiceUnity": 77,
+      "seguinte": 79,
+      "anterior": 77,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Benguela",
+      "centroBlender": [
+        -4.047,
+        -2.94,
+        0.463
+      ],
+      "centroUnity": [
+        -4.047,
+        0.463,
+        -2.94
+      ],
+      "raioFicha": 0.2556,
+      "contornoBlenderXY": [
+        [
+          -3.956,
+          -2.508
+        ],
+        [
+          -3.458,
+          -2.823
+        ],
+        [
+          -3.592,
+          -2.982
+        ],
+        [
+          -3.949,
+          -3.241
+        ],
+        [
+          -3.953,
+          -3.419
+        ],
+        [
+          -4.532,
+          -3.214
+        ],
+        [
+          -4.531,
+          -3.171
+        ],
+        [
+          -4.493,
+          -3.038
+        ],
+        [
+          -4.339,
+          -2.803
+        ],
+        [
+          -3.967,
+          -2.527
+        ]
+      ]
+    },
+    {
+      "numero": 79,
+      "indiceUnity": 78,
+      "seguinte": 80,
+      "anterior": 78,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Geografia",
+      "categoriaId": 1,
+      "simbolo": "Geografia",
+      "nome": "Geografia",
+      "cor": "#e46469",
+      "provinciaProxima": "Benguela",
+      "centroBlender": [
+        -3.573,
+        -2.19,
+        0.463
+      ],
+      "centroUnity": [
+        -3.573,
+        0.463,
+        -2.19
+      ],
+      "raioFicha": 0.2534,
+      "contornoBlenderXY": [
+        [
+          -3.948,
+          -2.442
+        ],
+        [
+          -3.927,
+          -2.242
+        ],
+        [
+          -3.779,
+          -1.983
+        ],
+        [
+          -3.456,
+          -1.653
+        ],
+        [
+          -3.089,
+          -2.105
+        ],
+        [
+          -3.154,
+          -2.152
+        ],
+        [
+          -3.374,
+          -2.415
+        ],
+        [
+          -3.363,
+          -2.711
+        ],
+        [
+          -3.419,
+          -2.777
+        ]
+      ]
+    },
+    {
+      "numero": 80,
+      "indiceUnity": 79,
+      "seguinte": 81,
+      "anterior": 79,
+      "tipo": "Beneficio",
+      "tipoId": 2,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Beneficio",
+      "nome": "Benefício",
+      "cor": "#9099a5",
+      "provinciaProxima": "Benguela",
+      "centroBlender": [
+        -2.86,
+        -1.611,
+        0.463
+      ],
+      "centroUnity": [
+        -2.86,
+        0.463,
+        -1.611
+      ],
+      "raioFicha": 0.2588,
+      "contornoBlenderXY": [
+        [
+          -3.404,
+          -1.623
+        ],
+        [
+          -3.106,
+          -1.453
+        ],
+        [
+          -2.924,
+          -1.234
+        ],
+        [
+          -2.905,
+          -1.144
+        ],
+        [
+          -2.331,
+          -1.33
+        ],
+        [
+          -2.434,
+          -1.562
+        ],
+        [
+          -2.601,
+          -1.736
+        ],
+        [
+          -2.702,
+          -1.999
+        ],
+        [
+          -2.736,
+          -2.018
+        ],
+        [
+          -2.958,
+          -2.015
+        ],
+        [
+          -3.04,
+          -2.07
+        ]
+      ]
+    },
+    {
+      "numero": 81,
+      "indiceUnity": 80,
+      "seguinte": 82,
+      "anterior": 80,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Historia",
+      "categoriaId": 0,
+      "simbolo": "Historia",
+      "nome": "História",
+      "cor": "#f1c847",
+      "provinciaProxima": "Cuanza Sul",
+      "centroBlender": [
+        -2.576,
+        -0.735,
+        0.463
+      ],
+      "centroUnity": [
+        -2.576,
+        0.463,
+        -0.735
+      ],
+      "raioFicha": 0.2586,
+      "contornoBlenderXY": [
+        [
+          -2.895,
+          -1.084
+        ],
+        [
+          -2.868,
+          -0.917
+        ],
+        [
+          -2.853,
+          -0.326
+        ],
+        [
+          -2.237,
+          -0.304
+        ],
+        [
+          -2.285,
+          -0.441
+        ],
+        [
+          -2.288,
+          -0.95
+        ],
+        [
+          -2.323,
+          -1.27
+        ]
+      ]
+    },
+    {
+      "numero": 82,
+      "indiceUnity": 81,
+      "seguinte": 83,
+      "anterior": 81,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Deportes",
+      "categoriaId": 3,
+      "simbolo": "Deportes",
+      "nome": "Desporto",
+      "cor": "#6290f0",
+      "provinciaProxima": "Cuanza Sul",
+      "centroBlender": [
+        -2.607,
+        0.162,
+        0.463
+      ],
+      "centroUnity": [
+        -2.607,
+        0.463,
+        0.162
+      ],
+      "raioFicha": 0.2524,
+      "contornoBlenderXY": [
+        [
+          -2.482,
+          0.679
+        ],
+        [
+          -2.352,
+          0.547
+        ],
+        [
+          -2.376,
+          0.346
+        ],
+        [
+          -2.178,
+          0.064
+        ],
+        [
+          -2.192,
+          -0.179
+        ],
+        [
+          -2.215,
+          -0.243
+        ],
+        [
+          -2.834,
+          -0.265
+        ],
+        [
+          -2.783,
+          -0.098
+        ],
+        [
+          -2.921,
+          0.149
+        ],
+        [
+          -2.96,
+          0.328
+        ],
+        [
+          -3.048,
+          0.444
+        ]
+      ]
+    },
+    {
+      "numero": 83,
+      "indiceUnity": 82,
+      "seguinte": 84,
+      "anterior": 82,
+      "tipo": "Penalidad",
+      "tipoId": 3,
+      "categoria": null,
+      "categoriaId": null,
+      "simbolo": "Penalidad",
+      "nome": "Penalidade",
+      "cor": "#9099a5",
+      "provinciaProxima": "Icolo e Bengo",
+      "centroBlender": [
+        -2.96,
+        1.01,
+        0.463
+      ],
+      "centroUnity": [
+        -2.96,
+        0.463,
+        1.01
+      ],
+      "raioFicha": 0.2613,
+      "contornoBlenderXY": [
+        [
+          -2.918,
+          1.499
+        ],
+        [
+          -2.89,
+          1.37
+        ],
+        [
+          -2.649,
+          1.096
+        ],
+        [
+          -2.613,
+          0.816
+        ],
+        [
+          -2.527,
+          0.726
+        ],
+        [
+          -3.085,
+          0.493
+        ],
+        [
+          -3.129,
+          0.55
+        ],
+        [
+          -3.204,
+          0.841
+        ],
+        [
+          -3.385,
+          1.066
+        ],
+        [
+          -3.441,
+          1.182
+        ],
+        [
+          -3.461,
+          1.282
+        ]
+      ]
+    },
+    {
+      "numero": 84,
+      "indiceUnity": 83,
+      "seguinte": 1,
+      "anterior": 83,
+      "tipo": "Pregunta",
+      "tipoId": 0,
+      "categoria": "Artes",
+      "categoriaId": 4,
+      "simbolo": "Artes",
+      "nome": "Artes",
+      "cor": "#b07dd7",
+      "provinciaProxima": "Icolo e Bengo",
+      "centroBlender": [
+        -3.308,
+        1.88,
+        0.463
+      ],
+      "centroUnity": [
+        -3.308,
+        0.463,
+        1.88
+      ],
+      "raioFicha": 0.2602,
+      "contornoBlenderXY": [
+        [
+          -3.238,
+          2.403
+        ],
+        [
+          -3.161,
+          2.266
+        ],
+        [
+          -2.986,
+          1.865
+        ],
+        [
+          -2.929,
+          1.559
+        ],
+        [
+          -3.473,
+          1.342
+        ],
+        [
+          -3.546,
+          1.699
+        ],
+        [
+          -3.678,
+          2.0
+        ],
+        [
+          -3.77,
+          2.158
+        ]
+      ]
+    }
+  ],
+  "totalCasas": 84,
+  "ordemDasPerguntas": [
+    "Geografia",
+    "Historia",
+    "Deportes",
+    "Artes"
+  ],
+  "distribuicao": {
+    "perguntas": 56,
+    "especiais": 24,
+    "beneficios": 12,
+    "penalidades": 12,
+    "neutrasIncluindoPartida": 4,
+    "basePercentual": 80
+  },
+  "marcacoes": [
+    "numeros",
+    "simbolos"
+  ]
+}

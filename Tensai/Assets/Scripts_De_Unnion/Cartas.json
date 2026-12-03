@@ -19,7 +19,8 @@
     { "pregunta": "¿Quién pintó la Mona Lisa?", "respuesta1": "Pablo Picasso", "respuesta2": "Claude Monet", "respuesta3": "Leonardo da Vinci", "respuestaCorrecta": 3 },
     { "pregunta": "¿Cómo se llama la técnica de pintar con pigmentos diluidos en agua sobre papel?", "respuesta1": "Acuarela", "respuesta2": "Óleo", "respuesta3": "Mosaico", "respuestaCorrecta": 1 },
     { "pregunta": "¿Cuál de estos instrumentos se toca habitualmente con un arco?", "respuesta1": "Guitarra", "respuesta2": "Violín", "respuesta3": "Flauta", "respuestaCorrecta": 2 },
-    { "pregunta": "¿Qué arte se practica al tallar una figura en mármol?", "respuesta1": "Fotografía", "respuesta2": "Grabado", "respuesta3": "Escultura", "respuestaCorrecta": 3 }
+    { "pregunta": "¿Qué arte se practica al tallar una figura en mármol?", "respuesta1": "Fotografía", "respuesta2": "Grabado", "respuesta3": "Escultura", "respuestaCorrecta": 3 },
+    { "pregunta": "Que tradição angolana de música e dança foi inscrita na lista da UNESCO a 2 de Dezembro de 2026?", "respuesta1": "Rebita", "respuesta2": "Kazukuta", "respuesta3": "Semba", "respuestaCorrecta": 3 }
   ],
   "beneficios": [
     { "tipo":"Efecto","nombre":"Avanza 2","descripcion":"Avanzas 2 casillas.","efecto":"MoverRelativo","pasos":2 },

@@ -9,6 +9,7 @@
 // - Inventario de cartas (beneficios) con límite y efectos.
 // ============================================
 
+using static Idioma_U;
 using UnityEngine;
 using System;
 using System.Collections;
@@ -16,13 +17,12 @@ using System.Collections.Generic;
 using TMPro;
 using Random = UnityEngine.Random;
 
-public class GameManager_U : MonoBehaviour
+public partial class GameManager_U : MonoBehaviour
 {
     // ============================================
     // SECCIÓN 1: CONFIGURACIÓN GENERAL
     // ============================================
     public BonusUI_U bonusUI;
-    private readonly Dictionary<MovePlayer_U, Carta_U> botPendingBenefit = new();
 
     public enum DificultadBot { Facil, Medio, Dificil }
 
@@ -33,6 +33,13 @@ public class GameManager_U : MonoBehaviour
 
     [Header("Jugador y Bots")]
     public MovePlayer_U jugador;
+    public Tile_U[] recorrido;
+    public TMP_Text textoTurno;
+    public TMP_Text textoResultado;
+    public int PuntosBeneficio => puntosBeneficio;
+    public int PuntosPenalidad => puntosPenalidad;
+    public UnityEngine.UI.Image retratoTurno;
+    public Sprite[] retratos;
     [Range(0, 3)] public int numeroBots = 0;
     public GameObject[] prefabsBots;
     public DificultadBot dificultadBots = DificultadBot.Medio;
@@ -45,8 +52,7 @@ public class GameManager_U : MonoBehaviour
     public float botPreRollDelay = 0.6f;
     public float botPostRollDelay = 0.35f;
 
-    [Header("Inventario de Beneficios")]
-    public int maxInventario = 3;
+    public int maxInventario => 3;
 
     [Header("Distribución en Casilla")]
     public float tileSeparationRadius = 0.35f;
@@ -71,104 +77,74 @@ public class GameManager_U : MonoBehaviour
     private readonly Dictionary<MovePlayer_U, List<Carta_U>> inventario = new();
     private readonly Dictionary<MovePlayer_U, int> puntuaciones = new();
 
-    // Posiciones relativas cuando varios jugadores comparten casilla
-    private readonly Vector3[] offsets = new Vector3[]
+    private int[] fichasPorAsiento;
+    private bool esperandoTirada;
+    public int NumeroHumanos { get; private set; }
+    public MovePlayer_U Ganador { get; private set; }
+    public bool PartidaTerminada => Ganador != null;
+    public int AsientoActivo => turnOrder.Count == 0 ? -1 : turnoIndex;
+    public MovePlayer_U PeonActivo => AsientoActivo < 0 ? null : turnOrder[turnoIndex];
+    public IReadOnlyList<MovePlayer_U> Peones => turnOrder;
+    public int PuntosDe(MovePlayer_U peon) => peon && puntuaciones.TryGetValue(peon, out int puntos) ? puntos : 0;
+    public bool EsperaTiradaDe(MovePlayer_U peon) =>
+        !PartidaTerminada && esperandoTirada && turnoIndex < NumeroHumanos && PeonActivo == peon;
+
+    void Awake()
     {
-        Vector3.zero,
-        new Vector3(0.35f, 0f, 0.35f),
-        new Vector3(-0.35f, 0f, 0.35f),
-        new Vector3(0.35f, 0f, -0.35f)
-    };
+        if (dadoUI) dadoUI.BloquearDado(true);
+    }
 
-    // ============================================
-    // SECCIÓN 3: INICIO DEL JUEGO
-    // ============================================
-
-    void Start()
+    internal void LocalizarHudInicial()
     {
-        if (jugador == null)
+        if (dadoUI) Etiqueta(dadoUI.diceButton, T("Tirar dado", "Lançar o dado", "Roll dice"));
+        if (textoTurno) textoTurno.text = T("Tu turno", "O teu turno", "Your turn");
+        if (textoPuntuacion) textoPuntuacion.text = $"{Puntos}  0";
+    }
+
+    public bool IniciarPartida(int humanos, int[] seleccion)
+    {
+        if (turnOrder.Count != 0 || humanos < 1 || humanos > 4 || seleccion == null || seleccion.Length != 4)
+            return false;
+        var elegidas = new HashSet<int>(seleccion);
+        if (!elegidas.SetEquals(new[] { 0, 1, 2, 3 })) return false;
+        if (!jugador || !dadoUI || !cartaManager || prefabsBots == null || prefabsBots.Length < 3)
+            return false;
+        for (int i = 0; i < 3; i++)
+            if (!prefabsBots[i] || !prefabsBots[i].GetComponent<MovePlayer_U>()) return false;
+
+        // La miniatura del Pensador ya vive en la escena. Las otras tres se crean una sola vez.
+        var piezas = new MovePlayer_U[4];
+        piezas[0] = jugador;
+        for (int i = 1; i < piezas.Length; i++)
         {
-            Debug.LogError("❌ Asigna el MovePlayer_U del jugador en GameManager_U.");
-            return;
+            GameObject copia = Instantiate(prefabsBots[i - 1]);
+            copia.name = prefabsBots[i - 1].name;
+            piezas[i] = copia.GetComponent<MovePlayer_U>();
         }
 
-        // Vincular referencias de otros sistemas
-        if (cartaManager != null && cartaManager.dadoController == null)
-            cartaManager.dadoController = dadoUI;
-
-        // Orden de turnos: jugador + bots
-        turnOrder.Clear();
-        turnOrder.Add(jugador);
-
-        for (int i = 0; i < numeroBots; i++)
+        NumeroHumanos = humanos;
+        numeroBots = 4 - humanos;
+        fichasPorAsiento = (int[])seleccion.Clone();
+        foreach (int id in fichasPorAsiento)
         {
-            GameObject botGO;
-            
-            // Si hay prefab asignado, usarlo
-            if (i < prefabsBots.Length && prefabsBots[i] != null)
-            {
-                botGO = Instantiate(prefabsBots[i]);
-            }
-            else
-            {
-                // Crear bot simple automáticamente
-                Debug.LogWarning($"⚠️ No hay prefab asignado para el bot {i + 1}. Creando bot simple.");
-                botGO = GameObject.CreatePrimitive(PrimitiveType.Capsule);
-                botGO.name = $"Bot_{i + 1}";
-                
-                // Darle un color distintivo
-                var renderer = botGO.GetComponent<Renderer>();
-                if (renderer != null)
-                {
-                    Color[] colores = { Color.red, Color.blue, Color.green };
-                    renderer.material.color = colores[i % colores.Length];
-                }
-            }
-
-            var pm = botGO.GetComponent<MovePlayer_U>();
-            if (pm == null) pm = botGO.AddComponent<MovePlayer_U>();
-            
-            // Configurar el dado para el bot
-            pm.dado = dadoUI;
-            
-            pm.transform.position = jugador.transform.position + offsets[Mathf.Min(i + 1, offsets.Length - 1)];
-            turnOrder.Add(pm);
+            var peon = piezas[id];
+            peon.dado = dadoUI;
+            peon.ConfigurarRecorrido(recorrido, this);
+            turnOrder.Add(peon);
+            inventario.Add(peon, new List<Carta_U>(maxInventario));
+            puntuaciones.Add(peon, 0);
         }
 
-        // Inicializar estructuras
-        foreach (var p in turnOrder)
-        {
-            if (!turnosSaltados.ContainsKey(p)) turnosSaltados[p] = 0;
-            if (!inventario.ContainsKey(p)) inventario[p] = new List<Carta_U>(maxInventario);
-            puntuaciones[p] = 0;
-        }
-
-        if (textoPuntuacion != null) textoPuntuacion.text = "Tus puntos  0";
-
-        // Dado inicial
-        if (dadoUI != null)
-        {
-            dadoUI.OnRollStarted = DeshabilitarUsoDeCartas;
-            dadoUI.OnRolled = null;
-            dadoUI.BloquearDado(true);
-        }
-
-        // Cámara
-        if (thirdPersonCam != null)
-        {
-            thirdPersonCam.followHorizontalOnly = true;
-            thirdPersonCam.focusBlendTime = 0f;
-            thirdPersonCam.SetTarget(jugador.transform, smooth: false);
-            thirdPersonCam.SetUserControl(true);
-        }
-
-        if (bonusUI != null) bonusUI.SetUsoHabilitado(false);
-
+        jugador = turnOrder[0];
+        cartaManager.dadoController = dadoUI;
+        cartaManager.maxStorage = maxInventario;
+        dadoUI.OnRollStarted = DeshabilitarUsoDeCartas;
+        dadoUI.OnRolled = null;
+        dadoUI.BloquearDado(true);
+        if (thirdPersonCam) thirdPersonCam.SetTarget(jugador.transform, smooth: false);
         ArrangeAllTiles();
-        turnoIndex = 0;
-        turnoEnCurso = false;
-
         StartCoroutine(LoopTurnos());
+        return true;
     }
 
     // ============================================
@@ -176,17 +152,17 @@ public class GameManager_U : MonoBehaviour
     // ============================================
     public void QueueBotBenefit(MovePlayer_U bot, Carta_U carta)
     {
-        if (bot == null || carta == null) return;
-        botPendingBenefit[bot] = carta;
-        Debug.Log($"🤖 [{Nombre(bot)}] guardó beneficio para el próximo turno: {carta.accion}");
+        if (PartidaTerminada || !bot || carta == null || !inventario.TryGetValue(bot, out var cartas)) return;
+        if (cartas.Count < maxInventario) cartas.Add(carta);
     }
     IEnumerator LoopTurnos()
     {
-        while (true)
+        while (!PartidaTerminada)
         {
             if (turnoEnCurso) { yield return null; continue; }
 
-            var actual = CurrentPeon;
+            var actual = PeonActivo;
+            bool esHumano = turnoIndex < NumeroHumanos;
 
             // Si el jugador debe saltar turno
             if (turnosSaltados.TryGetValue(actual, out int restan) && restan > 0)
@@ -197,21 +173,30 @@ public class GameManager_U : MonoBehaviour
                 continue;
             }
 
+            cartaManager.VincularInventario(actual, inventario[actual], esHumano);
+            if (textoTurno) textoTurno.text = NombreDeAsiento(turnoIndex) + " · " + Nombre(actual);
+            if (textoPuntuacion) textoPuntuacion.text = $"{Puntos}  {PuntosDe(actual)}";
+            int ficha = fichasPorAsiento[turnoIndex];
+            if (retratoTurno && retratos != null && ficha < retratos.Length)
+                retratoTurno.sprite = retratos[ficha];
+
             // Movimiento de cámara al jugador activo
             if (thirdPersonCam != null)
             {
                 thirdPersonCam.SetUserControl(false);
                 yield return StartCoroutine(thirdPersonCam.FocusTo(actual.transform, camTravelSpeed, true));
-                bool enableUser = (actual == jugador) || allowOrbitDuringBot;
+                bool enableUser = esHumano || allowOrbitDuringBot;
                 thirdPersonCam.SetUserControl(enableUser);
             }
 
+            if (PartidaTerminada) yield break;
             turnoEnCurso = true;
 
             // Turno del jugador humano
-            if (actual == jugador)
+            if (esHumano)
             {
                 if (bonusUI != null) bonusUI.SetUsoHabilitado(true);
+                esperandoTirada = true;
                 dadoUI.OnRolled = OnJugadorTiroDado;
                 dadoUI.BloquearDado(false);
                 Debug.Log("🎲 Turno del JUGADOR. Lanza el dado.");
@@ -228,7 +213,7 @@ public class GameManager_U : MonoBehaviour
         }
     }
 
-    MovePlayer_U CurrentPeon => turnOrder[turnoIndex];
+    string NombreDeAsiento(int asiento) => asiento < NumeroHumanos ? Jugador(asiento + 1) : $"Bot{asiento - NumeroHumanos + 1}";
 
     // ============================================
     // SECCIÓN 5: RESOLUCIÓN DE TURNOS
@@ -236,14 +221,17 @@ public class GameManager_U : MonoBehaviour
 
     void OnJugadorTiroDado(int numero)
     {
+        if (PartidaTerminada) return;
+        esperandoTirada = false;
         if (bonusUI != null) bonusUI.SetUsoHabilitado(false);
         dadoUI.OnRolled = null;
         dadoUI.BloquearDado(true);
-        StartCoroutine(ResolverTurno(jugador, numero, true));
+        StartCoroutine(ResolverTurno(PeonActivo, numero, true));
     }
 
     void DeshabilitarUsoDeCartas()
     {
+        esperandoTirada = false;
         if (bonusUI != null) bonusUI.SetUsoHabilitado(false);
     }
 
@@ -251,6 +239,7 @@ public class GameManager_U : MonoBehaviour
     {
         // 1) Usar beneficio pendiente (si lo hay) ANTES de tirar
         yield return StartCoroutine(ApplyPendingBotBenefitIfAny(bot));
+        if (PartidaTerminada) yield break;
 
         // 2) Ahora sí, tirada normal
         float pre = botPreRollDelay, post = botPostRollDelay;
@@ -274,66 +263,31 @@ public class GameManager_U : MonoBehaviour
 
     private IEnumerator ApplyPendingBotBenefitIfAny(MovePlayer_U bot)
     {
-        if (!botPendingBenefit.TryGetValue(bot, out var carta)) yield break;
-
-        // Consumimos y limpiamos
-        botPendingBenefit.Remove(bot);
-
-        // Aplicamos el efecto del beneficio SIN disparar efectos de casilla.
-        // OJO: los movimientos causados por beneficios/penalidades no deben
-        // disparar preguntas/otros efectos. (Ya lo controlas desde GameManager,
-        // no desde MovePlayer_U.)
-
-        // Si tienes un helper coroutine en CartaManager_U, úsalo:
-        if (cartaManager != null)
-        {
-            yield return StartCoroutine(cartaManager.EjecutarBeneficioAplicando(bot, carta));
-        }
-        else
-        {
-            // Fallback rápido si no tienes el helper (mínimo viable):
-            switch (carta.accion)
-            {
-                case "Avanza1": yield return bot.JumpMultipleTimes(1); break;
-                case "Avanza2": yield return bot.JumpMultipleTimes(2); break;
-                case "Avanza3": yield return bot.JumpMultipleTimes(3); break;
-                case "TeletransporteAdelante":
-                    yield return bot.JumpMultipleTimes(UnityEngine.Random.Range(5, 10));
-                    break;
-                case "RepiteTurno":
-                    // Nada que mover aquí; marcar repetir tiro si quieres
-                    MarcarRepetirTirada(bot);
-                    break;
-                default:
-                    Debug.Log($"(Bot) Beneficio '{carta.accion}' sin aplicación explícita aquí.");
-                    break;
-            }
-        }
-
-        // Recolocar peones si se movió algo
+        var cartas = inventario[bot];
+        if (cartas.Count == 0) yield break;
+        var carta = cartas[0];
+        cartas.RemoveAt(0);
+        yield return cartaManager.EjecutarBeneficioAplicando(bot, carta);
         ArrangeAllTiles();
-
-        // Importante: NO resolvemos efectos de la casilla donde haya caído por el beneficio.
-        // Solo se resuelven tras la tirada normal en ResolverTurno(..)
     }
-
-
 
     IEnumerator ResolverTurno(MovePlayer_U peon, int pasos, bool esHumano)
     {
         if (dadoUI != null) dadoUI.BloquearDado(true);
 
+        pasos = AjustarTirada(peon, pasos);
         yield return StartCoroutine(peon.JumpMultipleTimes(pasos));
+        if (PartidaTerminada) yield break;
         ArrangeAllTiles();
         yield return new WaitForSeconds(0.25f);
 
         Tile_U tile = peon.GetCurrentTile();
         int cambio = 0;
-        string motivo = "Casilla neutral";
+        string motivo = T("Casilla neutral", "Casa neutra", "Neutral space");
         if (tile == null)
         {
             Debug.LogWarning("⚠️ No se encontró Tile bajo el peón.");
-            motivo = "Sin casilla";
+            motivo = T("Sin casilla", "Sem casa", "No space");
         }
         else
         {
@@ -349,10 +303,10 @@ public class GameManager_U : MonoBehaviour
                     });
                     while (!respondida) yield return null;
 
-                    motivo = "Sin pregunta";
+                    motivo = T("Sin pregunta", "Sem pergunta", "No question");
                     if (resultado.HasValue)
                     {
-                        motivo = resultado.Value ? "Acierto" : "Error";
+                        motivo = resultado.Value ? T("Acierto", "Acerto", "Correct") : T("Error", "Erro", "Incorrect");
                         cambio = resultado.Value ? puntosAcierto : -puntosError;
                         if (!resultado.Value)
                             yield return StartCoroutine(peon.Retroceder(pasos));
@@ -361,21 +315,47 @@ public class GameManager_U : MonoBehaviour
 
                 case Tile_U.TipoCasilla.Beneficio:
                     cambio = puntosBeneficio;
-                    motivo = "Beneficio";
+                    motivo = Beneficio;
                     yield return StartCoroutine(cartaManager.EjecutarBeneficioCasilla(peon, esHumano));
                     break;
 
                 case Tile_U.TipoCasilla.Penalidad:
+                    if (ConsumirInmunidad(peon)) { motivo = T("Inmunidad", "Imunidade", "Immunity"); break; }
                     cambio = -puntosPenalidad;
-                    motivo = "Penalidad";
+                    motivo = Penalidad;
                     yield return StartCoroutine(cartaManager.EjecutarPenalidadCasilla(peon, esHumano));
                     break;
             }
         }
 
+        if (PartidaTerminada) yield break;
         ArrangeAllTiles();
         RegistrarPuntos(peon, cambio, motivo);
         TerminarTurnoORepetir(peon);
+    }
+
+    internal void CompletarVuelta(MovePlayer_U peon)
+    {
+        int asiento = turnOrder.IndexOf(peon);
+        if (PartidaTerminada || asiento < 0 || peon.currentIndex != 0) return;
+        Ganador = peon;
+        turnoIndex = asiento;
+        turnoEnCurso = true;
+        esperandoTirada = false;
+        dadoUI.OnRolled = null;
+        dadoUI.OnRollStarted = null;
+        dadoUI.BloquearDado(true);
+        if (bonusUI) bonusUI.SetUsoHabilitado(false);
+        string nombre = NombreDeAsiento(asiento);
+        int puntos = PuntosDe(peon);
+        int ficha = fichasPorAsiento[asiento];
+        if (textoTurno) textoTurno.text = $"{T("Ganador", "Vencedor", "Winner")} · {nombre} · {Nombre(peon)}";
+        if (textoResultado) textoResultado.text = T("Vuelta completa", "Volta completa", "Lap complete");
+        if (textoPuntuacion) textoPuntuacion.text = $"{Puntos}  {puntos}";
+        if (retratoTurno && retratos != null && ficha < retratos.Length) retratoTurno.sprite = retratos[ficha];
+        ArrangeAllTiles();
+        var panel = GetComponent<PreparacionLocal_U>();
+        if (panel) panel.MostrarGanador(nombre, ficha, puntos);
     }
 
     void RegistrarPuntos(MovePlayer_U peon, int cambio, string motivo)
@@ -383,10 +363,16 @@ public class GameManager_U : MonoBehaviour
         puntuaciones[peon] += cambio;
         if (textoPuntuacion == null) return;
 
-        string nombre = peon == jugador ? "Tú" : Nombre(peon);
+        string nombre = NombreDeAsiento(turnoIndex);
         string color = cambio > 0 ? "#A9F5BA" : cambio < 0 ? "#FFB1B1" : "#FFFFFF";
         string variacion = cambio.ToString("+0;-0;0");
-        textoPuntuacion.text = $"Tus puntos  {puntuaciones[jugador]}\n" +
+        if (textoResultado)
+        {
+            textoPuntuacion.text = $"{Puntos}  {puntuaciones[peon]}";
+            textoResultado.text = $"{nombre} · {motivo}  <color={color}>{variacion} pts</color>";
+            return;
+        }
+        textoPuntuacion.text = $"{Puntos}  {puntuaciones[peon]}\n" +
                                $"<size=80%>{nombre} · {motivo}  <color={color}>{variacion} pts</color></size>";
     }
 
@@ -438,22 +424,11 @@ public class GameManager_U : MonoBehaviour
 
     public bool TryStoreBenefit(Carta_U carta)
     {
-        if (carta == null) return false;
-        var owner = CurrentPeon;
-        if (owner == null) return false;
-
-        if (!inventario.ContainsKey(owner))
-            inventario[owner] = new List<Carta_U>(maxInventario);
-
-        var inv = inventario[owner];
-        if (inv.Count >= maxInventario)
-        {
-            Debug.LogWarning($"[Inventario] {Nombre(owner)} inventario lleno. No se guarda '{carta.pregunta}'.");
-            return false;
-        }
-
-        inv.Add(carta);
-        Debug.Log($"[Inventario] {Nombre(owner)} guarda beneficio '{carta.pregunta}'. ({inv.Count}/{maxInventario})");
+        if (PartidaTerminada || carta == null || !PeonActivo) return false;
+        var mano = inventario[PeonActivo];
+        if (mano.Count >= maxInventario) return false;
+        mano.Add(carta);
+        cartaManager.ActualizarUIStorage();
         return true;
     }
 
@@ -461,7 +436,7 @@ public class GameManager_U : MonoBehaviour
     // SECCIÓN 9: POSICIONAMIENTO EN CASILLAS
     // ============================================
 
-    void ArrangeAllTiles()
+    public void ArrangeAllTiles()
     {
         var byTile = new Dictionary<Tile_U, List<MovePlayer_U>>();
         foreach (var p in turnOrder)
@@ -487,7 +462,11 @@ public class GameManager_U : MonoBehaviour
 
         peones.Sort((a, b) => a.GetEntityId().CompareTo(b.GetEntityId()));
 
-        Vector2[] pattern = ComputeOffsets(peones.Count, tileSeparationRadius);
+        // El radio inscrito de cada casilla permite compartir los tramos más estrechos.
+        float radio = tile.radioDisponible;
+        float factor = peones.Count == 1 ? 1f : peones.Count == 2 ? .50f : .40f;
+        float separacion = radio > 0f ? radio * (peones.Count == 4 ? .40f : .53f) : tileSeparationRadius;
+        Vector2[] pattern = ComputeOffsets(peones.Count, separacion);
         Vector3 center = tile.transform.position;
         Vector3 right = tile.transform.right;
         Vector3 forward = tile.transform.forward;
@@ -495,10 +474,12 @@ public class GameManager_U : MonoBehaviour
         for (int i = 0; i < peones.Count && i < pattern.Length; i++)
         {
             var p = peones[i];
+            if (radio > 0f) p.AjustarModelo(factor * Mathf.Min(1f, radio / .24f));
             Vector2 o = pattern[i];
             Vector3 targetPos = center + right * o.x + forward * o.y;
             targetPos.y = p.transform.position.y;
             p.transform.position = targetPos;
+            p.OrientarAlSiguiente();
         }
     }
 

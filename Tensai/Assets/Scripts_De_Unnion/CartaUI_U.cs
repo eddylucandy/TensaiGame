@@ -1,6 +1,7 @@
 // ============================================
 // CartaUI_U.cs (Unificado, con modos y reset completo)
 // ============================================
+using static Idioma_U;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
@@ -19,6 +20,14 @@ public class CartaUI_U : MonoBehaviour
     [Header("Panel base")]
     public GameObject panel;
     public Image panelFondo;
+    [Tooltip("Geografía, historia, deportes, artes, beneficio y penalidad")]
+    public Sprite[] frentes, dorsos;
+    public Image dorso;
+    public Image diagramaEfecto;
+    public Sprite[] diagramasMovimiento;
+    public GameManager_U reglas;
+    public TMP_Text puntosEfecto;
+    private Coroutine revelado;
 
     [Header("Vista pregunta")]
     public GameObject bloqueRespuestas;
@@ -29,6 +38,9 @@ public class CartaUI_U : MonoBehaviour
     public Button boton1;
     public Button boton2;
     public Button boton3;
+
+    [SerializeField] TMP_Text ayudaBeneficio, ayudaPenalidad;
+    TextMeshProUGUI tituloDorso;
 
     [Header("Título de la carta")]
     public TextMeshProUGUI textoTitulo;
@@ -173,10 +185,23 @@ public class CartaUI_U : MonoBehaviour
     void Abrir()
     {
         if (panel) panel.SetActive(true);
+        if (dorso && dorso.sprite) revelado = StartCoroutine(Revelar());
+    }
+
+    IEnumerator Revelar()
+    {
+        dorso.gameObject.SetActive(true);
+        yield return new WaitForSeconds(.30f);
+        dorso.gameObject.SetActive(false);
+        revelado = null;
     }
 
     void Cerrar()
     {
+        if (revelado != null) { StopCoroutine(revelado); revelado = null; }
+        if (dorso) dorso.gameObject.SetActive(false);
+        if (diagramaEfecto) diagramaEfecto.gameObject.SetActive(false);
+        if (puntosEfecto) puntosEfecto.gameObject.SetActive(false);
         // reset completo para no contaminar turnos siguientes
         modoActual = Modo.None;
         cartaActual = null;
@@ -214,7 +239,11 @@ public class CartaUI_U : MonoBehaviour
             (ordenRespuestas[i], ordenRespuestas[otro]) = (ordenRespuestas[otro], ordenRespuestas[i]);
         }
 
-        AplicarTema(Tile_U.NombreCategoria(categoria), carta.pregunta, Tile_U.ColorCategoria(categoria));
+        int indiceArte = categoria switch {
+            Tile_U.Categoria.Geografia => 0, Tile_U.Categoria.Historia => 1,
+            Tile_U.Categoria.Deportes => 2, Tile_U.Categoria.Artes => 3, _ => -1
+        };
+        AplicarTema(Tile_U.NombreCategoria(categoria), carta.pregunta, Tile_U.ColorCategoria(categoria), indiceArte);
         if (bloqueRespuestas) bloqueRespuestas.SetActive(true);
         if (textoRespuesta1) textoRespuesta1.text = respuestas[ordenRespuestas[0] - 1];
         if (textoRespuesta2) textoRespuesta2.text = respuestas[ordenRespuestas[1] - 1];
@@ -224,11 +253,80 @@ public class CartaUI_U : MonoBehaviour
 
     int PosicionVisibleRespuesta(int respuesta) => Array.IndexOf(ordenRespuestas, respuesta) + 1;
 
-    void AplicarTema(string titulo, string descripcion, Color color)
+    void AplicarTema(string titulo, string descripcion, Color color, int indice = -1)
     {
-        if (panelFondo) panelFondo.color = color;
+        if (modoActual == Modo.Beneficio) indice = 4;
+        if (modoActual == Modo.Penalidad) indice = 5;
+        Sprite frente = indice >= 0 && indice < (frentes?.Length ?? 0) ? frentes[indice] : null;
+        if (panelFondo) { panelFondo.sprite = frente; panelFondo.color = frente ? Color.white : color; }
+        if (dorso)
+        {
+            dorso.sprite = indice >= 0 && indice < (dorsos?.Length ?? 0) ? dorsos[indice] : null;
+            if (dorso.sprite)
+            {
+                if (!tituloDorso) CrearTituloDorso();
+                tituloDorso.text = titulo;
+            }
+        }
         if (textoTitulo) textoTitulo.text = titulo;
         if (textoPregunta) textoPregunta.text = descripcion;
+    }
+
+    void CrearTituloDorso()
+    {
+        // La cartela ilustrada tiene texto impreso. Conserva su borde y sus adornos.
+        var placa = new GameObject("Cartela traducida", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        var rect = placa.rectTransform;
+        rect.SetParent(dorso.rectTransform, false);
+        rect.anchorMin = new Vector2(.18f, .453f);
+        rect.anchorMax = new Vector2(.82f, .547f);
+        rect.offsetMin = rect.offsetMax = Vector2.zero;
+        placa.color = new Color32(244, 234, 211, 255);
+        placa.raycastTarget = false;
+
+        tituloDorso = new GameObject("Título", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        var texto = tituloDorso.rectTransform;
+        texto.SetParent(rect, false);
+        texto.anchorMin = Vector2.zero;
+        texto.anchorMax = Vector2.one;
+        texto.offsetMin = new Vector2(3, 0);
+        texto.offsetMax = new Vector2(-3, 0);
+        if (textoTitulo) tituloDorso.font = textoTitulo.font;
+        tituloDorso.color = new Color32(33, 51, 46, 255);
+        tituloDorso.alignment = TextAlignmentOptions.Center;
+        tituloDorso.fontStyle = FontStyles.Bold;
+        tituloDorso.enableAutoSizing = true;
+        tituloDorso.fontSizeMin = 16;
+        tituloDorso.fontSizeMax = 52;
+        tituloDorso.textWrappingMode = TextWrappingModes.NoWrap;
+        tituloDorso.raycastTarget = false;
+    }
+
+    void LocalizarEspecial()
+    {
+        Etiqueta(btnGuardarBeneficio, Guardar);
+        Etiqueta(btnDescartarBeneficio, T("Descartar", "Descartar", "Discard"));
+        Etiqueta(btnAceptarPenalidad, T("Aceptar", "Aceitar", "Accept"));
+        if (ayudaBeneficio) ayudaBeneficio.text = T("Guárdala para usarla al inicio de un turno.",
+            "Guarda a carta para usá-la no início de um turno.", "Keep this card to use at the start of a turn.");
+        if (ayudaPenalidad) ayudaPenalidad.text = T("El efecto se aplica al aceptar la carta.",
+            "O efeito é aplicado ao aceitares a carta.", "The effect applies when you accept the card.");
+    }
+
+    void MostrarEfecto(string accion)
+    {
+        int i = accion switch { "Avanza1" => 0, "Avanza2" => 1, "Retrocede1" => 2, "Retrocede2" => 3, _ => -1 };
+        if (diagramaEfecto)
+        {
+            diagramaEfecto.sprite = i >= 0 && i < (diagramasMovimiento?.Length ?? 0) ? diagramasMovimiento[i] : null;
+            diagramaEfecto.gameObject.SetActive(diagramaEfecto.sprite != null);
+        }
+        if (puntosEfecto && reglas)
+        {
+            int puntos = modoActual == Modo.Beneficio ? reglas.PuntosBeneficio : -reglas.PuntosPenalidad;
+            puntosEfecto.text = $"{puntos:+0;-0;0} {T("puntos", "pontos", "points")}";
+            puntosEfecto.gameObject.SetActive(true);
+        }
     }
 
     void PulsarJugador(int seleccion)
@@ -287,24 +385,28 @@ public class CartaUI_U : MonoBehaviour
     }
 
     // =================== Beneficios / Penalidades ===================
-    public void MostrarBeneficio(string titulo, string descripcion, Action<bool> onDecision)
+    public void MostrarBeneficio(string titulo, string descripcion, Action<bool> onDecision, string accion = null)
     {
         Cerrar();
         modoActual = Modo.Beneficio;
 
-        AplicarTema(string.IsNullOrEmpty(titulo) ? "Beneficio" : titulo, descripcion, Tile_U.ColorEspecial);
+        AplicarTema(string.IsNullOrEmpty(titulo) ? Beneficio : titulo, descripcion, Tile_U.ColorEspecial);
+        LocalizarEspecial();
+        MostrarEfecto(accion);
 
         if (bloqueBeneficio)   bloqueBeneficio.SetActive(true);
         Abrir();
         onBeneficioDecisionCB = onDecision;
     }
 
-    public void MostrarPenalidad(string titulo, string descripcion, Action onAceptar)
+    public void MostrarPenalidad(string titulo, string descripcion, Action onAceptar, string accion = null)
     {
         Cerrar();
         modoActual = Modo.Penalidad;
 
-        AplicarTema(string.IsNullOrEmpty(titulo) ? "Penalidad" : titulo, descripcion, Tile_U.ColorEspecial);
+        AplicarTema(string.IsNullOrEmpty(titulo) ? Penalidad : titulo, descripcion, Tile_U.ColorEspecial);
+        LocalizarEspecial();
+        MostrarEfecto(accion);
 
         if (bloquePenalidad)   bloquePenalidad.SetActive(true);
         Abrir();
@@ -317,7 +419,9 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Beneficio;
 
-        AplicarTema("Beneficio", carta?.pregunta, Tile_U.ColorEspecial);
+        AplicarTema(Beneficio, carta?.pregunta, Tile_U.ColorEspecial);
+        LocalizarEspecial();
+        MostrarEfecto(carta?.accion);
 
         if (bloqueBeneficio)   bloqueBeneficio.SetActive(true);
 
@@ -334,7 +438,9 @@ public class CartaUI_U : MonoBehaviour
         Cerrar();
         modoActual = Modo.Penalidad;
 
-        AplicarTema("Penalidad", carta?.pregunta, Tile_U.ColorEspecial);
+        AplicarTema(Penalidad, carta?.pregunta, Tile_U.ColorEspecial);
+        LocalizarEspecial();
+        MostrarEfecto(carta?.accion);
 
         if (bloquePenalidad)   bloquePenalidad.SetActive(true);
 

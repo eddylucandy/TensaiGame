@@ -1,235 +1,175 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using System.Collections;
 
-/// <summary>
-/// Cámara híbrida orbital en tercera persona (PC + móvil).
-/// - Órbita con touch/mouse
-/// - Evita iniciar drag sobre UI, pero permite continuar el drag aunque pases por encima de UI
-/// - Seguimiento suave del objetivo
-/// - Transición FocusTo
-/// </summary>
+/// <summary>Cámara orbital del participante activo, también mientras la perspectiva se muestra en el minimapa.</summary>
+[RequireComponent(typeof(Camera))]
 public class ThirdPersonCameraHybrid_U : MonoBehaviour
 {
-    [Header("Target y posición base")]
     public Transform target;
-    public float distance = 5f;
-    public float height = 2f;
-    public float focusBlendTime = 0.4f;
+    [Min(.1f)] public float distance = 3.25f;
+    public float height = .24f;
+    [Min(0f)] public float focusBlendTime = .12f;
 
-    [Header("Órbita manual")]
     public bool allowUserOrbit = true;
-    public float rotationSpeed = 0.2f;
-    public float minPitch = 5f;
-    public float maxPitch = 60f;
-
-    [Header("Seguimiento horizontal")]
+    public float rotationSpeed = .2f;
+    public float minPitch = 9f;
+    public float maxPitch = 77f;
     public bool followHorizontalOnly = true;
 
-    [Header("Transición entre objetivos")]
-    public float targetTravelSpeed = 8f;
-    public float targetArriveThreshold = 0.05f;
+    [Min(.1f)] public float targetTravelSpeed = 8f;
+    [Min(.001f)] public float targetArriveThreshold = .05f;
 
-    // --- estado ---
-    private float currentX = 0f;
-    private float currentY = 15f;
+    public Transform centroTablero;
+    public Vector2 limitesTablero = new Vector2(18.56f, 20.92f);
+    [Range(.55f, 1.8f)] public float zoom = 1f;
 
+    private Camera cam;
+    private float currentX, currentY, nivelCasilla;
     private Vector3 focusPoint;
-    private bool isTraveling = false;
+    private Vector2 ultimaPosicion;
+    private bool arrastrando;
 
-    private Vector2 lastInputPos;
-    private bool isDragging = false;
-
-    public bool IsTraveling => isTraveling;
-
-    /// Indica si el usuario está girando la cámara (útil para bloquear otras UIs)
-    public static bool IsCameraDragging { get; private set; } = false;
+    public bool IsTraveling { get; private set; }
+    public static bool IsCameraDragging { get; private set; }
+    public bool VistaCercana => zoom < .8f;
 
     void Awake()
     {
-        if (target != null) focusPoint = target.position;
+        cam = GetComponent<Camera>();
+        currentX = transform.eulerAngles.y;
+        currentY = Mathf.Clamp(Mathf.DeltaAngle(0f, transform.eulerAngles.x), minPitch, maxPitch);
+        if (target) SetTarget(target, false);
+    }
 
-        var e = transform.eulerAngles;
-        currentX = e.y;
-        currentY = Mathf.Clamp(e.x, minPitch, maxPitch);
+    void OnDisable() => TerminarArrastre();
+
+    public void SetUserControl(bool enabled)
+    {
+        allowUserOrbit = enabled;
+        if (!enabled) TerminarArrastre();
+    }
+
+    public void AlternarDetalle() => zoom = VistaCercana ? 1f : .55f;
+
+    void TerminarArrastre()
+    {
+        arrastrando = false;
+        IsCameraDragging = false;
     }
 
     void Update()
     {
-        if (!allowUserOrbit) return;
-
-        // 1) Intentar COMENZAR drag: solo si NO arrancamos sobre UI
-        if (!isDragging && TryBeginDrag())
+        // La cámara continúa siguiendo el turno en la miniatura, pero sólo la vista 3D grande recibe gestos.
+        if (!allowUserOrbit || !cam.enabled || cam.targetTexture || !target)
         {
-            lastInputPos = GetPointerPosition();
-            isDragging = true;
-            IsCameraDragging = true;
+            TerminarArrastre();
+            return;
         }
 
-        // 2) Intentar TERMINAR drag
-        if (isDragging && TryEndDrag())
+        var eventos = EventSystem.current;
+        if (Input.touchCount > 1)
         {
-            isDragging = false;
-            IsCameraDragging = false;
+            TerminarArrastre();
+            if (Input.touchCount != 2) return;
+            Touch a = Input.GetTouch(0), b = Input.GetTouch(1);
+            if (eventos && (eventos.IsPointerOverGameObject(a.fingerId) || eventos.IsPointerOverGameObject(b.fingerId))) return;
+            float previa = Vector2.Distance(a.position - a.deltaPosition, b.position - b.deltaPosition);
+            float actual = Vector2.Distance(a.position, b.position);
+            if (previa > 1f && actual > 1f) zoom = Mathf.Clamp(zoom * previa / actual, .55f, 1.8f);
+            return;
         }
 
-        // 3) Mientras haya drag, seguir leyendo delta AUNQUE el dedo pase por UI
-        if (isDragging && TryGetPointerDelta(out Vector2 delta))
+        bool inicio, pulsado, sobreUI;
+        Vector2 posicion;
+        if (Input.touchCount == 1)
         {
-            currentX += delta.x * rotationSpeed;
-            currentY -= delta.y * rotationSpeed;
-            currentY = Mathf.Clamp(currentY, minPitch, maxPitch);
+            Touch t = Input.GetTouch(0);
+            inicio = t.phase == TouchPhase.Began;
+            pulsado = t.phase != TouchPhase.Ended && t.phase != TouchPhase.Canceled;
+            sobreUI = eventos && eventos.IsPointerOverGameObject(t.fingerId);
+            posicion = t.position;
         }
+        else
+        {
+            inicio = Input.GetMouseButtonDown(0);
+            pulsado = Input.GetMouseButton(0);
+            sobreUI = eventos && eventos.IsPointerOverGameObject();
+            posicion = Input.mousePosition;
+            if (!sobreUI)
+                zoom = Mathf.Clamp(zoom * Mathf.Exp(-.13f * Input.mouseScrollDelta.y), .55f, 1.8f);
+        }
+
+        if (!pulsado) { TerminarArrastre(); return; }
+        if (inicio && !sobreUI)
+        {
+            arrastrando = true;
+            ultimaPosicion = posicion;
+        }
+        if (!arrastrando) return;
+        Vector2 delta = posicion - ultimaPosicion;
+        ultimaPosicion = posicion;
+        IsCameraDragging = true;
+        currentX = Mathf.Repeat(currentX + delta.x * rotationSpeed, 360f);
+        currentY = Mathf.Clamp(currentY - delta.y * rotationSpeed, minPitch, maxPitch);
+    }
+
+    Vector3 PuntoDeMira(Transform ficha, bool horizontal)
+    {
+        Vector3 punto = ficha.position;
+        if (horizontal) punto.y = nivelCasilla;
+        return punto;
     }
 
     void LateUpdate()
     {
-        if (target == null) return;
-
-        // actualizar foco (blend cuando no hay viaje FocusTo)
-        if (!isTraveling)
+        if (!target) return;
+        if (!IsTraveling)
         {
-            Vector3 desired = target.position;
-            if (followHorizontalOnly) desired.y = focusPoint.y;
-
-            if (focusBlendTime > 0f)
-            {
-                float k = 1f - Mathf.Exp(-Time.deltaTime / Mathf.Max(0.0001f, focusBlendTime));
-                focusPoint = Vector3.Lerp(focusPoint, desired, Mathf.Clamp01(k));
-            }
-            else
-            {
-                focusPoint = desired;
-            }
+            Vector3 destino = PuntoDeMira(target, followHorizontalOnly);
+            float mezcla = focusBlendTime > 0f ? 1f - Mathf.Exp(-Time.deltaTime / focusBlendTime) : 1f;
+            focusPoint = Vector3.Lerp(focusPoint, destino, mezcla);
         }
 
-        // aplicar rotación/posición
-        Quaternion rot = Quaternion.Euler(currentY, currentX, 0f);
-        Vector3 offset = rot * new Vector3(0f, height, -distance);
-        transform.position = focusPoint + offset;
-        transform.LookAt(focusPoint + Vector3.up * 1.5f);
-    }
-
-    // -------- API pública --------
-
-    public IEnumerator FocusTo(Transform newTarget, float? travelSpeedOverride = null, bool? keepHorizontalOnly = null)
-    {
-        if (newTarget == null) yield break;
-
-        target = newTarget;
-        isTraveling = true;
-
-        float speed = travelSpeedOverride ?? targetTravelSpeed;
-        bool lockY = keepHorizontalOnly ?? followHorizontalOnly;
-
-        while (true)
+        Quaternion rotacion = Quaternion.Euler(currentY, currentX, 0f);
+        if (centroTablero)
         {
-            Vector3 desired = newTarget.position;
-            if (lockY) desired.y = focusPoint.y;
-
-            focusPoint = Vector3.MoveTowards(focusPoint, desired, speed * Time.deltaTime);
-            if ((focusPoint - desired).sqrMagnitude <= targetArriveThreshold * targetArriveThreshold)
-            {
-                focusPoint = desired;
-                break;
-            }
-            yield return null;
+            Vector3 mirada = focusPoint + Vector3.up * height;
+            transform.SetPositionAndRotation(mirada - (rotacion * Vector3.forward) * (distance * zoom), rotacion);
         }
-
-        isTraveling = false;
+        else
+        {
+            transform.position = focusPoint + rotacion * new Vector3(0f, height, -distance * zoom);
+            transform.LookAt(focusPoint + Vector3.up * 1.5f);
+        }
     }
 
     public void SetTarget(Transform newTarget, bool smooth = true)
     {
-        if (newTarget == null) return;
+        if (!newTarget) return;
         target = newTarget;
+        nivelCasilla = newTarget.position.y;
+        if (!smooth) focusPoint = newTarget.position;
+    }
 
-        if (!smooth)
+    public IEnumerator FocusTo(Transform newTarget, float? travelSpeedOverride = null, bool? keepHorizontalOnly = null)
+    {
+        if (!newTarget) yield break;
+        SetTarget(newTarget);
+        IsTraveling = true;
+        bool horizontal = keepHorizontalOnly ?? followHorizontalOnly;
+        float velocidad = Mathf.Max(.1f, travelSpeedOverride ?? targetTravelSpeed);
+        while (newTarget && target == newTarget)
         {
-            Vector3 desired = newTarget.position;
-            if (followHorizontalOnly) desired.y = focusPoint.y;
-            focusPoint = desired;
-        }
-    }
-
-    public void SetUserControl(bool enabled) => allowUserOrbit = enabled;
-
-    // -------- Helpers de input --------
-
-    private Vector2 GetPointerPosition()
-    {
-        if (Input.touchCount > 0) return Input.GetTouch(0).position;
-        return (Vector2)Input.mousePosition;
-    }
-
-    private bool IsPointerOverUIAny()
-    {
-        // mouse
-        if (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject())
-            return true;
-
-        // touch
-        if (EventSystem.current != null && Input.touchCount > 0)
-        {
-            var t = Input.GetTouch(0);
-            if (EventSystem.current.IsPointerOverGameObject(t.fingerId))
-                return true;
-        }
-        return false;
-    }
-
-    /// Solo permite iniciar el drag si el primer toque/click NO está sobre UI
-    private bool TryBeginDrag()
-    {
-        if (IsPointerOverUIAny()) return false;
-
-        if (Input.touchCount == 1)
-            return Input.GetTouch(0).phase == TouchPhase.Began;
-
-        return Input.GetMouseButtonDown(0);
-    }
-
-    private bool TryEndDrag()
-    {
-        if (Input.touchCount == 0)
-            return isDragging && !Input.GetMouseButton(0);
-
-        if (Input.touchCount == 1)
-        {
-            var t = Input.GetTouch(0);
-            return t.phase == TouchPhase.Ended || t.phase == TouchPhase.Canceled;
-        }
-        return isDragging;
-    }
-
-    /// Si YA estamos arrastrando, NO bloqueamos por UI (permite pasar por encima de cartas)
-    private bool TryGetPointerDelta(out Vector2 delta)
-    {
-        delta = Vector2.zero;
-
-        // Solo bloqueamos por UI si NO hay drag activo
-        if (!isDragging && IsPointerOverUIAny()) return false;
-
-        if (Input.touchCount == 1)
-        {
-            var t = Input.GetTouch(0);
-            if (t.phase == TouchPhase.Moved)
+            Vector3 destino = PuntoDeMira(newTarget, horizontal);
+            focusPoint = Vector3.MoveTowards(focusPoint, destino, velocidad * Time.deltaTime);
+            if ((focusPoint - destino).sqrMagnitude <= targetArriveThreshold * targetArriveThreshold)
             {
-                delta = t.deltaPosition;
-                return true;
+                focusPoint = destino;
+                break;
             }
-            lastInputPos = t.position;
-            return false;
+            yield return null;
         }
-
-        if (Input.GetMouseButton(0))
-        {
-            Vector2 cur = (Vector2)Input.mousePosition;
-            delta = cur - lastInputPos;
-            lastInputPos = cur;
-            return delta.sqrMagnitude > 0f;
-        }
-
-        return false;
+        IsTraveling = false;
     }
 }

@@ -1,115 +1,104 @@
+using static Idioma_U;
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
-/// <summary>
-/// Alterna entre la vista principal y la del minimapa SOLO cuando se hace clic
-/// DENTRO del RawImage del minimapa. Ignora cualquier clic en otras partes del Canvas.
-/// </summary>
+/// <summary>Alterna las dos cámaras de la misma escena entre la pantalla y la miniatura interactiva.</summary>
 [RequireComponent(typeof(GraphicRaycaster))]
 public class CameraSwitcher_U : MonoBehaviour, IPointerClickHandler
 {
-    [Header("Cámaras")]
-    [Tooltip("Cámara principal del juego.")]
     public Camera mainCamera;
-
-    [Tooltip("Cámara del minimapa.")]
     public Camera minimapCamera;
-
-    [Header("Renderización UI")]
-    [Tooltip("Imagen UI que muestra el minimapa (el área clicable).")]
     public RawImage minimapImage;
-
-    [Header("Texturas de Renderizado")]
-    [Tooltip("Textura usada por la cámara principal cuando no está en pantalla completa.")]
     public RenderTexture mainCameraTexture;
-
-    [Tooltip("Textura usada por la cámara del minimapa cuando está en vista pequeña.")]
     public RenderTexture minimapTexture;
 
-    private bool isMinimapFullView = false;
+    public GameObject numeros, simbolos;
+    public TMPro.TMP_Text textoVista, textoMarcas, textoDetalle;
+    public ThirdPersonCameraHybrid_U orbita;
+    public Vector2 dimensionesTablero;
+
+    DiscoMinimapa_U mascaraMiniatura;
+
+    public bool VistaSuperior { get; private set; }
 
     void Awake()
     {
-        if (minimapImage != null)
+        if (minimapImage)
         {
-            // MUY IMPORTANTE: solo el RawImage del minimapa debe ser raycasteable.
             minimapImage.raycastTarget = true;
+            mascaraMiniatura = minimapImage.GetComponentInParent<DiscoMinimapa_U>();
+            // UGUI omite los filtros de gráficos padres que no reciben raycasts.
+            if (mascaraMiniatura) mascaraMiniatura.raycastTarget = true;
         }
+        if (dimensionesTablero == Vector2.zero && orbita && orbita.centroTablero)
+            dimensionesTablero = orbita.limitesTablero;
+        SetFullView(false);
     }
 
-    /// <summary>
-    /// Recibe el clic del sistema de eventos. Solo alterna si el clic fue sobre el RawImage del minimapa.
-    /// </summary>
+    void LateUpdate()
+    {
+        if (minimapCamera && dimensionesTablero.x > 0f && dimensionesTablero.y > 0f)
+        {
+            float ancho = dimensionesTablero.x / Mathf.Max(.01f, minimapCamera.aspect);
+            float alto = VistaSuperior || !mascaraMiniatura
+                ? Mathf.Max(dimensionesTablero.y, ancho)
+                : new Vector2(ancho, dimensionesTablero.y).magnitude;
+            minimapCamera.orthographicSize = alto * .555f;
+        }
+        if (textoDetalle && orbita)
+            textoDetalle.SetText(VistaSuperior ? T("Ver ficha", "Ver peça", "View piece")
+                : orbita.VistaCercana ? T("Alejar", "Afastar", "Zoom out") : T("Acercar ficha", "Aproximar peça", "Zoom in"));
+    }
+
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (!ClickedInsideMinimap(eventData)) return;
-        ToggleCameraView();
+        if (!minimapImage || eventData.button != PointerEventData.InputButton.Left) return;
+        if (mascaraMiniatura && !mascaraMiniatura.IsRaycastLocationValid(eventData.position, eventData.enterEventCamera)) return;
+        var receptor = eventData.pointerCurrentRaycast.gameObject;
+        if (receptor && receptor.transform.IsChildOf(minimapImage.transform)) ToggleCameraView();
     }
 
-    /// <summary>
-    /// Verifica con precisión si el clic cayó DENTRO del rect del minimapa.
-    /// </summary>
-    private bool ClickedInsideMinimap(PointerEventData eventData)
+    public void ToggleCameraView() => SetFullView(!VistaSuperior);
+
+    static void MostrarEn(Camera camara, RenderTexture textura, bool enPantalla)
     {
-        if (minimapImage == null) return false;
-
-        // 1) El objeto bajo el puntero debe ser EXACTAMENTE el RawImage del minimapa
-        if (eventData.pointerEnter != minimapImage.gameObject)
-        {
-            // Como a veces hay un "Mask" o "Border", hacemos una comprobación geométrica también:
-            return RectTransformUtility.RectangleContainsScreenPoint(
-                minimapImage.rectTransform,
-                eventData.position,
-                eventData.pressEventCamera
-            );
-        }
-
-        // 2) Verificación geométrica extra por seguridad
-        return RectTransformUtility.RectangleContainsScreenPoint(
-            minimapImage.rectTransform,
-            eventData.position,
-            eventData.pressEventCamera
-        );
+        if (!camara) return;
+        camara.targetTexture = enPantalla ? null : textura;
+        camara.enabled = enPantalla || textura != null;
+        if (enPantalla) camara.ResetAspect();
+        else if (textura) camara.aspect = (float)textura.width / textura.height;
     }
 
-    /// <summary>
-    /// Alterna entre:
-    /// - Vista normal: cámara principal grande, minimapa pequeño.
-    /// - Vista invertida: minimapa grande, cámara principal pequeña.
-    /// </summary>
-    private void ToggleCameraView()
-    {
-        isMinimapFullView = !isMinimapFullView;
-
-        if (isMinimapFullView)
-        {
-            // Minimapa a pantalla completa
-            if (minimapCamera) minimapCamera.targetTexture = null;           // pantalla
-            if (mainCamera)    mainCamera.targetTexture    = mainCameraTexture; // a textura
-            if (minimapImage)  minimapImage.texture        = mainCameraTexture;
-
-            if (mainCamera)    mainCamera.enabled = false;
-            if (minimapCamera) minimapCamera.enabled = true;
-        }
-        else
-        {
-            // Vista normal
-            if (mainCamera)    mainCamera.targetTexture    = null;           // pantalla
-            if (minimapCamera) minimapCamera.targetTexture = minimapTexture; // a textura
-            if (minimapImage)  minimapImage.texture        = minimapTexture;
-
-            if (mainCamera)    mainCamera.enabled = true;
-            if (minimapCamera) minimapCamera.enabled = true;
-        }
-    }
-
-    /// <summary>
-    /// Permite forzar la vista deseada desde otros scripts si lo necesitas.
-    /// </summary>
     public void SetFullView(bool minimapFull)
     {
-        if (isMinimapFullView == minimapFull) return;
-        ToggleCameraView();
+        VistaSuperior = minimapFull;
+        MostrarEn(mainCamera, mainCameraTexture, !VistaSuperior);
+        MostrarEn(minimapCamera, minimapTexture, VistaSuperior);
+        if (minimapImage) minimapImage.texture = VistaSuperior ? mainCameraTexture : minimapTexture;
+        ActualizarEtiquetas();
+    }
+
+    public void AlternarDetalle()
+    {
+        if (VistaSuperior) SetFullView(false);
+        else if (orbita) orbita.AlternarDetalle();
+    }
+
+    public void AlternarMarcas()
+    {
+        if (!numeros || !simbolos) return;
+        bool mostrarNumeros = !numeros.activeSelf;
+        numeros.SetActive(mostrarNumeros);
+        simbolos.SetActive(!mostrarNumeros);
+        ActualizarEtiquetas();
+    }
+
+    public void ActualizarEtiquetas()
+    {
+        if (textoVista) textoVista.text = VistaSuperior ? T("Perspectiva", "Perspectiva", "Perspective")
+            : T("Vista superior", "Vista de cima", "Top view");
+        if (textoMarcas) textoMarcas.text = numeros && numeros.activeSelf ? T("Ver símbolos", "Ver símbolos", "Show symbols")
+            : T("Ver números", "Ver números", "Show numbers");
     }
 }

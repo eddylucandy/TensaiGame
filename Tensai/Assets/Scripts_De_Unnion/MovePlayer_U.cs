@@ -19,6 +19,9 @@ public class MovePlayer_U : MonoBehaviour
     [Header("Estado")]
     public int currentIndex = 0;
 
+    public int AvanceNeto { get; private set; }
+    private GameManager_U partida;
+    private bool Finalizada => partida && partida.PartidaTerminada;
     private Transform[] tiles;
     private bool isMoving = false;
 
@@ -28,41 +31,42 @@ public class MovePlayer_U : MonoBehaviour
     /// </summary>
     [HideInInspector] public bool ignoreLandingEffects = false;
 
+    [Min(0)] public float alturaBase = 1f;
+    public Transform modelo;
+    [Tooltip("Ángulo del frente de la escultura, medido desde +Z en sus ejes locales.")]
+    public float yawFrenteModelo;
+    private Vector3 escalaModelo;
+
+    void Awake()
+    {
+        if (modelo) escalaModelo = modelo.localScale;
+    }
+
     void Start()
     {
-        CargarTilesDesdeTablero();
-        if (tiles.Length > 0)
-            transform.position = tiles[Mathf.Clamp(currentIndex, 0, tiles.Length - 1)].position + Vector3.up;
+        if (tiles == null) ConfigurarRecorrido(null);
     }
 
-    void CargarTilesDesdeTablero()
+    public void ConfigurarRecorrido(Tile_U[] recorrido, GameManager_U director = null)
     {
-        Transform tablero = GameObject.Find("Board")?.transform;
-        if (tablero == null)
+        partida = director;
+        AvanceNeto = 0;
+        if (recorrido == null || recorrido.Length == 0)
         {
-            Debug.LogError("No se encontró el objeto 'Board'");
-            tiles = new Transform[0];
-            return;
+            var tablero = GameObject.Find("Board");
+            recorrido = tablero ? tablero.GetComponentsInChildren<Tile_U>() : System.Array.Empty<Tile_U>();
+            System.Array.Sort(recorrido, (a, b) => Numero(a.name).CompareTo(Numero(b.name)));
         }
-
-        tiles = new Transform[tablero.childCount];
-        for (int i = 0; i < tablero.childCount; i++)
-            tiles[i] = tablero.GetChild(i);
-
-        System.Array.Sort(tiles, (a, b) =>
-        {
-            int na = ExtraerNumero(a.name);
-            int nb = ExtraerNumero(b.name);
-            return na.CompareTo(nb);
-        });
-
-        currentIndex = Mathf.Clamp(currentIndex, 0, Mathf.Max(tiles.Length - 1, 0));
+        tiles = System.Array.ConvertAll(recorrido, casilla => casilla.transform);
+        TeleportAIndiceSeguro(currentIndex);
     }
 
-    int ExtraerNumero(string nombre)
+    private static int Numero(string nombre) =>
+        int.TryParse(Regex.Match(nombre, @"\d+").Value, out int n) ? n : 0;
+
+    public void AjustarModelo(float escala)
     {
-        string t = Regex.Match(nombre, @"\d+").Value;
-        return int.TryParse(t, out int n) ? n : 0;
+        if (modelo) modelo.localScale = escalaModelo * escala;
     }
 
     // --------------------------
@@ -71,7 +75,7 @@ public class MovePlayer_U : MonoBehaviour
     public IEnumerator JumpMultipleTimes(int cantidad)
     {
 
-        if (isMoving || tiles.Length == 0 || cantidad <= 0) yield break;
+        if (Finalizada || isMoving || tiles == null || tiles.Length == 0 || cantidad <= 0) yield break;
 
         bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
@@ -80,9 +84,15 @@ public class MovePlayer_U : MonoBehaviour
         {
             currentIndex = (currentIndex + 1) % tiles.Length;
             yield return JumpTo(tiles[currentIndex].position);
+            AvanceNeto++;
+            if (currentIndex == 0 && AvanceNeto >= tiles.Length && partida)
+            {
+                partida.CompletarVuelta(this);
+                if (Finalizada) yield break;
+            }
         }
 
-        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
+        if (!Finalizada && dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
     // --------------------------
@@ -90,7 +100,7 @@ public class MovePlayer_U : MonoBehaviour
     // --------------------------
     public IEnumerator Retroceder(int pasos)
     {
-        if (isMoving || tiles.Length == 0 || pasos <= 0) yield break;
+        if (Finalizada || isMoving || tiles == null || tiles.Length == 0 || pasos <= 0) yield break;
 
         bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
@@ -98,18 +108,19 @@ public class MovePlayer_U : MonoBehaviour
         for (int i = 0; i < pasos; i++)
         {
             currentIndex = (currentIndex - 1 + tiles.Length) % tiles.Length;
-            yield return JumpTo(tiles[currentIndex].position);
+            yield return JumpTo(tiles[currentIndex].position, haciaAtras: true);
+            AvanceNeto--;
         }
 
-        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
+        if (!Finalizada && dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
     // --------------------------
     // Teletransporte animado
     // --------------------------
-    public IEnumerator IrACasilla(int indiceCasilla)
+    public IEnumerator IrACasilla(int indiceCasilla, int pasosHaciaAtras = 0)
     {
-        if (isMoving || tiles.Length == 0) yield break;
+        if (Finalizada || isMoving || tiles == null || tiles.Length == 0) yield break;
 
         bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
         if (dado != null) dado.BloquearDado(true);
@@ -117,29 +128,45 @@ public class MovePlayer_U : MonoBehaviour
         int destino = Mathf.Clamp(indiceCasilla, 0, tiles.Length - 1);
         currentIndex = destino;
         yield return JumpTo(tiles[currentIndex].position);
+        if (pasosHaciaAtras > 0) AvanceNeto -= pasosHaciaAtras;
+        else if (destino == 0) AvanceNeto = 0;
 
-        if (dado != null) dado.BloquearDado(dadoEstabaBloqueado);
+        if (!Finalizada && dado != null) dado.BloquearDado(dadoEstabaBloqueado);
     }
 
+    // Un intercambio cambia el lugar de la ficha, pero conserva la distancia que ha recorrido.
     public void TeleportAIndiceSeguro(int indice)
     {
-        Transform tablero = GameObject.Find("Board")?.transform;
-        if (tablero == null || tablero.childCount == 0) return;
-
-        indice = Mathf.Clamp(indice, 0, tablero.childCount - 1);
-        currentIndex = indice;
-        transform.position = tablero.GetChild(currentIndex).position + Vector3.up;
+        if (Finalizada || tiles == null || tiles.Length == 0) return;
+        currentIndex = Mathf.Clamp(indice, 0, tiles.Length - 1);
+        transform.position = tiles[currentIndex].position + Vector3.up * alturaBase;
+        OrientarAlSiguiente();
     }
 
     // --------------------------
     // Helpers
     // --------------------------
-    IEnumerator JumpTo(Vector3 destino)
+    public void OrientarAlSiguiente()
+    {
+        if (tiles == null || tiles.Length < 2) return;
+        MirarDireccion(tiles[(currentIndex + 1) % tiles.Length].position - transform.position);
+    }
+
+    void MirarDireccion(Vector3 direccion)
+    {
+        direccion.y = 0f;
+        if (direccion.sqrMagnitude < .000001f) return;
+        transform.rotation = Quaternion.LookRotation(direccion) * Quaternion.Euler(0f, -yawFrenteModelo, 0f);
+    }
+
+    IEnumerator JumpTo(Vector3 destino, bool haciaAtras = false)
     {
         isMoving = true;
 
         Vector3 start = transform.position;
-        Vector3 end = destino + Vector3.up;
+        Vector3 end = destino + Vector3.up * alturaBase;
+
+        MirarDireccion(haciaAtras ? tiles[(currentIndex + 1) % tiles.Length].position - destino : end - start);
 
         float t = 0f;
         while (t < moveDuration)
@@ -155,6 +182,7 @@ public class MovePlayer_U : MonoBehaviour
         }
 
         transform.position = end;
+        OrientarAlSiguiente();
         isMoving = false;
     }
 

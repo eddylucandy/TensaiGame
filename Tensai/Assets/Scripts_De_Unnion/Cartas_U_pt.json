@@ -1,0 +1,257 @@
+{
+  "historia": [
+    {
+      "pregunta": "Em que ano Angola conquistou a independência?",
+      "respuesta1": "1975",
+      "respuesta2": "1961",
+      "respuesta3": "1980",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Quem foi o primeiro Presidente de Angola?",
+      "respuesta1": "Agostinho Neto",
+      "respuesta2": "José Eduardo dos Santos",
+      "respuesta3": "Jonas Savimbi",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Que cidade foi a capital do antigo Reino do Kongo?",
+      "respuesta1": "Mbanza Kongo",
+      "respuesta2": "Malanje",
+      "respuesta3": "Luanda",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "Qual é a capital de Angola?",
+      "respuesta1": "Luanda",
+      "respuesta2": "Benguela",
+      "respuesta3": "Huambo",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Em que província fica a mina de diamantes de Catoca?",
+      "respuesta1": "Lunda Norte",
+      "respuesta2": "Lunda Sul",
+      "respuesta3": "Moxico",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "De que província é capital o Lubango?",
+      "respuesta1": "Huíla",
+      "respuesta2": "Huambo",
+      "respuesta3": "Benguela",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Por que cidade do Moxico passa o caminho-de-ferro do Corredor do Lobito?",
+      "respuesta1": "Saurimo",
+      "respuesta2": "Menongue",
+      "respuesta3": "Luena",
+      "respuestaCorrecta": 3
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "Qual destes é um recurso natural importante para Angola?",
+      "respuesta1": "Petróleo",
+      "respuesta2": "Cobre",
+      "respuesta3": "Lítio",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "benefits": [
+    {
+      "pregunta": "Avanças 1 casa extra.",
+      "accion": "Avanza1"
+    },
+    {
+      "pregunta": "Avanças 2 casas extra.",
+      "accion": "Avanza2"
+    },
+    {
+      "pregunta": "Repete a tua jogada.",
+      "accion": "RepiteTurno"
+    },
+    {
+      "pregunta": "Trocas de posição com outro jogador.",
+      "accion": "Intercambia"
+    },
+    {
+      "pregunta": "Avanças 3 casas extra.",
+      "accion": "Avanza3"
+    },
+    {
+      "pregunta": "Ficas imune a penalizações durante 1 turno.",
+      "accion": "Inmunidad"
+    },
+    {
+      "pregunta": "Lanças o dado duas vezes na próxima jogada.",
+      "accion": "DobleDado"
+    },
+    {
+      "pregunta": "Avanças para uma casa aleatória à tua frente.",
+      "accion": "TeletransporteAdelante"
+    },
+    {
+      "pregunta": "Escolhes o resultado do próximo lançamento.",
+      "accion": "ElegirDado"
+    },
+    {
+      "pregunta": "Roubas uma carta especial de outro jogador.",
+      "accion": "RobarCarta"
+    }
+  ],
+  "penalty": [
+    {
+      "pregunta": "Recua 1 casa.",
+      "accion": "Retrocede1"
+    },
+    {
+      "pregunta": "Recua 2 casas.",
+      "accion": "Retrocede2"
+    },
+    {
+      "pregunta": "Recua 3 casas.",
+      "accion": "Retrocede3"
+    },
+    {
+      "pregunta": "Perdes o próximo turno.",
+      "accion": "PierdeTurno"
+    },
+    {
+      "pregunta": "Voltas à casa de partida.",
+      "accion": "IrSalida"
+    },
+    {
+      "pregunta": "Trocas de posição com o último jogador.",
+      "accion": "IntercambiaUltimo"
+    },
+    {
+      "pregunta": "Perdes todas as tuas cartas especiais.",
+      "accion": "PerderCartas"
+    },
+    {
+      "pregunta": "Ficas sem lançar o dado durante 2 turnos.",
+      "accion": "BloquearDados"
+    },
+    {
+      "pregunta": "Recua para uma casa aleatória.",
+      "accion": "TeletransporteAtras"
+    },
+    {
+      "pregunta": "Só podes avançar 1 casa durante 3 turnos.",
+      "accion": "MovimientoLimitado"
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "Que desporto se pratica no Girabola?",
+      "respuesta1": "Futebol",
+      "respuesta2": "Andebol",
+      "respuesta3": "Basquetebol",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Contra que selecção jogou Angola na final masculina do AfroBasket de 2025?",
+      "respuesta1": "Senegal",
+      "respuesta2": "Egipto",
+      "respuesta3": "Mali",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Em que ano Angola se estreou no Mundial masculino de futebol?",
+      "respuesta1": "2002",
+      "respuesta2": "2006",
+      "respuesta3": "2010",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Em que desporto se bate num volante com uma raquete?",
+      "respuesta1": "Ténis",
+      "respuesta2": "Badmínton",
+      "respuesta3": "Squash",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Em que desporto se lança a bola para um cesto?",
+      "respuesta1": "Basquetebol",
+      "respuesta2": "Andebol",
+      "respuesta3": "Voleibol",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Em que desporto se chama maratona a uma corrida de longa distância?",
+      "respuesta1": "Ciclismo",
+      "respuesta2": "Remo",
+      "respuesta3": "Atletismo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Em que prova do atletismo se usa uma vara?",
+      "respuesta1": "Lançamento do disco",
+      "respuesta2": "Salto com vara",
+      "respuesta3": "Salto em comprimento",
+      "respuestaCorrecta": 2
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "Em que superfície se traçam tradicionalmente os desenhos sona?",
+      "respuesta1": "Argila",
+      "respuesta2": "Areia",
+      "respuesta3": "Madeira",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Que material inspira a peça do Pensador no Tensai?",
+      "respuesta1": "Madeira entalhada",
+      "respuesta2": "Pedra polida",
+      "respuesta3": "Bronze fundido",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Que escritor angolano escreveu o romance Mayombe?",
+      "respuesta1": "Ondjaki",
+      "respuesta2": "Luandino Vieira",
+      "respuesta3": "Pepetela",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Quem pintou a Mona Lisa?",
+      "respuesta1": "Pablo Picasso",
+      "respuesta2": "Claude Monet",
+      "respuesta3": "Leonardo da Vinci",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Como se chama a técnica de pintar com pigmentos diluídos em água sobre papel?",
+      "respuesta1": "Aguarela",
+      "respuesta2": "Óleo",
+      "respuesta3": "Mosaico",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Qual destes instrumentos se costuma tocar com um arco?",
+      "respuesta1": "Guitarra",
+      "respuesta2": "Violino",
+      "respuesta3": "Flauta",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Que arte se pratica ao esculpir uma figura em mármore?",
+      "respuesta1": "Fotografia",
+      "respuesta2": "Gravura",
+      "respuesta3": "Escultura",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Que tradição angolana de música e dança foi inscrita na lista da UNESCO em 2026?",
+      "respuesta1": "Rebita",
+      "respuesta2": "Kazukuta",
+      "respuesta3": "Semba",
+      "respuestaCorrecta": 3
+    }
+  ]
+}

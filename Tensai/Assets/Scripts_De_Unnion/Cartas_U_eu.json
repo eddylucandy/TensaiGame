@@ -1,0 +1,257 @@
+{
+  "historia": [
+    {
+      "pregunta": "In what year did Angola gain independence?",
+      "respuesta1": "1975",
+      "respuesta2": "1961",
+      "respuesta3": "1980",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Who was the first president of Angola?",
+      "respuesta1": "Agostinho Neto",
+      "respuesta2": "José Eduardo dos Santos",
+      "respuesta3": "Jonas Savimbi",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which city was the capital of the former Kingdom of Kongo?",
+      "respuesta1": "Mbanza Kongo",
+      "respuesta2": "Malanje",
+      "respuesta3": "Luanda",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "What is the capital of Angola?",
+      "respuesta1": "Luanda",
+      "respuesta2": "Benguela",
+      "respuesta3": "Huambo",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which province is home to the Catoca diamond mine?",
+      "respuesta1": "Lunda Norte",
+      "respuesta2": "Lunda Sul",
+      "respuesta3": "Moxico",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which province is Lubango the capital of?",
+      "respuesta1": "Huíla",
+      "respuesta2": "Huambo",
+      "respuesta3": "Benguela",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which city in Moxico does the Lobito Corridor railway pass through?",
+      "respuesta1": "Saurimo",
+      "respuesta2": "Menongue",
+      "respuesta3": "Luena",
+      "respuestaCorrecta": 3
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "Which of these is a key natural resource in Angola?",
+      "respuesta1": "Oil",
+      "respuesta2": "Copper",
+      "respuesta3": "Lithium",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "benefits": [
+    {
+      "pregunta": "Move forward 1 extra space.",
+      "accion": "Avanza1"
+    },
+    {
+      "pregunta": "Move forward 2 extra spaces.",
+      "accion": "Avanza2"
+    },
+    {
+      "pregunta": "Take another turn.",
+      "accion": "RepiteTurno"
+    },
+    {
+      "pregunta": "Swap places with another player.",
+      "accion": "Intercambia"
+    },
+    {
+      "pregunta": "Move forward 3 extra spaces.",
+      "accion": "Avanza3"
+    },
+    {
+      "pregunta": "Gain immunity from penalties for 1 turn.",
+      "accion": "Inmunidad"
+    },
+    {
+      "pregunta": "Roll twice on your next turn.",
+      "accion": "DobleDado"
+    },
+    {
+      "pregunta": "Teleport forward to a random space.",
+      "accion": "TeletransporteAdelante"
+    },
+    {
+      "pregunta": "Choose the result of your next roll.",
+      "accion": "ElegirDado"
+    },
+    {
+      "pregunta": "Steal a special card from another player.",
+      "accion": "RobarCarta"
+    }
+  ],
+  "penalty": [
+    {
+      "pregunta": "Move back 1 space.",
+      "accion": "Retrocede1"
+    },
+    {
+      "pregunta": "Move back 2 spaces.",
+      "accion": "Retrocede2"
+    },
+    {
+      "pregunta": "Move back 3 spaces.",
+      "accion": "Retrocede3"
+    },
+    {
+      "pregunta": "Miss your next turn.",
+      "accion": "PierdeTurno"
+    },
+    {
+      "pregunta": "Return to the starting space.",
+      "accion": "IrSalida"
+    },
+    {
+      "pregunta": "Swap places with the player in last place.",
+      "accion": "IntercambiaUltimo"
+    },
+    {
+      "pregunta": "Lose all your special cards.",
+      "accion": "PerderCartas"
+    },
+    {
+      "pregunta": "You cannot roll for 2 turns.",
+      "accion": "BloquearDados"
+    },
+    {
+      "pregunta": "Teleport backwards to a random space.",
+      "accion": "TeletransporteAtras"
+    },
+    {
+      "pregunta": "You can only move 1 space for 3 turns.",
+      "accion": "MovimientoLimitado"
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "Which sport is played in the Girabola?",
+      "respuesta1": "Football",
+      "respuesta2": "Handball",
+      "respuesta3": "Basketball",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which team did Angola face in the 2025 men’s AfroBasket final?",
+      "respuesta1": "Senegal",
+      "respuesta2": "Egypt",
+      "respuesta3": "Mali",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "In what year did Angola make its men’s FIFA World Cup debut?",
+      "respuesta1": "2002",
+      "respuesta2": "2006",
+      "respuesta3": "2010",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "In which sport do players hit a shuttlecock with a racket?",
+      "respuesta1": "Tennis",
+      "respuesta2": "Badminton",
+      "respuesta3": "Squash",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "In which sport do players score by putting a ball through a hoop?",
+      "respuesta1": "Basketball",
+      "respuesta2": "Handball",
+      "respuesta3": "Volleyball",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "In which sport is a long-distance race called a marathon?",
+      "respuesta1": "Cycling",
+      "respuesta2": "Rowing",
+      "respuesta3": "Athletics",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which athletics event uses a pole?",
+      "respuesta1": "Discus throw",
+      "respuesta2": "Pole vault",
+      "respuesta3": "Long jump",
+      "respuestaCorrecta": 2
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "On what surface are sona drawings traditionally traced?",
+      "respuesta1": "Clay",
+      "respuesta2": "Sand",
+      "respuesta3": "Wood",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which material inspired the Thinker piece in Tensai?",
+      "respuesta1": "Carved wood",
+      "respuesta2": "Polished stone",
+      "respuesta3": "Cast bronze",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which Angolan writer wrote the novel Mayombe?",
+      "respuesta1": "Ondjaki",
+      "respuesta2": "Luandino Vieira",
+      "respuesta3": "Pepetela",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Who painted the Mona Lisa?",
+      "respuesta1": "Pablo Picasso",
+      "respuesta2": "Claude Monet",
+      "respuesta3": "Leonardo da Vinci",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "What is the technique of painting on paper with pigments diluted in water called?",
+      "respuesta1": "Watercolour",
+      "respuesta2": "Oil painting",
+      "respuesta3": "Mosaic",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "Which of these instruments is usually played with a bow?",
+      "respuesta1": "Guitar",
+      "respuesta2": "Violin",
+      "respuesta3": "Flute",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which art form involves carving a figure out of marble?",
+      "respuesta1": "Photography",
+      "respuesta2": "Printmaking",
+      "respuesta3": "Sculpture",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which Angolan music and dance tradition did UNESCO add to its list in 2026?",
+      "respuesta1": "Rebita",
+      "respuesta2": "Kazukuta",
+      "respuesta3": "Semba",
+      "respuestaCorrecta": 3
+    }
+  ]
+}

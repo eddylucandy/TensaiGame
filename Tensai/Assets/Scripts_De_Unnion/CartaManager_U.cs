@@ -15,9 +15,8 @@ public class CartaManager_U : MonoBehaviour
     // =========================
     // 1) Trivia (JSON)
     // =========================
-    [Header("Archivo JSON de Preguntas (Trivia)")]
-    [Tooltip("Si se deja vacío, cargará Resources/cartas.json")]
-    public TextAsset cartasTriviaJSON;
+    [Header("Barajas por idioma")]
+    [SerializeField] private TextAsset cartasEspanol, cartasPortugues, cartasIngles;
 
     [Header("Game flow")]
     public GameManager_U gameManager;
@@ -31,10 +30,6 @@ public class CartaManager_U : MonoBehaviour
     // =========================
     // 2) Especiales (JSON)
     // =========================
-    [Header("Archivo JSON de Cartas Especiales")]
-    [Tooltip("Contiene las cartas de beneficios y penalidades.")]
-    public TextAsset cartasEspecialesJSON;
-
     [Header("Cartas especiales - Beneficios")]
     public List<Carta_U> benefits = new();
 
@@ -52,6 +47,25 @@ public class CartaManager_U : MonoBehaviour
     [Header("Inventario del jugador")]
     public List<Carta_U> storage = new();
     public int maxStorage = 3;
+    private MovePlayer_U propietario;
+    private List<Carta_U> manoEnPantalla;
+    private bool usandoCarta;
+
+    public void VincularInventario(MovePlayer_U peon, List<Carta_U> mano, bool esHumano)
+    {
+        propietario = peon;
+        storage = mano;
+        if (bonusUI)
+        {
+            bonusUI.SetUsoHabilitado(false);
+            if (esHumano)
+            {
+                manoEnPantalla = mano;
+                bonusUI.MostrarPropietario(peon, gameManager.AsientoActivo + 1);
+                ActualizarUIStorage();
+            }
+        }
+    }
 
     public static CartaManager_U instancia;
 
@@ -66,78 +80,50 @@ public class CartaManager_U : MonoBehaviour
     {
         instancia = this;
         if (gameManager == null) gameManager = FindObjectOfType<GameManager_U>();
-        CargarCartasTriviaDesdeJSON();
-        CargarCartasEspecialesDesdeJSON();
+        CargarMazo(IdiomaJuego.Espanol);
     }
 
     void Start()
     {
-        storage.Clear();
         ActualizarUIStorage();
     }
 
     // =========================
     // 5) Carga de JSON
     // =========================
-    void CargarCartasTriviaDesdeJSON()
+    public bool CargarMazo(IdiomaJuego idioma)
     {
-        try
+        TextAsset archivo = idioma switch
         {
-            string json = cartasTriviaJSON != null
-                ? cartasTriviaJSON.text
-                : Resources.Load<TextAsset>("cartas")?.text;
-
-            if (string.IsNullOrEmpty(json))
-            {
-                Debug.LogError("❌ No se encontró el archivo JSON de trivia.");
-                return;
-            }
-
-            var db = JsonUtility.FromJson<CartasDB_U>(json);
-            if (db == null)
-            {
-                Debug.LogError("❌ Error al parsear el JSON de trivia.");
-                return;
-            }
-
-            preguntas[Tile_U.Categoria.Historia] = db.historia ?? new();
-            preguntas[Tile_U.Categoria.Geografia] = db.geografia ?? new();
-            preguntas[Tile_U.Categoria.Ciencia] = db.ciencia ?? new();
-            preguntas[Tile_U.Categoria.Deportes] = db.deportes ?? new();
-            preguntas[Tile_U.Categoria.Artes] = db.artes ?? new();
-        }
-        catch (Exception e)
-        {
-            Debug.LogError($"Error al cargar cartas trivia: {e.Message}");
-        }
-    }
-
-    void CargarCartasEspecialesDesdeJSON()
-    {
-        if (cartasEspecialesJSON == null)
-        {
-            Debug.LogWarning("⚠️ No hay JSON de cartas especiales.");
-            return;
-        }
+            IdiomaJuego.PortuguesAngola => cartasPortugues,
+            IdiomaJuego.Ingles => cartasIngles,
+            _ => cartasEspanol
+        };
 
         try
         {
-            var root = JsonUtility.FromJson<CartasEspecialesRoot_U>(cartasEspecialesJSON.text);
-            if (root == null || root.Cards == null || root.Cards.Count == 0)
+            var db = archivo ? JsonUtility.FromJson<CartasDB_U>(archivo.text) : null;
+            if (db == null || db.historia == null || db.geografia == null || db.ciencia == null ||
+                db.deportes == null || db.artes == null || db.benefits == null || db.penalty == null)
             {
-                Debug.LogError("❌ JSON de especiales vacío o mal formado.");
-                return;
+                Debug.LogError($"Mazo incompleto o sin asignar: {idioma}");
+                return false;
             }
 
-            var data = root.Cards[0];
-            benefits = data.benefits ?? new();
-            penalty  = data.penalty  ?? new();
-
-            Debug.Log($"✅ Especiales: Beneficios={benefits.Count}, Penalidades={penalty.Count}");
+            barajas.Clear();
+            preguntas[Tile_U.Categoria.Historia] = db.historia;
+            preguntas[Tile_U.Categoria.Geografia] = db.geografia;
+            preguntas[Tile_U.Categoria.Ciencia] = db.ciencia;
+            preguntas[Tile_U.Categoria.Deportes] = db.deportes;
+            preguntas[Tile_U.Categoria.Artes] = db.artes;
+            benefits = db.benefits;
+            penalty = db.penalty;
+            return true;
         }
         catch (Exception e)
         {
-            Debug.LogError($"❌ Error al cargar cartas especiales: {e.Message}");
+            Debug.LogError($"Error al cargar el mazo {idioma}: {e.Message}");
+            return false;
         }
     }
 
@@ -192,45 +178,6 @@ public class CartaManager_U : MonoBehaviour
         return pick;
     }
 
-    public IEnumerator EjecutarBeneficioAplicando(MovePlayer_U pj, Carta_U carta)
-{
-    if (pj == null || carta == null) yield break;
-
-    switch (carta.accion)
-    {
-        case "Avanza1":
-            yield return pj.JumpMultipleTimes(1);
-            break;
-
-        case "Avanza2":
-            yield return pj.JumpMultipleTimes(2);
-            break;
-
-        case "Avanza3":
-            yield return pj.JumpMultipleTimes(3);
-            break;
-
-        case "TeletransporteAdelante":
-            yield return pj.JumpMultipleTimes(UnityEngine.Random.Range(5, 10));
-            break;
-
-        case "RepiteTurno":
-            // Si quieres que el bot repita tirada automáticamente:
-            // Busca el GameManager y marca repetir turno para este peón
-            var gm = FindObjectOfType<GameManager_U>();
-            if (gm != null) gm.MarcarRepetirTirada(pj);
-            break;
-
-        // Añade aquí otros beneficios que tengas (DobleDado, ElegirDado, etc.)
-        default:
-            Debug.LogWarning($"[CartaManager_U] Beneficio '{carta.accion}' no implementado en EjecutarBeneficioAplicando.");
-            break;
-    }
-
-    // IMPORTANTE: no resuelvas aquí la casilla en la que caiga tras moverse.
-    // La resolución de casilla solo ocurre en GameManager_U.ResolverTurno() tras la tirada normal.
-}
-
     // =========================
     // 7) Especiales (para GameManager_U)
     // =========================
@@ -245,9 +192,9 @@ public class CartaManager_U : MonoBehaviour
 
             bool? guardar = null;
             cartaUI.MostrarBeneficio(
-                "Beneficio",
+                Idioma_U.Beneficio,
                 carta.pregunta,
-                decision => guardar = decision);
+                decision => guardar = decision, carta.accion);
 
             while (!guardar.HasValue) yield return null;
 
@@ -257,10 +204,7 @@ public class CartaManager_U : MonoBehaviour
                 IntentarAgregarCarta(carta, () => completado = true);
                 while (!completado) yield return null;
             }
-            else
-            {
-                yield return EjecutarBeneficioAplicando(pj, carta);
-            }
+
         }
         else
         {
@@ -296,9 +240,9 @@ public class CartaManager_U : MonoBehaviour
         {
             bool acepto = false;
             cartaUI.MostrarPenalidad(
-                "Penalidad",
+                Idioma_U.Penalidad,
                 carta.pregunta,
-                () => acepto = true);
+                () => acepto = true, carta.accion);
 
             while (!acepto) yield return null;
         }
@@ -328,7 +272,7 @@ public class CartaManager_U : MonoBehaviour
         instancia.StartCoroutine(instancia.EjecutarPenalidadAplicando(jugador, carta));
     }
 
-    IEnumerator EjecutarBeneficioAplicando(MovePlayer_U j, Carta_U carta, Action onDone = null)
+    public IEnumerator EjecutarBeneficioAplicando(MovePlayer_U j, Carta_U carta, Action onDone = null)
     {
         if (j == null || carta == null) { onDone?.Invoke(); yield break; }
 
@@ -343,13 +287,12 @@ public class CartaManager_U : MonoBehaviour
                 break;
 
             case "RepiteTurno":
-                // Si gestionas repetir turno, hazlo desde GameManager_U.
-                // Aquí no hay movimiento.
+                if (gameManager) gameManager.MarcarRepetirTirada(j);
                 break;
 
             // Añade aquí otros efectos no-movimiento si los tienes.
             default:
-                Debug.Log($"⚠️ Beneficio no reconocido: {carta.accion}");
+                if (gameManager) yield return gameManager.AplicarEspecialDelMazo(j, carta.accion);
                 break;
         }
 
@@ -369,11 +312,11 @@ public class CartaManager_U : MonoBehaviour
             case "IrSalida":   yield return StartCoroutine(MoverSinEfectos(j, j.IrACasilla(0))); break;
 
             case "PierdeTurno":
-                // si controlas el "pierde turno" en GameManager_U, márcalo allí.
+                if (gameManager) gameManager.AplicarSaltarTurnos(j, 1);
                 break;
 
             default:
-                Debug.Log($"⚠️ Penalidad no reconocida: {carta.accion}");
+                if (gameManager) yield return gameManager.AplicarEspecialDelMazo(j, carta.accion);
                 break;
         }
 
@@ -387,6 +330,7 @@ public class CartaManager_U : MonoBehaviour
         j.ignoreLandingEffects = true;    // <- tu MovePlayer_U debe tener este flag
         yield return StartCoroutine(movimiento);
         j.ignoreLandingEffects = false;
+        if (gameManager) gameManager.ArrangeAllTiles();
     }
 
     // =========================
@@ -433,24 +377,34 @@ public class CartaManager_U : MonoBehaviour
 
     public void UsarCartaDelStorage(int index, MovePlayer_U jugador)
     {
-        if (index < 0 || index >= storage.Count) return;
+        if (usandoCarta || jugador != propietario || !gameManager ||
+            !gameManager.EsperaTiradaDe(jugador) || dadoController.EstaBloqueado ||
+            index < 0 || index >= storage.Count) return;
 
         var carta = storage[index];
-
-        // Aplica en modo silencioso vía EjecutarBeneficio/Penalidad
-        if (carta.accion.Contains("Retrocede") || carta.accion == "PierdeTurno" || carta.accion == "IrSalida")
-            EjecutarPenalidad(carta, jugador);
-        else
-            EjecutarBeneficio(carta, jugador);
-
         storage.RemoveAt(index);
         ActualizarUIStorage();
+        StartCoroutine(AplicarCartaGuardada(jugador, carta));
+    }
+
+    IEnumerator AplicarCartaGuardada(MovePlayer_U peon, Carta_U carta)
+    {
+        usandoCarta = true;
+        dadoController.BloquearDado(true);
+        if (bonusUI) bonusUI.SetUsoHabilitado(false);
+        bool esPenalidad = carta.accion is "Retrocede1" or "Retrocede2" or "Retrocede3" or "IrSalida" or "PierdeTurno";
+        yield return esPenalidad ? EjecutarPenalidadAplicando(peon, carta) : EjecutarBeneficioAplicando(peon, carta);
+        usandoCarta = false;
+        if (gameManager.EsperaTiradaDe(peon))
+        {
+            dadoController.BloquearDado(false);
+            if (bonusUI) bonusUI.SetUsoHabilitado(true);
+        }
     }
 
     public void ActualizarUIStorage()
     {
-        if (bonusUI != null)
-            bonusUI.ActualizarUI(storage);
+        if (bonusUI && manoEnPantalla != null) bonusUI.ActualizarUI(manoEnPantalla);
     }
 
     // =========================

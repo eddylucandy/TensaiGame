@@ -13,6 +13,13 @@
       "respuesta2": "José Eduardo dos Santos",
       "respuesta3": "Jonas Savimbi",
       "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿Qué ciudad fue la capital del antiguo reino del Kongo?",
+      "respuesta1": "Mbanza Kongo",
+      "respuesta2": "Malanje",
+      "respuesta3": "Luanda",
+      "respuestaCorrecta": 1
     }
   ],
   "geografia": [
@@ -22,6 +29,27 @@
       "respuesta2": "Benguela",
       "respuesta3": "Huambo",
       "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿En qué provincia está la mina de diamantes de Catoca?",
+      "respuesta1": "Lunda Norte",
+      "respuesta2": "Lunda Sul",
+      "respuesta3": "Moxico",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿De qué provincia es capital Lubango?",
+      "respuesta1": "Huíla",
+      "respuesta2": "Huambo",
+      "respuesta3": "Benguela",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿Por qué ciudad de Moxico pasa el ferrocarril del Corredor de Lobito?",
+      "respuesta1": "Saurimo",
+      "respuesta2": "Menongue",
+      "respuesta3": "Luena",
+      "respuestaCorrecta": 3
     }
   ],
   "ciencia": [
@@ -34,27 +62,196 @@
     }
   ],
   "benefits": [
-    { "pregunta": "¡Beneficio! Avanzas 1 casilla extra", "accion": "Avanza1" },
-    { "pregunta": "¡Beneficio! Avanzas 2 casillas extra", "accion": "Avanza2" },
-    { "pregunta": "¡Beneficio! Repites tu turno", "accion": "RepiteTurno" },
-    { "pregunta": "¡Beneficio! Intercambias posición con otro jugador", "accion": "Intercambia" },
-    { "pregunta": "¡Beneficio! Avanzas 3 casillas extra", "accion": "Avanza3" },
-    { "pregunta": "¡Beneficio! Inmune a penalidades por 1 turno", "accion": "Inmunidad" },
-    { "pregunta": "¡Beneficio! Doble dado en próximo turno", "accion": "DobleDado" },
-    { "pregunta": "¡Beneficio! Teletransporte a casilla aleatoria adelante", "accion": "TeletransporteAdelante" },
-    { "pregunta": "¡Beneficio! Eliges el resultado del próximo dado", "accion": "ElegirDado" },
-    { "pregunta": "¡Beneficio! Robas una carta especial de otro jugador", "accion": "RobarCarta" }
+    {
+      "pregunta": "Avanzas 1 casilla extra",
+      "accion": "Avanza1"
+    },
+    {
+      "pregunta": "Avanzas 2 casillas extra",
+      "accion": "Avanza2"
+    },
+    {
+      "pregunta": "Repites tu turno",
+      "accion": "RepiteTurno"
+    },
+    {
+      "pregunta": "Intercambias posición con otro jugador",
+      "accion": "Intercambia"
+    },
+    {
+      "pregunta": "Avanzas 3 casillas extra",
+      "accion": "Avanza3"
+    },
+    {
+      "pregunta": "Inmune a penalidades por 1 turno",
+      "accion": "Inmunidad"
+    },
+    {
+      "pregunta": "Doble dado en próximo turno",
+      "accion": "DobleDado"
+    },
+    {
+      "pregunta": "Teletransporte a casilla aleatoria adelante",
+      "accion": "TeletransporteAdelante"
+    },
+    {
+      "pregunta": "Eliges el resultado del próximo dado",
+      "accion": "ElegirDado"
+    },
+    {
+      "pregunta": "Robas una carta especial de otro jugador",
+      "accion": "RobarCarta"
+    }
   ],
   "penalty": [
-    { "pregunta": "¡Penalidad! Retrocedes 1 casilla", "accion": "Retrocede1" },
-    { "pregunta": "¡Penalidad! Retrocedes 2 casillas", "accion": "Retrocede2" },
-    { "pregunta": "¡Penalidad! Retrocedes 3 casillas", "accion": "Retrocede3" },
-    { "pregunta": "¡Penalidad! Pierdes el siguiente turno", "accion": "PierdeTurno" },
-    { "pregunta": "¡Penalidad! Regresas a la casilla de salida", "accion": "IrSalida" },
-    { "pregunta": "¡Penalidad! Intercambias posición con el último jugador", "accion": "IntercambiaUltimo" },
-    { "pregunta": "¡Penalidad! Pierdes todas tus cartas especiales", "accion": "PerderCartas" },
-    { "pregunta": "¡Penalidad! Dados bloqueados por 2 turnos", "accion": "BloquearDados" },
-    { "pregunta": "¡Penalidad! Teletransporte a casilla aleatoria atrás", "accion": "TeletransporteAtras" },
-    { "pregunta": "¡Penalidad! Solo puedes moverte 1 casilla por 3 turnos", "accion": "MovimientoLimitado" }
+    {
+      "pregunta": "Retrocedes 1 casilla",
+      "accion": "Retrocede1"
+    },
+    {
+      "pregunta": "Retrocedes 2 casillas",
+      "accion": "Retrocede2"
+    },
+    {
+      "pregunta": "Retrocedes 3 casillas",
+      "accion": "Retrocede3"
+    },
+    {
+      "pregunta": "Pierdes el siguiente turno",
+      "accion": "PierdeTurno"
+    },
+    {
+      "pregunta": "Regresas a la casilla de salida",
+      "accion": "IrSalida"
+    },
+    {
+      "pregunta": "Intercambias posición con el último jugador",
+      "accion": "IntercambiaUltimo"
+    },
+    {
+      "pregunta": "Pierdes todas tus cartas especiales",
+      "accion": "PerderCartas"
+    },
+    {
+      "pregunta": "Dados bloqueados por 2 turnos",
+      "accion": "BloquearDados"
+    },
+    {
+      "pregunta": "Teletransporte a casilla aleatoria atrás",
+      "accion": "TeletransporteAtras"
+    },
+    {
+      "pregunta": "Solo puedes moverte 1 casilla por 3 turnos",
+      "accion": "MovimientoLimitado"
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "¿Qué deporte se juega en el Girabola?",
+      "respuesta1": "Fútbol",
+      "respuesta2": "Balonmano",
+      "respuesta3": "Baloncesto",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿Contra qué selección jugó Angola la final masculina del AfroBasket de 2025?",
+      "respuesta1": "Senegal",
+      "respuesta2": "Egipto",
+      "respuesta3": "Malí",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿En qué año debutó Angola en el Mundial masculino de fútbol?",
+      "respuesta1": "2002",
+      "respuesta2": "2006",
+      "respuesta3": "2010",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿En qué deporte se golpea un volante con una raqueta?",
+      "respuesta1": "Tenis",
+      "respuesta2": "Bádminton",
+      "respuesta3": "Squash",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿En qué deporte se encesta el balón en un aro?",
+      "respuesta1": "Baloncesto",
+      "respuesta2": "Balonmano",
+      "respuesta3": "Voleibol",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿En qué deporte se llama maratón a una carrera de larga distancia?",
+      "respuesta1": "Ciclismo",
+      "respuesta2": "Remo",
+      "respuesta3": "Atletismo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿En qué prueba del atletismo se usa una pértiga?",
+      "respuesta1": "Lanzamiento de disco",
+      "respuesta2": "Salto con pértiga",
+      "respuesta3": "Salto de longitud",
+      "respuestaCorrecta": 2
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "¿Sobre qué superficie se trazan tradicionalmente los dibujos sona?",
+      "respuesta1": "Arcilla",
+      "respuesta2": "Arena",
+      "respuesta3": "Madera",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué material inspira la ficha del Pensador en Tensai?",
+      "respuesta1": "Madera tallada",
+      "respuesta2": "Piedra pulida",
+      "respuesta3": "Bronce fundido",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿Qué escritor angoleño escribió la novela Mayombe?",
+      "respuesta1": "Ondjaki",
+      "respuesta2": "Luandino Vieira",
+      "respuesta3": "Pepetela",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Quién pintó la Mona Lisa?",
+      "respuesta1": "Pablo Picasso",
+      "respuesta2": "Claude Monet",
+      "respuesta3": "Leonardo da Vinci",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Cómo se llama la técnica de pintar con pigmentos diluidos en agua sobre papel?",
+      "respuesta1": "Acuarela",
+      "respuesta2": "Óleo",
+      "respuesta3": "Mosaico",
+      "respuestaCorrecta": 1
+    },
+    {
+      "pregunta": "¿Cuál de estos instrumentos se toca habitualmente con un arco?",
+      "respuesta1": "Guitarra",
+      "respuesta2": "Violín",
+      "respuesta3": "Flauta",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué arte se practica al tallar una figura en mármol?",
+      "respuesta1": "Fotografía",
+      "respuesta2": "Grabado",
+      "respuesta3": "Escultura",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué tradición angoleña de música y danza inscribió la UNESCO en su lista en 2026?",
+      "respuesta1": "Rebita",
+      "respuesta2": "Kazukuta",
+      "respuesta3": "Semba",
+      "respuestaCorrecta": 3
+    }
   ]
 }

@@ -1,3 +1,4 @@
+using static Idioma_U;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -26,6 +27,8 @@ public class BonusUI_U : MonoBehaviour
     // === Estado interno ===
     private readonly List<GameObject> storageSlots = new List<GameObject>();
     private int cartaSeleccionadaIndex = -1;
+    private TextMeshProUGUI tituloMano;
+    private int numeroJugador;
 
     /// <summary>
     /// Candado de uso: TRUE solo en tu turno y antes de tirar el dado.
@@ -38,6 +41,7 @@ public class BonusUI_U : MonoBehaviour
         storageSlots.Add(storageCard2);
         storageSlots.Add(storageCard3);
 
+        CrearTituloMano();
         foreach (var slot in storageSlots)
             if (slot) slot.SetActive(false);
         CerrarPanelExplicacion();
@@ -53,6 +57,49 @@ public class BonusUI_U : MonoBehaviour
             btnCerrarPanel.onClick.RemoveAllListeners();
             btnCerrarPanel.onClick.AddListener(CerrarPanelExplicacion);
         }
+    }
+
+    private void CrearTituloMano()
+    {
+        if (!storageCard1) return;
+        var bandeja = storageCard1.transform.parent;
+        var fondo = new GameObject("Cabecera del inventario", typeof(RectTransform), typeof(Image));
+        var rect = (RectTransform)fondo.transform;
+        rect.SetParent(bandeja, false);
+        rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
+        rect.sizeDelta = new Vector2(182, 24);
+        var banda = fondo.GetComponent<Image>();
+        banda.color = new Color32(27, 43, 41, 246);
+        banda.raycastTarget = false;
+
+        var etiqueta = new GameObject("Titular y cantidad", typeof(RectTransform), typeof(TextMeshProUGUI));
+        tituloMano = etiqueta.GetComponent<TextMeshProUGUI>();
+        tituloMano.rectTransform.SetParent(rect, false);
+        tituloMano.rectTransform.anchorMin = Vector2.zero;
+        tituloMano.rectTransform.anchorMax = Vector2.one;
+        tituloMano.rectTransform.offsetMin = new Vector2(8, 0);
+        tituloMano.rectTransform.offsetMax = new Vector2(-8, 0);
+        if (cardExplainingText) tituloMano.font = cardExplainingText.font;
+        tituloMano.textWrappingMode = TextWrappingModes.NoWrap;
+        tituloMano.enableAutoSizing = true;
+        tituloMano.fontSizeMin = 11;
+        tituloMano.fontSizeMax = 13;
+        tituloMano.fontSize = 13;
+        tituloMano.fontStyle = FontStyles.Bold;
+        tituloMano.alignment = TextAlignmentOptions.Left;
+        tituloMano.color = new Color32(249, 233, 192, 255);
+        tituloMano.raycastTarget = false;
+        foreach (var slot in storageSlots)
+            if (slot) ((RectTransform)slot.transform).anchoredPosition += Vector2.up * 26;
+        fondo.SetActive(false);
+    }
+
+    public void MostrarPropietario(MovePlayer_U peon, int numero)
+    {
+        if (!gameObject.activeSelf) gameObject.SetActive(true);
+        jugador = peon;
+        numeroJugador = numero;
+        if (tituloMano) tituloMano.transform.parent.gameObject.SetActive(true);
     }
 
     /// <summary>
@@ -72,6 +119,7 @@ public class BonusUI_U : MonoBehaviour
     public void ActualizarUI(List<Carta_U> cartas)
     {
         CerrarPanelExplicacion();
+        if (tituloMano) tituloMano.text = $"{Jugador(numeroJugador)} · {T("Cartas", "Cartas", "Cards")} {cartas.Count}/{storageSlots.Count}";
         foreach (var slot in storageSlots)
             if (slot) slot.SetActive(false);
 
@@ -84,10 +132,11 @@ public class BonusUI_U : MonoBehaviour
             TextMeshProUGUI txt = slot.GetComponentInChildren<TextMeshProUGUI>();
             if (txt != null)
             {
-                txt.text = $"<b>Beneficio</b>\n{ObtenerResumenCarta(cartas[i])}";
+                txt.text = ResumenCarta(cartas[i]);
             }
 
-            Button boton = slot.GetComponent<Button>() ?? slot.AddComponent<Button>();
+            if (!slot.TryGetComponent<Button>(out var boton))
+                boton = slot.AddComponent<Button>();
             int index = i;
             boton.onClick.RemoveAllListeners();
             boton.onClick.AddListener(() =>
@@ -100,38 +149,55 @@ public class BonusUI_U : MonoBehaviour
         }
     }
 
-    private string ObtenerResumenCarta(Carta_U carta)
+    internal static string ResumenCarta(Carta_U carta)
     {
         return carta.accion switch
         {
-            "Avanza1" => "Avanza +1",
-            "Avanza2" => "Avanza +2",
-            "Avanza3" => "Avanza +3",
-            "RepiteTurno" => "Repite turno",
-            "Intercambia" => "Intercambiar",
-            "Inmunidad" => "Inmunidad",
-            "DobleDado" => "Doble dado",
-            "TeletransporteAdelante" => "Teletransporte+",
-            "ElegirDado" => "Elegir dado",
-            "RobarCarta" => "Robar carta",
-            "Retrocede1" => "Retrocede -1",
-            "Retrocede2" => "Retrocede -2",
-            "Retrocede3" => "Retrocede -3",
-            "PierdeTurno" => "Pierde turno",
-            "IrSalida" => "A salida",
-            _ => "Especial"
+            "Avanza1" => T("Avanza +1", "Avança +1", "Forward +1"),
+            "Avanza2" => T("Avanza +2", "Avança +2", "Forward +2"),
+            "Avanza3" => T("Avanza +3", "Avança +3", "Forward +3"),
+            "RepiteTurno" => T("Repite turno", "Repete o turno", "Extra turn"),
+            "Intercambia" => T("Intercambiar", "Trocar de posição", "Swap places"),
+            "Inmunidad" => T("Inmunidad", "Imunidade", "Immunity"),
+            "DobleDado" => T("Doble dado", "Dado duplo", "Double roll"),
+            "TeletransporteAdelante" => T("Teletransporte+", "Teletransporte +", "Teleport forward"),
+            "ElegirDado" => T("Elegir dado", "Escolher o dado", "Choose roll"),
+            "RobarCarta" => T("Robar carta", "Roubar carta", "Steal a card"),
+            "Retrocede1" => T("Retrocede -1", "Recua -1", "Back -1"),
+            "Retrocede2" => T("Retrocede -2", "Recua -2", "Back -2"),
+            "Retrocede3" => T("Retrocede -3", "Recua -3", "Back -3"),
+            "PierdeTurno" => T("Pierde turno", "Perde o turno", "Miss a turn"),
+            "IrSalida" => T("A salida", "Volta à partida", "Back to start"),
+            _ => T("Especial", "Especial", "Special")
         };
     }
 
     private void MostrarInfoCarta(int index, Carta_U carta)
     {
         cartaSeleccionadaIndex = index;
+        Etiqueta(btnUsarCarta, Usar);
+        Etiqueta(btnCerrarPanel, Idioma_U.Cerrar);
 
-        if (cardExplaining) cardExplaining.SetActive(true);
+        if (cardExplaining)
+        {
+            cardExplaining.SetActive(true);
+
+            // El detalle se abre sobre el HUD; las decisiones de sustitución tienen prioridad.
+            if (!cardExplaining.TryGetComponent<Canvas>(out var lienzo))
+                lienzo = cardExplaining.AddComponent<Canvas>();
+
+            if (lienzo)
+            {
+                lienzo.overrideSorting = true;
+                lienzo.sortingOrder = 1;
+                if (!cardExplaining.TryGetComponent<GraphicRaycaster>(out _))
+                    cardExplaining.AddComponent<GraphicRaycaster>();
+            }
+        }
 
         if (cardExplainingText)
-            cardExplainingText.text = $"<b>Beneficio</b>\n\n{carta.pregunta}\n\n" +
-                                      (puedeUsarAhora ? "Pulsa 'Usar' para activar esta carta." : "Sólo puedes usar cartas al inicio de tu turno, antes de tirar.");
+            cardExplainingText.text = $"<b>{Beneficio}</b>\n\n{carta.pregunta}\n\n" +
+                                      (puedeUsarAhora ? T("Pulsa «Usar» para activar esta carta.", "Carrega em «Usar» para activar esta carta.", "Select Use to play this card.") : T("Sólo puedes usar cartas al inicio de tu turno, antes de tirar.", "Só podes usar cartas no início do teu turno, antes de lançares o dado.", "You can only play cards at the start of your turn, before rolling."));
 
         if (btnUsarCarta)
         {

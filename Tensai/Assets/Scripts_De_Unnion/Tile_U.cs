@@ -1,3 +1,4 @@
+using static Idioma_U;
 using UnityEngine;
 
 /// <summary>
@@ -83,6 +84,8 @@ public class Tile_U : MonoBehaviour
     [Tooltip("Categoría de pregunta asociada (solo válida si tipo = Pregunta).")]
     public Categoria categoria = Categoria.Historia;
 
+    [Min(0)] public float radioDisponible;
+
     private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
     private static readonly int LegacyColor = Shader.PropertyToID("_Color");
     private static MaterialPropertyBlock coloresCasilla;
@@ -99,8 +102,15 @@ public class Tile_U : MonoBehaviour
         _ => ColorEspecial
     };
 
-    public static string NombreCategoria(Categoria categoria) =>
-        categoria == Categoria.Geografia ? "Geografía" : categoria.ToString();
+    public static string NombreCategoria(Categoria categoria) => categoria switch
+    {
+        Categoria.Geografia => T("Geografía", "Geografia", "Geography"),
+        Categoria.Historia => T("Historia", "História", "History"),
+        Categoria.Ciencia => T("Ciencia", "Ciência", "Science"),
+        Categoria.Deportes => T("Deportes", "Desporto", "Sports"),
+        Categoria.Artes => T("Artes", "Artes", "Arts"),
+        _ => categoria.ToString()
+    };
 
     private void OnEnable() => ActualizarColor();
 

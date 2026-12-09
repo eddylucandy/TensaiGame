@@ -103,7 +103,7 @@ public partial class GameManager_U : MonoBehaviour
 
     internal void LocalizarHudInicial()
     {
-        if (dadoUI) dadoUI.MostrarAccionDeTirar(CantidadDados);
+        if (dadoUI) dadoUI.ReiniciarVisor(CantidadDados);
         if (textoTurno) textoTurno.text = T("Tu turno", "O teu turno", "Your turn");
         if (textoPuntuacion) textoPuntuacion.text = $"{Puntos}  0";
     }
@@ -134,6 +134,7 @@ public partial class GameManager_U : MonoBehaviour
 
         NumeroHumanos = humanos;
         CantidadDados = cantidadDados;
+        dadoUI.ReiniciarVisor(CantidadDados);
         dadoUI.PrepararCaras = PrepararCarasDelTurno;
         numeroBots = 4 - humanos;
         fichasPorAsiento = (int[])seleccion.Clone();
@@ -154,7 +155,7 @@ public partial class GameManager_U : MonoBehaviour
         dadoUI.OnRolled = null;
         dadoUI.BloquearDado(true);
         if (thirdPersonCam) thirdPersonCam.SetTarget(jugador.transform, smooth: false);
-        ArrangeAllTiles();
+        ArrangeAllTiles(animar: false);
         StartCoroutine(LoopTurnos());
         return true;
     }
@@ -198,7 +199,6 @@ public partial class GameManager_U : MonoBehaviour
 
             if (PartidaTerminada) yield break;
             turnoEnCurso = true;
-            dadoUI.MostrarAccionDeTirar(CantidadDados);
 
             // Turno del jugador humano
             if (esHumano)
@@ -427,6 +427,7 @@ public partial class GameManager_U : MonoBehaviour
         dadoUI.OnRolled = null;
         dadoUI.OnRollStarted = null;
         dadoUI.BloquearDado(true);
+        dadoUI.ReiniciarVisor(CantidadDados);
         if (bonusUI) bonusUI.OcultarMano();
         string nombre = NombreDeAsiento(asiento);
         int puntos = PuntosDe(peon);
@@ -469,6 +470,7 @@ public partial class GameManager_U : MonoBehaviour
             repetirTirada.Remove(peon);
             Debug.Log($"🔁 {Nombre(peon)} repite tirada.");
 
+            if (dadoUI) dadoUI.ReiniciarVisor(CantidadDadosDelTurno(peon));
             turnoEnCurso = false;
             return;
         }
@@ -483,6 +485,7 @@ public partial class GameManager_U : MonoBehaviour
         inactividad = 0;
         turnoAutomatico = false;
         turnoIndex = (turnoIndex + 1) % turnOrder.Count;
+        if (dadoUI) dadoUI.ReiniciarVisor(CantidadDadosDelTurno(PeonActivo));
     }
 
     // ============================================
@@ -524,12 +527,12 @@ public partial class GameManager_U : MonoBehaviour
     // SECCIÓN 9: POSICIONAMIENTO EN CASILLAS
     // ============================================
 
-    public void ArrangeAllTiles()
+    public void ArrangeAllTiles(bool animar = true)
     {
         var byTile = new Dictionary<Tile_U, List<MovePlayer_U>>();
         foreach (var p in turnOrder)
         {
-            if (p == null) continue;
+            if (p == null || p.EnElAire) continue;
             var t = p.GetCurrentTile();
             if (t == null) continue;
             if (!byTile.TryGetValue(t, out var list))
@@ -541,13 +544,30 @@ public partial class GameManager_U : MonoBehaviour
         }
 
         foreach (var kv in byTile)
-            ArrangeTile(kv.Key, kv.Value);
+            ArrangeTile(kv.Key, kv.Value, animar);
     }
 
-    void ArrangeTile(Tile_U tile, List<MovePlayer_U> peones)
+    internal MovePlayer_U PeonEnCasilla(Tile_U tile)
     {
-        if (tile == null || peones == null || peones.Count == 0) return;
+        if (!tile) return null;
+        foreach (var p in turnOrder)
+            if (p && !p.EnElAire && p.GetCurrentTile() == tile) return p;
+        return null;
+    }
 
+    internal Vector3 ReordenarCasilla(Tile_U tile, MovePlayer_U entrante = null)
+    {
+        if (!tile) return default;
+        var peones = new List<MovePlayer_U>(turnOrder.Count);
+        foreach (var p in turnOrder)
+            if (p && p != entrante && !p.EnElAire && p.GetCurrentTile() == tile) peones.Add(p);
+        if (entrante) peones.Add(entrante);
+        return ArrangeTile(tile, peones, true, entrante);
+    }
+
+    Vector3 ArrangeTile(Tile_U tile, List<MovePlayer_U> peones, bool animar, MovePlayer_U entrante = null)
+    {
+        if (peones.Count == 0) return tile.transform.position;
         peones.Sort((a, b) => a.GetEntityId().CompareTo(b.GetEntityId()));
 
         // El radio inscrito de cada casilla permite compartir los tramos más estrechos.
@@ -558,17 +578,23 @@ public partial class GameManager_U : MonoBehaviour
         Vector3 center = tile.transform.position;
         Vector3 right = tile.transform.right;
         Vector3 forward = tile.transform.forward;
+        Vector3 aterrizaje = center;
 
         for (int i = 0; i < peones.Count && i < pattern.Length; i++)
         {
             var p = peones[i];
-            if (radio > 0f) p.AjustarModelo(factor * Mathf.Min(1f, radio / .24f));
+            p.AjustarModelo(factor, animar);
             Vector2 o = pattern[i];
             Vector3 targetPos = center + right * o.x + forward * o.y;
-            targetPos.y = p.transform.position.y;
-            p.transform.position = targetPos;
-            p.OrientarAlSiguiente();
+            if (p == entrante) aterrizaje = targetPos;
+            else
+            {
+                targetPos.y = p.transform.position.y;
+                p.transform.position = targetPos;
+                p.OrientarAlSiguiente();
+            }
         }
+        return aterrizaje;
     }
 
     Vector2[] ComputeOffsets(int count, float r)

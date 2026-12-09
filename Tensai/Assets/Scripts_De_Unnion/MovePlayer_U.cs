@@ -7,7 +7,7 @@ using System.Text.RegularExpressions;
 /// SOLO mueve. NO resuelve casillas. La resolución la hace GameManager_U
 /// después de un movimiento por dado.
 /// </summary>
-public class MovePlayer_U : MonoBehaviour
+public partial class MovePlayer_U : MonoBehaviour
 {
     [Header("Referencias (opcional)")]
     public DiceController_U dado;
@@ -24,6 +24,7 @@ public class MovePlayer_U : MonoBehaviour
     private bool Finalizada => partida && partida.PartidaTerminada;
     private Transform[] tiles;
     private bool isMoving = false;
+    internal bool EnElAire => isMoving;
 
     /// <summary>
     /// Si true, al aterrizar NO debe resolverse la casilla (lo usa CartaManager
@@ -35,12 +36,7 @@ public class MovePlayer_U : MonoBehaviour
     public Transform modelo;
     [Tooltip("Ángulo del frente de la escultura, medido desde +Z en sus ejes locales.")]
     public float yawFrenteModelo;
-    private Vector3 escalaModelo;
-
-    void Awake()
-    {
-        if (modelo) escalaModelo = modelo.localScale;
-    }
+    void Awake() => PrepararEfectosFicha();
 
     void Start()
     {
@@ -64,11 +60,6 @@ public class MovePlayer_U : MonoBehaviour
     private static int Numero(string nombre) =>
         int.TryParse(Regex.Match(nombre, @"\d+").Value, out int n) ? n : 0;
 
-    public void AjustarModelo(float escala)
-    {
-        if (modelo) modelo.localScale = escalaModelo * escala;
-    }
-
     // --------------------------
     // Mover hacia adelante N
     // --------------------------
@@ -82,8 +73,8 @@ public class MovePlayer_U : MonoBehaviour
 
         for (int i = 0; i < cantidad; i++)
         {
-            currentIndex = (currentIndex + 1) % tiles.Length;
-            yield return JumpTo(tiles[currentIndex].position);
+            int destino = (currentIndex + 1) % tiles.Length;
+            yield return JumpTo(destino, i == cantidad - 1 || (destino == 0 && AvanceNeto + 1 >= tiles.Length));
             AvanceNeto++;
             if (currentIndex == 0 && AvanceNeto >= tiles.Length && partida)
             {
@@ -102,22 +93,11 @@ public class MovePlayer_U : MonoBehaviour
     {
         if (Finalizada || isMoving || tiles == null || tiles.Length == 0 || pasos <= 0) yield break;
 
-        bool dadoEstabaBloqueado = dado != null && dado.EstaBloqueado;
-        if (dado != null) dado.BloquearDado(true);
-
-        for (int i = 0; i < pasos; i++)
-        {
-            currentIndex = (currentIndex - 1 + tiles.Length) % tiles.Length;
-            yield return JumpTo(tiles[currentIndex].position, haciaAtras: true);
-            AvanceNeto--;
-        }
-
-        if (!Finalizada && dado != null) dado.BloquearDado(dadoEstabaBloqueado);
+        int destino = (currentIndex - pasos % tiles.Length + tiles.Length) % tiles.Length;
+        yield return IrACasilla(destino, pasos);
     }
 
-    // --------------------------
-    // Teletransporte animado
-    // --------------------------
+    // Los retrocesos y el regreso a la salida se resuelven en un solo vuelo.
     public IEnumerator IrACasilla(int indiceCasilla, int pasosHaciaAtras = 0)
     {
         if (Finalizada || isMoving || tiles == null || tiles.Length == 0) yield break;
@@ -126,8 +106,7 @@ public class MovePlayer_U : MonoBehaviour
         if (dado != null) dado.BloquearDado(true);
 
         int destino = Mathf.Clamp(indiceCasilla, 0, tiles.Length - 1);
-        currentIndex = destino;
-        yield return JumpTo(tiles[currentIndex].position);
+        yield return JumpTo(destino, parada: true, despedida: true);
         if (pasosHaciaAtras > 0) AvanceNeto -= pasosHaciaAtras;
         else if (destino == 0) AvanceNeto = 0;
 
@@ -159,32 +138,86 @@ public class MovePlayer_U : MonoBehaviour
         transform.rotation = Quaternion.LookRotation(direccion) * Quaternion.Euler(0f, -yawFrenteModelo, 0f);
     }
 
-    IEnumerator JumpTo(Vector3 destino, bool haciaAtras = false)
+    IEnumerator JumpTo(int indice, bool parada, bool despedida = false)
     {
+        bool desdePisoton = isMoving;
+        Tile_U salida = GetCurrentTile();
+        Transform destino = tiles[indice];
+        Tile_U llegada = destino.GetComponent<Tile_U>();
         isMoving = true;
+        if (partida && !desdePisoton) partida.ReordenarCasilla(salida);
 
-        Vector3 start = transform.position;
-        Vector3 end = destino + Vector3.up * alturaBase;
+        Vector3 inicio = transform.position;
+        var objetivoPisoton = !parada && partida ? partida.PeonEnCasilla(llegada) : null;
+        Vector3 centro = objetivoPisoton
+            ? objetivoPisoton.CimaVisible() + Vector3.up * .025f
+            : destino.position + Vector3.up * alturaBase;
+        Vector3 final = centro;
 
-        MirarDireccion(haciaAtras ? tiles[(currentIndex + 1) % tiles.Length].position - destino : end - start);
+        Vector3 direccion = centro - inicio;
+        MirarDireccion(despedida ? -direccion : direccion);
 
-        float t = 0f;
-        while (t < moveDuration)
+        const float prepararAterrizaje = .69f;
+        float altura = desdePisoton ? jumpHeight * .78f : jumpHeight;
+        float duracion = Mathf.Max(.05f, moveDuration * (objetivoPisoton ? .84f : 1f));
+        if (despedida)
         {
-            t += Time.deltaTime;
-            float k = Mathf.Clamp01(t / moveDuration);
+            float distancia = new Vector2(direccion.x, direccion.z).magnitude;
+            altura = Mathf.Clamp(.49f + distancia * .20f, .65f, 1.85f);
+            duracion = Mathf.Clamp(.47f + distancia * .10f, .58f, 1.1f);
+            PrepararCapirotazo(direccion);
+        }
+        float tiempo = 0;
+        bool despego = false, aterrizajePreparado = false;
+        while (true)
+        {
+            float progreso = Mathf.Clamp01(tiempo / duracion);
+            if (parada && !aterrizajePreparado && progreso >= prepararAterrizaje)
+            {
+                aterrizajePreparado = true;
+                if (partida && llegada)
+                    final = partida.ReordenarCasilla(llegada, this) + Vector3.up * alturaBase;
+            }
 
-            Vector3 horizontal = Vector3.Lerp(start, end, k);
-            float vertical = Mathf.Sin(k * Mathf.PI) * jumpHeight;
-
-            transform.position = horizontal + Vector3.up * vertical;
+            float ajuste = Mathf.SmoothStep(0, 1, Mathf.InverseLerp(prepararAterrizaje, 1, progreso));
+            float avance = progreso;
+            if (despedida)
+            {
+                avance += .38f * progreso * (1 - progreso);
+                girarEnVuelo = Mathf.SmoothStep(0, 360, Mathf.InverseLerp(0, .88f, progreso));
+            }
+            transform.position = Arco(inicio, centro, avance, altura) + (final - centro) * ajuste;
+            if (!despego && progreso >= .16f && !aterrizajePreparado)
+            {
+                despego = true;
+                AjustarModelo(1, animar: true);
+            }
+            if (progreso >= 1) break;
             yield return null;
+            tiempo += Time.deltaTime;
         }
 
-        transform.position = end;
+        currentIndex = indice;
+        transform.position = final;
+        if (objetivoPisoton)
+        {
+            // El siguiente salto comienza desde la cabeza, manteniendo la ficha en el aire.
+            objetivoPisoton.RecibirPisoton();
+            yield break;
+        }
+
         OrientarAlSiguiente();
         isMoving = false;
+        Aterrizaje(new Vector3(final.x, destino.position.y, final.z));
+        if (despedida)
+        {
+            girarEnVuelo = 0;
+            EmpezarMareo();
+        }
     }
+
+    private static Vector3 Arco(Vector3 a, Vector3 b, float progreso, float altura) =>
+        Vector3.Lerp(a, b, progreso) + Vector3.up * (Mathf.Sin(progreso * Mathf.PI) * altura);
 
     public Tile_U GetCurrentTile()
     {

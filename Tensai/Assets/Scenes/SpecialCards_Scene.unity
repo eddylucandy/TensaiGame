@@ -6231,7 +6231,6 @@ MonoBehaviour:
   minNumber: 1
   maxNumber: 6
   rollDuration: 1
-  interval: 0.05
   botDiceFontSize: 28
   lanzamiento: {fileID: 1906423704}
 --- !u!1 &696981753

@@ -84,20 +84,6 @@ public sealed class LanzamientoDados_U : MonoBehaviour
         }
     }
 
-    internal int SumaVisible()
-    {
-        int total = 0;
-        for (int i = 0; i < activos; i++)
-        {
-            Vector3 arriba = Quaternion.Inverse(dados[i].cuerpo.localRotation) * Vector3.up;
-            int mejor = 0;
-            for (int j = 1; j < Caras.Length; j++)
-                if (Vector3.Dot(arriba, Caras[j]) > Vector3.Dot(arriba, Caras[mejor])) mejor = j;
-            total += mejor + 1;
-        }
-        return total;
-    }
-
     static float Altura(float t, float elevacion)
     {
         if (t < .49f)

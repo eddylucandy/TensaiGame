@@ -27,6 +27,8 @@ public partial class GameManager_U
         {
             case "DobleDado":
                 dobleDado.Add(peon);
+                if (dadoUI && EsperaTiradaDe(peon))
+                    dadoUI.ReiniciarVisor(CantidadDadosDelTurno(peon));
                 break;
             case "ElegirDado":
                 var caras = new string[6];
@@ -130,10 +132,13 @@ public partial class GameManager_U
         aplicar(elegida);
     }
 
+    private int CantidadDadosDelTurno(MovePlayer_U peon) => CantidadDados + (dobleDado.Contains(peon) ? 1 : 0);
+
     private int[] PrepararCarasDelTurno()
     {
         var peon = PeonActivo;
-        int cantidad = CantidadDados + (dobleDado.Remove(peon) ? 1 : 0);
+        int cantidad = CantidadDadosDelTurno(peon);
+        dobleDado.Remove(peon);
         dadoElegido.Remove(peon, out int caraElegida);
         return dadoUI.GenerarCaras(cantidad, caraElegida);
     }

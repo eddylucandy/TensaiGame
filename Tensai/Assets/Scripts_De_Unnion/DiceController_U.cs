@@ -42,9 +42,6 @@ public class DiceController_U : MonoBehaviour
     [Tooltip("Duración de la animación de tirada (jugador y bot)")]
     public float rollDuration = 1f;
 
-    [Tooltip("Intervalo entre cambios de número (más pequeño = animación más rápida)")]
-    public float interval = 0.05f;
-
     // ============================================
     // SECCIÓN 3: CONFIGURACIÓN VISUAL DEL BOT
     // ============================================
@@ -74,12 +71,14 @@ public class DiceController_U : MonoBehaviour
 
     void Start()
     {
+        if (diceText) diceText.text = "–";
         if (diceButton != null)
             diceButton.onClick.AddListener(RollDice);
     }
 
-    internal void MostrarAccionDeTirar(int cantidad)
+    internal void ReiniciarVisor(int cantidad)
     {
+        if (diceText) diceText.text = "–";
         Idioma_U.Etiqueta(diceButton, cantidad == 1
             ? Idioma_U.T("Tirar dado", "Lançar o dado", "Roll die")
             : Idioma_U.T("Tirar dados", "Lançar os dados", "Roll dice"));
@@ -87,8 +86,7 @@ public class DiceController_U : MonoBehaviour
 
     internal void MostrarAvanceLimitado()
     {
-        Idioma_U.Etiqueta(diceButton, Idioma_U.T("Avance limitado", "Avanço limitado", "Limited move"));
-        if (diceText) diceText.text = "1";
+        Idioma_U.Etiqueta(diceButton, Idioma_U.T("Avance: 1", "Avanço: 1", "Move: 1"));
     }
 
     internal int[] GenerarCaras(int cantidad, int caraElegida = 0)
@@ -112,8 +110,8 @@ public class DiceController_U : MonoBehaviour
         if (diceButton) diceButton.interactable = false;
         OnRollStarted?.Invoke();
         int[] caras = PrepararCaras?.Invoke() ?? GenerarCaras(1);
-        yield return Presentar(caras);
         int total = Suma(caras);
+        yield return Presentar(caras, total);
         // El gestor de turnos bloquea la siguiente tirada en el callback.
         isRolling = false;
         OnRolled?.Invoke(total);
@@ -130,9 +128,10 @@ public class DiceController_U : MonoBehaviour
             Canvas canvas = diceText ? diceText.canvas : GetComponentInParent<Canvas>();
             if (canvas) indicadorBot = CrearIndicadorBot(anchor, canvas.rootCanvas);
             int[] caras = PrepararCaras?.Invoke() ?? GenerarCaras(1);
-            yield return Presentar(caras);
+            int total = Suma(caras);
+            yield return Presentar(caras, total);
             if (postDelay > 0f) yield return new WaitForSeconds(postDelay);
-            onRolled?.Invoke(Suma(caras));
+            onRolled?.Invoke(total);
         }
         finally
         {
@@ -154,33 +153,24 @@ public class DiceController_U : MonoBehaviour
         if (indicadorBot) indicadorBot.text = valor;
     }
 
-    IEnumerator Presentar(int[] caras)
+    IEnumerator Presentar(int[] caras, int total)
     {
-        float duracion = Mathf.Max(0, rollDuration);
-        float siguiente = 0f;
-        bool leido = false;
-        int total = Suma(caras);
+        float duracion = Mathf.Max(0f, rollDuration);
+        float rebote = duracion * LanzamientoDados_U.FinDelRebote;
+        Idioma_U.Etiqueta(diceButton, Idioma_U.T("Lanzando…", "A lançar…", "Rolling…"));
+        MostrarNumero("…");
         if (lanzamiento) lanzamiento.Lanzar(caras);
         try
         {
-            for (float tiempo = 0f; tiempo < duracion; tiempo += Time.deltaTime)
+            for (float tiempo = 0f; tiempo < rebote; tiempo += Time.deltaTime)
             {
-                float progreso = tiempo / duracion;
-                if (lanzamiento) lanzamiento.Animar(progreso);
-                if (progreso < LanzamientoDados_U.FinDelRebote && tiempo >= siguiente)
-                {
-                    siguiente = tiempo + Mathf.Max(.025f, interval);
-                    int visible = lanzamiento ? lanzamiento.SumaVisible() : 0;
-                    MostrarNumero(visible > 0 ? visible.ToString() : "…");
-                }
-                if (!leido && progreso >= LanzamientoDados_U.FinDelRebote)
-                {
-                    MostrarResultado(caras, total);
-                    leido = true;
-                }
+                if (lanzamiento) lanzamiento.Animar(tiempo / duracion);
                 yield return null;
             }
-            if (!leido) MostrarResultado(caras, total);
+
+            if (lanzamiento) lanzamiento.Animar(LanzamientoDados_U.FinDelRebote);
+            MostrarResultado(caras, total);
+            yield return new WaitForSeconds(duracion - rebote);
         }
         finally
         {
@@ -191,7 +181,9 @@ public class DiceController_U : MonoBehaviour
     void MostrarResultado(int[] caras, int total)
     {
         MostrarNumero(total.ToString());
-        if (caras.Length > 1) Idioma_U.Etiqueta(diceButton, string.Join(" + ", caras) + " =");
+        Idioma_U.Etiqueta(diceButton, caras.Length > 1
+            ? string.Join(" + ", caras) + " ="
+            : Idioma_U.T("Resultado", "Resultado", "Result"));
     }
 
     void QuitarIndicadorBot()

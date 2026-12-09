@@ -15,6 +15,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
+using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
 public partial class GameManager_U : MonoBehaviour
@@ -79,6 +80,12 @@ public partial class GameManager_U : MonoBehaviour
 
     private int[] fichasPorAsiento;
     private bool esperandoTirada;
+
+    [SerializeField, Min(1)] private float segundosParaTurnoAutomatico = 30f;
+    private float inactividad;
+    private bool turnoAutomatico;
+    private Button[] botonesPregunta;
+    public int CantidadDados { get; private set; } = 1;
     public int NumeroHumanos { get; private set; }
     public MovePlayer_U Ganador { get; private set; }
     public bool PartidaTerminada => Ganador != null;
@@ -96,14 +103,14 @@ public partial class GameManager_U : MonoBehaviour
 
     internal void LocalizarHudInicial()
     {
-        if (dadoUI) Etiqueta(dadoUI.diceButton, T("Tirar dado", "Lançar o dado", "Roll dice"));
+        if (dadoUI) dadoUI.MostrarAccionDeTirar(CantidadDados);
         if (textoTurno) textoTurno.text = T("Tu turno", "O teu turno", "Your turn");
         if (textoPuntuacion) textoPuntuacion.text = $"{Puntos}  0";
     }
 
-    public bool IniciarPartida(int humanos, int[] seleccion)
+    public bool IniciarPartida(int humanos, int[] seleccion, int cantidadDados = 1)
     {
-        if (turnOrder.Count != 0 || humanos < 1 || humanos > 4 || seleccion == null || seleccion.Length != 4)
+        if (cantidadDados < 1 || cantidadDados > 2 || turnOrder.Count != 0 || humanos < 1 || humanos > 4 || seleccion == null || seleccion.Length != 4)
             return false;
         var elegidas = new HashSet<int>(seleccion);
         if (!elegidas.SetEquals(new[] { 0, 1, 2, 3 })) return false;
@@ -122,7 +129,12 @@ public partial class GameManager_U : MonoBehaviour
             piezas[i] = copia.GetComponent<MovePlayer_U>();
         }
 
+        var cartaUI = cartaManager.cartaUI;
+        if (cartaUI) botonesPregunta = new[] { cartaUI.boton1, cartaUI.boton2, cartaUI.boton3 };
+
         NumeroHumanos = humanos;
+        CantidadDados = cantidadDados;
+        dadoUI.PrepararCaras = PrepararCarasDelTurno;
         numeroBots = 4 - humanos;
         fichasPorAsiento = (int[])seleccion.Clone();
         foreach (int id in fichasPorAsiento)
@@ -150,11 +162,6 @@ public partial class GameManager_U : MonoBehaviour
     // ============================================
     // SECCIÓN 4: BUCLE DE TURNOS PRINCIPAL
     // ============================================
-    public void QueueBotBenefit(MovePlayer_U bot, Carta_U carta)
-    {
-        if (PartidaTerminada || !bot || carta == null || !inventario.TryGetValue(bot, out var cartas)) return;
-        if (cartas.Count < maxInventario) cartas.Add(carta);
-    }
     IEnumerator LoopTurnos()
     {
         while (!PartidaTerminada)
@@ -191,6 +198,7 @@ public partial class GameManager_U : MonoBehaviour
 
             if (PartidaTerminada) yield break;
             turnoEnCurso = true;
+            dadoUI.MostrarAccionDeTirar(CantidadDados);
 
             // Turno del jugador humano
             if (esHumano)
@@ -215,6 +223,95 @@ public partial class GameManager_U : MonoBehaviour
 
     string NombreDeAsiento(int asiento) => asiento < NumeroHumanos ? Jugador(asiento + 1) : $"Bot{asiento - NumeroHumanos + 1}";
 
+    void LateUpdate()
+    {
+        if (!Application.isFocused || Time.timeScale <= 0)
+        {
+            inactividad = 0;
+            return;
+        }
+
+        bool huboEntrada = Input.anyKey || Input.touchCount > 0 || Input.mouseScrollDelta.sqrMagnitude > 0;
+        ActualizarTurnoAutomatico(Time.unscaledDeltaTime, huboEntrada);
+    }
+
+    void OnApplicationFocus(bool enfocado) => inactividad = 0;
+    void OnApplicationPause(bool pausa) => inactividad = 0;
+
+    private void ActualizarTurnoAutomatico(float delta, bool huboEntrada)
+    {
+        if (!turnoEnCurso || PartidaTerminada || AsientoActivo < 0 || turnoIndex >= NumeroHumanos)
+            return;
+
+        var opcion = DecisionDelTurno(turnoAutomatico);
+        if (!turnoAutomatico)
+        {
+            if (!opcion || huboEntrada)
+            {
+                inactividad = 0;
+                return;
+            }
+
+            inactividad += delta;
+            if (inactividad < segundosParaTurnoAutomatico) return;
+
+            turnoAutomatico = true;
+            if (textoResultado) textoResultado.text = T("Turno automático", "Turno automático", "Automatic turn");
+            opcion = DecisionDelTurno(true);
+        }
+
+        if (opcion) opcion.onClick.Invoke();
+    }
+
+    private Button DecisionDelTurno(bool alAzar)
+    {
+        var reemplazo = cartaManager.replacementUI;
+        if (reemplazo)
+        {
+            if (Abierto(reemplazo.confirmationCanvas)) return Disponible(reemplazo.noButton);
+            if (Abierto(reemplazo.selectionCanvas)) return Disponible(reemplazo.cancelButton);
+        }
+
+        if (Abierto(panelEleccionEspecial)) return ElegirBoton(opcionesEspeciales, alAzar);
+
+        var cartas = cartaManager.cartaUI;
+        if (cartas && Abierto(cartas.panel))
+        {
+            if (cartas.dorso && cartas.dorso.isActiveAndEnabled) return null;
+            if (Abierto(cartas.bloqueRespuestas)) return ElegirBoton(botonesPregunta, alAzar);
+            if (Abierto(cartas.bloqueBeneficio))
+            {
+                bool hayEspacio = inventario[PeonActivo].Count < maxInventario;
+                return Disponible(hayEspacio ? cartas.btnGuardarBeneficio : cartas.btnDescartarBeneficio);
+            }
+            if (Abierto(cartas.bloquePenalidad)) return Disponible(cartas.btnAceptarPenalidad);
+            return null;
+        }
+
+        if (bonusUI && Abierto(bonusUI.cardExplaining)) return Disponible(bonusUI.btnCerrarPanel);
+        return EsperaTiradaDe(PeonActivo) && !dadoUI.EstaBloqueado ? Disponible(dadoUI.diceButton) : null;
+    }
+
+    private static bool Abierto(GameObject panel) => panel && panel.activeInHierarchy;
+
+    private static Button Disponible(Button boton) =>
+        boton && boton.isActiveAndEnabled && boton.IsInteractable() ? boton : null;
+
+    private static Button ElegirBoton(Button[] opciones, bool alAzar)
+    {
+        if (opciones == null) return null;
+
+        Button elegido = null;
+        int disponibles = 0;
+        foreach (var opcion in opciones)
+        {
+            if (!Disponible(opcion)) continue;
+            if (!alAzar) return opcion;
+            if (Random.Range(0, ++disponibles) == 0) elegido = opcion;
+        }
+        return elegido;
+    }
+
     // ============================================
     // SECCIÓN 5: RESOLUCIÓN DE TURNOS
     // ============================================
@@ -237,11 +334,6 @@ public partial class GameManager_U : MonoBehaviour
 
     IEnumerator TurnoBot(MovePlayer_U bot)
     {
-        // 1) Usar beneficio pendiente (si lo hay) ANTES de tirar
-        yield return StartCoroutine(ApplyPendingBotBenefitIfAny(bot));
-        if (PartidaTerminada) yield break;
-
-        // 2) Ahora sí, tirada normal
         float pre = botPreRollDelay, post = botPostRollDelay;
         int? numero = null;
 
@@ -259,16 +351,6 @@ public partial class GameManager_U : MonoBehaviour
         while (numero == null) yield return null;
         Debug.Log($"🤖 BOT {Nombre(bot)} tira {numero.Value}");
         yield return StartCoroutine(ResolverTurno(bot, numero.Value, false));
-    }
-
-    private IEnumerator ApplyPendingBotBenefitIfAny(MovePlayer_U bot)
-    {
-        var cartas = inventario[bot];
-        if (cartas.Count == 0) yield break;
-        var carta = cartas[0];
-        cartas.RemoveAt(0);
-        yield return cartaManager.EjecutarBeneficioAplicando(bot, carta);
-        ArrangeAllTiles();
     }
 
     IEnumerator ResolverTurno(MovePlayer_U peon, int pasos, bool esHumano)
@@ -345,7 +427,7 @@ public partial class GameManager_U : MonoBehaviour
         dadoUI.OnRolled = null;
         dadoUI.OnRollStarted = null;
         dadoUI.BloquearDado(true);
-        if (bonusUI) bonusUI.SetUsoHabilitado(false);
+        if (bonusUI) bonusUI.OcultarMano();
         string nombre = NombreDeAsiento(asiento);
         int puntos = PuntosDe(peon);
         int ficha = fichasPorAsiento[asiento];
@@ -395,7 +477,13 @@ public partial class GameManager_U : MonoBehaviour
         turnoEnCurso = false;
     }
 
-    void AvanzarTurno() => turnoIndex = (turnoIndex + 1) % turnOrder.Count;
+    void AvanzarTurno()
+    {
+        if (bonusUI) bonusUI.OcultarMano();
+        inactividad = 0;
+        turnoAutomatico = false;
+        turnoIndex = (turnoIndex + 1) % turnOrder.Count;
+    }
 
     // ============================================
     // SECCIÓN 7: EFECTOS DE BENEFICIOS Y PENALIDADES

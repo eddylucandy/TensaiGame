@@ -87,7 +87,7 @@
       "accion": "Inmunidad"
     },
     {
-      "pregunta": "Lanças o dado duas vezes na próxima jogada.",
+      "pregunta": "Acrescentas um dado ao teu próximo lançamento.",
       "accion": "DobleDado"
     },
     {
@@ -95,7 +95,7 @@
       "accion": "TeletransporteAdelante"
     },
     {
-      "pregunta": "Escolhes o resultado do próximo lançamento.",
+      "pregunta": "Escolhes a face de um dado no próximo lançamento.",
       "accion": "ElegirDado"
     },
     {

@@ -13,6 +13,8 @@ public partial class GameManager_U
     [SerializeField] private TMP_Text tituloEleccionEspecial;
     [SerializeField] private Button[] opcionesEspeciales;
 
+    internal Button[] OpcionesDeEfecto => opcionesEspeciales;
+
     private readonly HashSet<MovePlayer_U> dobleDado = new();
     private readonly HashSet<MovePlayer_U> proteccion = new();
     private readonly Dictionary<MovePlayer_U, int> dadoElegido = new();
@@ -29,7 +31,7 @@ public partial class GameManager_U
             case "ElegirDado":
                 var caras = new string[6];
                 for (int i = 0; i < caras.Length; ++i) caras[i] = (i + 1).ToString();
-                yield return ElegirOpcion(peon, T("Elige el resultado del dado", "Escolhe o resultado do dado", "Choose the dice result"), caras,
+                yield return ElegirOpcion(peon, T("Elige una cara del dado", "Escolhe uma face do dado", "Choose a die face"), caras,
                     i => dadoElegido[peon] = i + 1);
                 break;
             case "Inmunidad":
@@ -66,7 +68,8 @@ public partial class GameManager_U
     {
         bool robo = accion == "RobarCarta";
         var candidatos = turnOrder.FindAll(p => p != peon && (!robo || inventario[p].Count > 0));
-        if (candidatos.Count == 0 || (robo && inventario[peon].Count >= maxInventario)) yield break;
+        bool esHumano = turnOrder.IndexOf(peon) < NumeroHumanos;
+        if (candidatos.Count == 0 || (robo && esHumano && inventario[peon].Count >= maxInventario)) yield break;
         MovePlayer_U otro = candidatos[0];
         if (accion == "IntercambiaUltimo")
         {
@@ -82,9 +85,17 @@ public partial class GameManager_U
         {
             var cartas = inventario[otro];
             int indice = UnityEngine.Random.Range(0, cartas.Count);
-            inventario[peon].Add(cartas[indice]);
+            var carta = cartas[indice];
             cartas.RemoveAt(indice);
-            cartaManager.ActualizarUIStorage();
+            if (esHumano)
+            {
+                inventario[peon].Add(carta);
+                cartaManager.ActualizarUIStorage();
+            }
+            else
+            {
+                yield return cartaManager.EjecutarBeneficioAplicando(peon, carta);
+            }
         }
         else
         {
@@ -119,22 +130,24 @@ public partial class GameManager_U
         aplicar(elegida);
     }
 
+    private int[] PrepararCarasDelTurno()
+    {
+        var peon = PeonActivo;
+        int cantidad = CantidadDados + (dobleDado.Remove(peon) ? 1 : 0);
+        dadoElegido.Remove(peon, out int caraElegida);
+        return dadoUI.GenerarCaras(cantidad, caraElegida);
+    }
+
     private int AjustarTirada(MovePlayer_U peon, int pasos)
     {
         protegidoEnEstaTirada = proteccion.Remove(peon) ? peon : null;
-        if (dadoElegido.TryGetValue(peon, out int elegido))
-        {
-            pasos = elegido;
-            dadoElegido.Remove(peon);
-        }
-        if (dobleDado.Remove(peon)) pasos += UnityEngine.Random.Range(1, 7);
         if (movimientoLimitado.TryGetValue(peon, out int restantes))
         {
             pasos = 1;
+            if (dadoUI) dadoUI.MostrarAvanceLimitado();
             if (restantes == 1) movimientoLimitado.Remove(peon);
             else movimientoLimitado[peon] = restantes - 1;
         }
-        if (dadoUI && dadoUI.diceText) dadoUI.diceText.text = pasos.ToString();
         return pasos;
     }
 

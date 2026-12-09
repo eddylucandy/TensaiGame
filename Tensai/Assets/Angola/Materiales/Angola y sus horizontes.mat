@@ -23,14 +23,6 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-    - _Costa:
-        m_Texture: {fileID: 2800000, guid: 8d7a6103193c598c8dfca79ea94f4015, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-    - _Tierra:
-        m_Texture: {fileID: 2800000, guid: b7acf58a685050b2a5d927b8f1b5d557, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
     - _Panorama:
         m_Texture: {fileID: 2800000, guid: 54c4276893cc5bf4a1c2d98c62782a0e, type: 3}
         m_Scale: {x: 1, y: 1}

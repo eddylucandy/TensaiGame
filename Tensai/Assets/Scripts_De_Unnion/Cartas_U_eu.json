@@ -87,7 +87,7 @@
       "accion": "Inmunidad"
     },
     {
-      "pregunta": "Roll twice on your next turn.",
+      "pregunta": "Add one die to your next roll.",
       "accion": "DobleDado"
     },
     {
@@ -95,7 +95,7 @@
       "accion": "TeletransporteAdelante"
     },
     {
-      "pregunta": "Choose the result of your next roll.",
+      "pregunta": "Choose the face of one die on your next roll.",
       "accion": "ElegirDado"
     },
     {

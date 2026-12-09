@@ -14,11 +14,16 @@ public sealed class PreparacionLocal_U : MonoBehaviour
     static readonly Color32 Oro = new(238, 194, 115, 255), Secundario = new(191, 202, 184, 255);
     static readonly Color32 Casilla = new(44, 64, 58, 255), Borde = new(83, 102, 87, 255);
     readonly int[] eleccion = { -1, -1, -1, -1 };
-    readonly List<Button> controles = new();
+    readonly List<Selectable> controles = new();
 
     GameManager_U juego;
     static readonly string[] Idiomas = { "Español", "Português (Angola)", "English" };
     [SerializeField] CameraSwitcher_U vistas;
+    [Header("Ayuda de turno")]
+    [SerializeField] Sprite manoGuia;
+    [SerializeField, Min(1f)] float segundosHastaAyuda = 8f;
+    bool ayudaActivada = true;
+    int cantidadDados = 1;
     bool idiomaElegido, falloIdioma;
     GameManager_U.DificultadBot dificultad;
     string ganador;
@@ -31,7 +36,7 @@ public sealed class PreparacionLocal_U : MonoBehaviour
     int anchoPantalla, altoPantalla, humanos = 1, asiento = -1;
     bool apaisado, terminado, falloInicio;
     float ancho, alto, margen;
-    Button foco;
+    Selectable foco;
 
     void Awake()
     {
@@ -81,7 +86,7 @@ public sealed class PreparacionLocal_U : MonoBehaviour
         margen = apaisado ? 30 : 22;
         if (ganador != null) alto = 415;
         else if (!idiomaElegido) alto = falloIdioma ? 350 : 309;
-        else if (asiento < 0) alto = humanos < 4 ? 495 : 412;
+        else if (asiento < 0) alto = humanos < 4 ? 636 : 553;
         else alto = (apaisado ? 364 : 502) + (falloInicio ? 36 : 0);
         escala.scaleFactor = Mathf.Max(.1f, Mathf.Min(1.42f, r.width / (ancho + 24), r.height / (alto + 24)));
         Dibujar();
@@ -191,6 +196,21 @@ public sealed class PreparacionLocal_U : MonoBehaviour
                 Texto(boton.transform, "Nivel", niveles[i], 2, 0, celda - 4, 43, 18, seleccionado ? Fondo : Papel, TextAlignmentOptions.Center, true);
             }
         }
+        float yDados = alto - 217;
+        Texto(panel, "Dados", T("Dados por tirada", "Dados por lançamento", "Dice per roll"),
+            margen, yDados, interior, 25, 18, Papel, TextAlignmentOptions.MidlineLeft, true);
+        float anchoOpcion = (interior - 8) / 2;
+        for (int i = 1; i <= 2; i++)
+        {
+            int cantidad = i;
+            bool activo = cantidadDados == cantidad;
+            string nombre = cantidad == 1 ? T("Un dado", "Um dado", "One die") : T("Dos dados", "Dois dados", "Two dice");
+            var b = Boton(panel, nombre, margen + (i - 1) * (anchoOpcion + 8), yDados + 29, anchoOpcion, 42,
+                activo ? Oro : Casilla, () => { cantidadDados = cantidad; Dibujar(); });
+            Texto(b.transform, "Opción", nombre, 2, 0, anchoOpcion - 4, 42, 18, activo ? Fondo : Papel,
+                TextAlignmentOptions.Center, true);
+        }
+        DibujarCasillaAyuda(interior);
         const float anchoIdioma = 114;
         Accion(T("Idioma", "Língua", "Language"), margen, alto - 68, anchoIdioma, false, () =>
         {
@@ -199,6 +219,48 @@ public sealed class PreparacionLocal_U : MonoBehaviour
         });
         Accion(T("Elegir fichas", "Escolher peças", "Choose pieces"), margen + anchoIdioma + 8,
             alto - 68, interior - anchoIdioma - 8, true, () => IrA(0));
+    }
+
+    void DibujarCasillaAyuda(float interior)
+    {
+        var fila = Caja(panel, "Ayuda durante el turno", margen, alto - 135, interior, 54);
+        var fondo = Pintar(fila, Casilla, true, true);
+        var toggle = fila.gameObject.AddComponent<Toggle>();
+        toggle.targetGraphic = fondo;
+        toggle.toggleTransition = Toggle.ToggleTransition.None;
+        controles.Add(toggle);
+        var borde = Caja(fila, "Casilla", 13, 14, 26, 26);
+        Pintar(borde, Oro);
+        var centro = Pintar(Caja(borde, "Interior", 2, 2, 22, 22), Fondo);
+        // La marca es geometría de UI para que también se lea con las fuentes del juego.
+        var marca = CrearRect("Marca", borde);
+        Estirar(marca);
+        var trazo = Caja(marca, "Trazo corto", 5, 14, 8, 3);
+        trazo.pivot = Vector2.one * .5f;
+        trazo.anchoredPosition = new Vector2(8, -15);
+        trazo.localRotation = Quaternion.Euler(0, 0, -44);
+        Pintar(trazo, Fondo, false);
+        trazo = Caja(marca, "Trazo largo", 9, 11, 14, 3);
+        trazo.pivot = Vector2.one * .5f;
+        trazo.anchoredPosition = new Vector2(15, -12);
+        trazo.localRotation = Quaternion.Euler(0, 0, 48);
+        Pintar(trazo, Fondo, false);
+        Texto(fila, "Nombre", T("Ayuda durante el turno", "Ajuda durante o turno", "Turn hints"),
+            52, 4, interior - 62, 25, 18, Papel, TextAlignmentOptions.MidlineLeft, true);
+        string demora = segundosHastaAyuda.ToString("0.#");
+        Texto(fila, "Descripción", T($"Tras {demora} s sin actividad, una mano te indica qué pulsar.",
+            $"Após {demora} s sem actividade, uma mão indica onde carregar.",
+            $"After {demora} s of inactivity, a hand shows what to press."),
+            52, 28, interior - 62, 22, 14, Secundario, TextAlignmentOptions.MidlineLeft);
+        void Mostrar(bool activa)
+        {
+            ayudaActivada = activa;
+            centro.color = activa ? Oro : Fondo;
+            marca.gameObject.SetActive(activa);
+        }
+        toggle.SetIsOnWithoutNotify(ayudaActivada);
+        Mostrar(ayudaActivada);
+        toggle.onValueChanged.AddListener(Mostrar);
     }
 
     void DibujarFichas()
@@ -269,12 +331,14 @@ public sealed class PreparacionLocal_U : MonoBehaviour
         for (int pieza = 0; pieza < 4; pieza++)
             if (Array.IndexOf(orden, pieza, 0, humanos) < 0) orden[siguiente++] = pieza;
         if (humanos < 4) juego.dificultadBots = dificultad;
-        if (!juego.IniciarPartida(humanos, orden))
+        if (!juego.IniciarPartida(humanos, orden, cantidadDados))
         {
             falloInicio = true;
             AjustarALaPantalla();
             return;
         }
+        if (ayudaActivada && manoGuia)
+            juego.gameObject.AddComponent<AyudaDeTurno_U>().Iniciar(juego, manoGuia, marco, segundosHastaAyuda);
         terminado = true;
         pantalla.gameObject.SetActive(false);
         enabled = false;
@@ -360,10 +424,10 @@ public sealed class PreparacionLocal_U : MonoBehaviour
         }
     }
 
-    Button Vecino(Button b, Vector2 dir)
+    Selectable Vecino(Selectable b, Vector2 dir)
     {
         Vector2 centro = ((RectTransform)b.transform).TransformPoint(((RectTransform)b.transform).rect.center);
-        Button mejor = null;
+        Selectable mejor = null;
         float max = 0;
         foreach (var otro in controles)
         {

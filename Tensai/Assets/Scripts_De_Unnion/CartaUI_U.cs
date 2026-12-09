@@ -414,7 +414,7 @@ public class CartaUI_U : MonoBehaviour
     }
 
     // ---- versiones “auto” para BOT ----
-    public void MostrarBeneficioBotAutoGuardar(Carta_U carta, float delaySeg, Action onCerrado)
+    public void MostrarBeneficioBotAutoUsar(Carta_U carta, float delaySeg, Action onCerrado)
     {
         Cerrar();
         modoActual = Modo.Beneficio;
@@ -425,7 +425,9 @@ public class CartaUI_U : MonoBehaviour
 
         if (bloqueBeneficio)   bloqueBeneficio.SetActive(true);
 
-        // desactivar clicks y resaltar GUARDAR
+        Etiqueta(btnGuardarBeneficio, Usar);
+        if (ayudaBeneficio) ayudaBeneficio.text = T("El bot usa la carta ahora.",
+            "O bot usa a carta agora.", "The bot plays the card now.");
         if (btnGuardarBeneficio)   { btnGuardarBeneficio.interactable = false;   if (btnGuardarBeneficio.targetGraphic)   btnGuardarBeneficio.targetGraphic.color = colorResalteBot; }
         if (btnDescartarBeneficio) { btnDescartarBeneficio.interactable = false; }
 

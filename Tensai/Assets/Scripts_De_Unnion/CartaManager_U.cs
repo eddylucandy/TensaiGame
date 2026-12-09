@@ -8,7 +8,7 @@ using System.Collections.Generic;
 /// - Muestra UI con CartaUI_U.
 /// - Para efectos que mueven al peón, usa "modo silencioso" (no dispara nuevas cartas):
 ///   envuelve el movimiento con ignoreLandingEffects en MovePlayer_U.
-/// - Los bots: guardan SIEMPRE beneficios y aceptan SIEMPRE penalidades con resaltado y delay.
+/// - Los bots aplican las cartas especiales cuando las reciben.
 /// </summary>
 public class CartaManager_U : MonoBehaviour
 {
@@ -48,22 +48,25 @@ public class CartaManager_U : MonoBehaviour
     public List<Carta_U> storage = new();
     public int maxStorage = 3;
     private MovePlayer_U propietario;
-    private List<Carta_U> manoEnPantalla;
+    private bool manoHumana;
     private bool usandoCarta;
 
     public void VincularInventario(MovePlayer_U peon, List<Carta_U> mano, bool esHumano)
     {
         propietario = peon;
         storage = mano;
-        if (bonusUI)
+        manoHumana = esHumano;
+        if (!bonusUI) return;
+
+        if (esHumano)
         {
             bonusUI.SetUsoHabilitado(false);
-            if (esHumano)
-            {
-                manoEnPantalla = mano;
-                bonusUI.MostrarPropietario(peon, gameManager.AsientoActivo + 1);
-                ActualizarUIStorage();
-            }
+            bonusUI.MostrarPropietario(peon, gameManager.AsientoActivo + 1);
+            ActualizarUIStorage();
+        }
+        else
+        {
+            bonusUI.OcultarMano();
         }
     }
 
@@ -208,19 +211,14 @@ public class CartaManager_U : MonoBehaviour
         }
         else
         {
-            // BOT: visualizar “Guardar” en amarillo y auto-cerrar
             if (cartaUI != null)
             {
                 bool cerrado = false;
-                cartaUI.MostrarBeneficioBotAutoGuardar(carta, botSpecialDelay, () => cerrado = true);
+                cartaUI.MostrarBeneficioBotAutoUsar(carta, botSpecialDelay, () => cerrado = true);
                 while (!cerrado) yield return null;
             }
 
-            // En lugar de storage del jugador, lo guardamos para ESTE bot
-            if (gameManager != null)
-                gameManager.QueueBotBenefit(pj, carta);
-            else
-                Debug.LogWarning("GameManager_U no asignado en CartaManager_U: no se pudo encolar beneficio del bot.");
+            yield return EjecutarBeneficioAplicando(pj, carta);
         }
     }
 
@@ -404,7 +402,7 @@ public class CartaManager_U : MonoBehaviour
 
     public void ActualizarUIStorage()
     {
-        if (bonusUI && manoEnPantalla != null) bonusUI.ActualizarUI(manoEnPantalla);
+        if (bonusUI && manoHumana) bonusUI.ActualizarUI(storage);
     }
 
     // =========================

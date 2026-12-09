@@ -87,7 +87,7 @@
       "accion": "Inmunidad"
     },
     {
-      "pregunta": "Doble dado en próximo turno",
+      "pregunta": "Añades un dado a tu próxima tirada",
       "accion": "DobleDado"
     },
     {
@@ -95,7 +95,7 @@
       "accion": "TeletransporteAdelante"
     },
     {
-      "pregunta": "Eliges el resultado del próximo dado",
+      "pregunta": "Eliges la cara de un dado en tu próxima tirada",
       "accion": "ElegirDado"
     },
     {

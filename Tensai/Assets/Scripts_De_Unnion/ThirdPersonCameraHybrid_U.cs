@@ -25,6 +25,17 @@ public class ThirdPersonCameraHybrid_U : MonoBehaviour
     [Range(.55f, 1.8f)] public float zoom = 1f;
 
     private Camera cam;
+    private Vector3 centroDados;
+    private float semianchoDados;
+
+    internal void EncuadrarDados(Vector3 centro, float semiancho)
+    {
+        centroDados = centro;
+        semianchoDados = semiancho;
+    }
+
+    internal void VolverDeLaTirada() => semianchoDados = 0f;
+
     private float currentX, currentY, nivelCasilla;
     private Vector3 focusPoint;
     private Vector2 ultimaPosicion;
@@ -61,7 +72,7 @@ public class ThirdPersonCameraHybrid_U : MonoBehaviour
     void Update()
     {
         // La cámara continúa siguiendo el turno en la miniatura, pero sólo la vista 3D grande recibe gestos.
-        if (!allowUserOrbit || !cam.enabled || cam.targetTexture || !target)
+        if (semianchoDados > 0f || !allowUserOrbit || !cam.enabled || cam.targetTexture || !target)
         {
             TerminarArrastre();
             return;
@@ -123,6 +134,15 @@ public class ThirdPersonCameraHybrid_U : MonoBehaviour
 
     void LateUpdate()
     {
+        if (semianchoDados > 0f && !cam.targetTexture)
+        {
+            var angulo = Quaternion.Euler(47f, 15f, 0f);
+            float anchoVisible = Mathf.Tan(.5f * cam.fieldOfView * Mathf.Deg2Rad) * cam.aspect;
+            float distancia = Mathf.Max(6.25f, (semianchoDados + .65f) / Mathf.Max(.05f, anchoVisible));
+            Vector3 mirada = centroDados + Vector3.up * .64f;
+            transform.SetPositionAndRotation(mirada - angulo * Vector3.forward * distancia, angulo);
+            return;
+        }
         if (!target) return;
         if (!IsTraveling)
         {

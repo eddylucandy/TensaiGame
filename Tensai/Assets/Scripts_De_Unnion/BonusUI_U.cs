@@ -6,7 +6,7 @@ using TMPro;
 using System.Collections.Generic;
 
 /// <summary>
-/// UI de cartas bonus almacenadas (sólo info siempre; usar sólo en tu turno y antes de tirar).
+/// Muestra las cartas guardadas del jugador humano que tiene el turno.
 /// </summary>
 public class BonusUI_U : MonoBehaviour
 {
@@ -29,6 +29,10 @@ public class BonusUI_U : MonoBehaviour
     private int cartaSeleccionadaIndex = -1;
     private TextMeshProUGUI tituloMano;
     private int numeroJugador;
+    private Transform bandeja;
+    private List<Carta_U> manoVisible;
+    private RectTransform nube, picoNube, origenNube;
+    private TMP_Text textoNube;
 
     /// <summary>
     /// Candado de uso: TRUE solo en tu turno y antes de tirar el dado.
@@ -42,9 +46,29 @@ public class BonusUI_U : MonoBehaviour
         storageSlots.Add(storageCard3);
 
         CrearTituloMano();
-        foreach (var slot in storageSlots)
-            if (slot) slot.SetActive(false);
-        CerrarPanelExplicacion();
+        for (int i = 0; i < storageSlots.Count; i++)
+        {
+            var slot = storageSlots[i];
+            if (!slot) continue;
+            var boton = slot.AddComponent<PulsacionCarta_U>();
+
+            int indice = i;
+            boton.onClick.AddListener(() =>
+            {
+                if (manoVisible != null && indice < manoVisible.Count)
+                    MostrarInfoCarta(indice, manoVisible[indice]);
+            });
+
+            var rect = (RectTransform)slot.transform;
+            boton.Configurar(
+                () =>
+                {
+                    if (manoVisible != null && indice < manoVisible.Count)
+                        MostrarNube(rect, manoVisible[indice].pregunta);
+                },
+                () => OcultarNube(rect));
+        }
+        OcultarMano();
 
         if (btnUsarCarta != null)
         {
@@ -62,7 +86,7 @@ public class BonusUI_U : MonoBehaviour
     private void CrearTituloMano()
     {
         if (!storageCard1) return;
-        var bandeja = storageCard1.transform.parent;
+        bandeja = storageCard1.transform.parent;
         var fondo = new GameObject("Cabecera del inventario", typeof(RectTransform), typeof(Image));
         var rect = (RectTransform)fondo.transform;
         rect.SetParent(bandeja, false);
@@ -99,7 +123,20 @@ public class BonusUI_U : MonoBehaviour
         if (!gameObject.activeSelf) gameObject.SetActive(true);
         jugador = peon;
         numeroJugador = numero;
+        if (bandeja) bandeja.gameObject.SetActive(true);
         if (tituloMano) tituloMano.transform.parent.gameObject.SetActive(true);
+    }
+
+    public void OcultarMano()
+    {
+        manoVisible = null;
+        jugador = null;
+        puedeUsarAhora = false;
+        CerrarPanelExplicacion();
+        OcultarNube();
+        foreach (var slot in storageSlots)
+            if (slot) slot.SetActive(false);
+        if (bandeja) bandeja.gameObject.SetActive(false);
     }
 
     /// <summary>
@@ -119,6 +156,8 @@ public class BonusUI_U : MonoBehaviour
     public void ActualizarUI(List<Carta_U> cartas)
     {
         CerrarPanelExplicacion();
+        OcultarNube();
+        manoVisible = cartas;
         if (tituloMano) tituloMano.text = $"{Jugador(numeroJugador)} · {T("Cartas", "Cartas", "Cards")} {cartas.Count}/{storageSlots.Count}";
         foreach (var slot in storageSlots)
             if (slot) slot.SetActive(false);
@@ -134,19 +173,75 @@ public class BonusUI_U : MonoBehaviour
             {
                 txt.text = ResumenCarta(cartas[i]);
             }
-
-            if (!slot.TryGetComponent<Button>(out var boton))
-                boton = slot.AddComponent<Button>();
-            int index = i;
-            boton.onClick.RemoveAllListeners();
-            boton.onClick.AddListener(() =>
-            {
-                if (index < cartas.Count) MostrarInfoCarta(index, cartas[index]);
-            });
-
-            var trigger = slot.GetComponent<EventTrigger>();
-            if (trigger != null) Destroy(trigger);
         }
+    }
+
+    private void MostrarNube(RectTransform origen, string descripcion)
+    {
+        if (cardExplaining && cardExplaining.activeSelf) return;
+        if (!nube) CrearNube();
+
+        origenNube = origen;
+        var lienzo = (RectTransform)nube.parent;
+        Rect area = lienzo.rect;
+        float ancho = Mathf.Min(238, area.width - 24);
+        float alto = Mathf.Max(46, textoNube.GetPreferredValues(descripcion, ancho - 22, 0).y + 20);
+        nube.sizeDelta = new Vector2(ancho, alto);
+        textoNube.text = descripcion;
+
+        Rect carta = origen.rect;
+        Vector2 borde = lienzo.InverseTransformPoint(origen.TransformPoint(new Vector3(carta.xMax, carta.center.y, 0)));
+        float centroY = Mathf.Clamp(borde.y, area.yMin + alto / 2 + 6, area.yMax - alto / 2 - 6);
+        float izquierda = Mathf.Min(borde.x + 10, area.xMax - ancho - 6);
+        nube.anchoredPosition = new Vector2(izquierda - area.xMin, centroY - area.yMin);
+        picoNube.anchoredPosition = new Vector2(1, Mathf.Clamp(borde.y - centroY, -alto / 2 + 10, alto / 2 - 10));
+        nube.SetAsLastSibling();
+        nube.gameObject.SetActive(true);
+    }
+
+    private void OcultarNube(RectTransform origen = null)
+    {
+        if (!nube || (origen && origen != origenNube)) return;
+        nube.gameObject.SetActive(false);
+        origenNube = null;
+    }
+
+    private void CrearNube()
+    {
+        var fondo = new GameObject("Nube de carta", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        nube = fondo.rectTransform;
+        nube.SetParent(transform, false);
+        nube.anchorMin = nube.anchorMax = Vector2.zero;
+        nube.pivot = new Vector2(0, .5f);
+        fondo.color = new Color32(255, 244, 219, 255);
+        fondo.raycastTarget = false;
+        if (cardExplaining && cardExplaining.TryGetComponent<Image>(out var marco) && marco.type == Image.Type.Sliced)
+        {
+            fondo.sprite = marco.sprite;
+            fondo.type = Image.Type.Sliced;
+        }
+
+        var pico = new GameObject("Pico", typeof(RectTransform), typeof(Image)).GetComponent<Image>();
+        picoNube = pico.rectTransform;
+        picoNube.SetParent(nube, false);
+        picoNube.anchorMin = picoNube.anchorMax = new Vector2(0, .5f);
+        picoNube.sizeDelta = new Vector2(12, 12);
+        picoNube.localRotation = Quaternion.Euler(0, 0, 45);
+        pico.color = fondo.color;
+        pico.raycastTarget = false;
+
+        textoNube = new GameObject("Efecto", typeof(RectTransform), typeof(TextMeshProUGUI)).GetComponent<TextMeshProUGUI>();
+        var texto = textoNube.rectTransform;
+        texto.SetParent(nube, false);
+        texto.anchorMin = Vector2.zero;
+        texto.anchorMax = Vector2.one;
+        texto.offsetMin = new Vector2(11, 10);
+        texto.offsetMax = new Vector2(-11, -10);
+        if (cardExplainingText) textoNube.font = cardExplainingText.font;
+        textoNube.fontSize = 16;
+        textoNube.color = new Color32(36, 51, 45, 255);
+        textoNube.alignment = TextAlignmentOptions.MidlineLeft;
+        textoNube.raycastTarget = false;
     }
 
     internal static string ResumenCarta(Carta_U carta)
@@ -159,7 +254,7 @@ public class BonusUI_U : MonoBehaviour
             "RepiteTurno" => T("Repite turno", "Repete o turno", "Extra turn"),
             "Intercambia" => T("Intercambiar", "Trocar de posição", "Swap places"),
             "Inmunidad" => T("Inmunidad", "Imunidade", "Immunity"),
-            "DobleDado" => T("Doble dado", "Dado duplo", "Double roll"),
+            "DobleDado" => T("Dado extra", "Dado extra", "Extra die"),
             "TeletransporteAdelante" => T("Teletransporte+", "Teletransporte +", "Teleport forward"),
             "ElegirDado" => T("Elegir dado", "Escolher o dado", "Choose roll"),
             "RobarCarta" => T("Robar carta", "Roubar carta", "Steal a card"),
@@ -174,6 +269,7 @@ public class BonusUI_U : MonoBehaviour
 
     private void MostrarInfoCarta(int index, Carta_U carta)
     {
+        OcultarNube();
         cartaSeleccionadaIndex = index;
         Etiqueta(btnUsarCarta, Usar);
         Etiqueta(btnCerrarPanel, Idioma_U.Cerrar);

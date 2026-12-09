@@ -5150,6 +5150,24 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 592473431}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1001 &1958073110
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1252307107}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 87e22e4fe76174eff807afab2c644645, type: 3}
+--- !u!4 &1958073111 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6249176402862568652, guid: 87e22e4fe76174eff807afab2c644645, type: 3}
+  m_PrefabInstance: {fileID: 1958073110}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &596458199
 GameObject:
   m_ObjectHideFlags: 0
@@ -6214,8 +6232,8 @@ MonoBehaviour:
   maxNumber: 6
   rollDuration: 1
   interval: 0.05
-  botDiceYOffset: 0.97
-  botDiceFontSize: 1.4
+  botDiceFontSize: 28
+  lanzamiento: {fileID: 1906423704}
 --- !u!1 &696981753
 GameObject:
   m_ObjectHideFlags: 0
@@ -8273,6 +8291,8 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::PreparacionLocal_U
   vistas: {fileID: 18534674}
+  manoGuia: {fileID: 21300000, guid: 8e6448528d8957bd92a98adc72f1ef72, type: 3}
+  segundosHastaAyuda: 8
 --- !u!1 &955508355
 GameObject:
   m_ObjectHideFlags: 0
@@ -9981,6 +10001,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1103535011}
+  - component: {fileID: 1906423704}
   m_Layer: 0
   m_Name: "Centro de c\xE1mara"
   m_TagString: Untagged
@@ -9988,6 +10009,21 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &1906423704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1103535010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b776e05583f246ce8fe84afb542a5917, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LanzamientoDados_U
+  modelo: {fileID: 7693046838398159167, guid: 5b35a335d07be4808a4f8a775f3aa106, type: 3}
+  sombra: {fileID: 21300000, guid: 0dd7ca70c70284e0786fa2df7b5a167d, type: 3}
+  vistas: {fileID: 18534674}
 --- !u!4 &1103535011
 Transform:
   m_ObjectHideFlags: 0
@@ -10877,6 +10913,7 @@ Transform:
   - {fileID: 136141626}
   - {fileID: 1103535011}
   - {fileID: 592473432}
+  - {fileID: 1958073111}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1256411941
@@ -15011,7 +15048,7 @@ Camera:
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 4294967039
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 8400000, guid: 2761ba092ce2beb42b92587e6004f82f, type: 2}
   m_TargetDisplay: 0

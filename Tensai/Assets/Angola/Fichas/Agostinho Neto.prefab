@@ -44,7 +44,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ead973b549e504395805b2ba80028d7e, type: 3}
   m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::MovePlayer_U
+  m_EditorClassIdentifier: Assembly-CSharp::MovePlayer
   dado: {fileID: 0}
   jumpHeight: 1.5
   moveDuration: 0.5

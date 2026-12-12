@@ -1,0 +1,117 @@
+{
+  "historia": [
+    {
+      "pregunta": "Em que ano o Brasil declarou a independência?",
+      "respuesta1": "1889",
+      "respuesta2": "1922",
+      "respuesta3": "1822",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Que cidade era a capital antes de Brasília?",
+      "respuesta1": "Recife",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "Salvador",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Em que ano Brasília foi inaugurada como capital?",
+      "respuesta1": "1960",
+      "respuesta2": "1945",
+      "respuesta3": "1980",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "Que oceano banha a costa brasileira?",
+      "respuesta1": "Pacífico",
+      "respuesta2": "Índico",
+      "respuesta3": "Atlântico",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Que cidade fica no estado do Amazonas?",
+      "respuesta1": "Curitiba",
+      "respuesta2": "Manaus",
+      "respuesta3": "Porto Alegre",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Em que continente fica o Brasil?",
+      "respuesta1": "América do Sul",
+      "respuesta2": "África",
+      "respuesta3": "Ásia",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "Que grande felino vive na floresta amazónica?",
+      "respuesta1": "Leão",
+      "respuesta2": "Tigre",
+      "respuesta3": "Onça-pintada",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "O que recolhe o seringueiro da seringueira?",
+      "respuesta1": "Sal",
+      "respuesta2": "Látex",
+      "respuesta3": "Néctar",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Que tipo de animal é o boto-cor-de-rosa da Amazónia?",
+      "respuesta1": "Mamífero",
+      "respuesta2": "Peixe",
+      "respuesta3": "Réptil",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "Que desporto praticava Pelé?",
+      "respuesta1": "Voleibol",
+      "respuesta2": "Ténis",
+      "respuesta3": "Futebol",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Que cidade brasileira acolheu os Jogos Olímpicos de 2016?",
+      "respuesta1": "Brasília",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "São Paulo",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Em que desporto competiu Ayrton Senna?",
+      "respuesta1": "Automobilismo",
+      "respuesta2": "Natação",
+      "respuesta3": "Boxe",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "Que ritmo acompanha as escolas do carnaval do Rio?",
+      "respuesta1": "Tango",
+      "respuesta2": "Flamenco",
+      "respuesta3": "Samba",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Que arquiteto desenhou a catedral de Brasília?",
+      "respuesta1": "Frank Gehry",
+      "respuesta2": "Oscar Niemeyer",
+      "respuesta3": "Antoni Gaudí",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Que instrumento guia a roda de capoeira?",
+      "respuesta1": "Berimbau",
+      "respuesta2": "Sitar",
+      "respuesta3": "Clarinete",
+      "respuestaCorrecta": 1
+    }
+  ]
+}

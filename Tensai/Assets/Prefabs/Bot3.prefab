@@ -230,9 +230,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 7924059811637933962}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6c422f69ccb9b6d4581e2b7d5292d4bf, type: 3}
+  m_Script: {fileID: 11500000, guid: ead973b549e504395805b2ba80028d7e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovePlayer
   jumpHeight: 1.5
   moveDuration: 0.5
   currentIndex: 0

@@ -1,0 +1,117 @@
+{
+  "historia": [
+    {
+      "pregunta": "In which year did Brazil declare independence?",
+      "respuesta1": "1889",
+      "respuesta2": "1922",
+      "respuesta3": "1822",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which city was the capital immediately before Brasília?",
+      "respuesta1": "Recife",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "Salvador",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "In which year was Brasília inaugurated as the capital?",
+      "respuesta1": "1960",
+      "respuesta2": "1945",
+      "respuesta3": "1980",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "Which ocean borders Brazil?",
+      "respuesta1": "Pacific",
+      "respuesta2": "Indian",
+      "respuesta3": "Atlantic",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which city is in the state of Amazonas?",
+      "respuesta1": "Curitiba",
+      "respuesta2": "Manaus",
+      "respuesta3": "Porto Alegre",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "On which continent is Brazil?",
+      "respuesta1": "South America",
+      "respuesta2": "Africa",
+      "respuesta3": "Asia",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "Which big cat lives in the Amazon rainforest?",
+      "respuesta1": "Lion",
+      "respuesta2": "Tiger",
+      "respuesta3": "Jaguar",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "What does a rubber tapper collect from the rubber tree?",
+      "respuesta1": "Salt",
+      "respuesta2": "Latex",
+      "respuesta3": "Nectar",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "What kind of animal is the Amazon river dolphin?",
+      "respuesta1": "Mammal",
+      "respuesta2": "Fish",
+      "respuesta3": "Reptile",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "Which sport did Pelé play?",
+      "respuesta1": "Volleyball",
+      "respuesta2": "Tennis",
+      "respuesta3": "Football",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which Brazilian city hosted the 2016 Olympics?",
+      "respuesta1": "Brasília",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "São Paulo",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "In which sport did Ayrton Senna compete?",
+      "respuesta1": "Motor racing",
+      "respuesta2": "Swimming",
+      "respuesta3": "Boxing",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "Which music accompanies Rio’s carnival samba schools?",
+      "respuesta1": "Tango",
+      "respuesta2": "Flamenco",
+      "respuesta3": "Samba",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Who designed the Cathedral of Brasília?",
+      "respuesta1": "Frank Gehry",
+      "respuesta2": "Oscar Niemeyer",
+      "respuesta3": "Antoni Gaudí",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which instrument leads a capoeira roda?",
+      "respuesta1": "Berimbau",
+      "respuesta2": "Sitar",
+      "respuesta3": "Clarinet",
+      "respuestaCorrecta": 1
+    }
+  ]
+}

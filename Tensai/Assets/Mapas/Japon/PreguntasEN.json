@@ -1,0 +1,117 @@
+{
+  "historia": [
+    {
+      "pregunta": "What was Tokyo called before 1868?",
+      "respuesta1": "Nara",
+      "respuesta2": "Kobe",
+      "respuesta3": "Edo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which city was the imperial capital before Tokyo?",
+      "respuesta1": "Sapporo",
+      "respuesta2": "Kyoto",
+      "respuesta3": "Osaka",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "What were the warriors of feudal Japan called?",
+      "respuesta1": "Samurai",
+      "respuesta2": "Vikings",
+      "respuesta3": "Gladiators",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "On which island is Tokyo?",
+      "respuesta1": "Hokkaido",
+      "respuesta2": "Shikoku",
+      "respuesta3": "Honshu",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which of Japan’s four main islands lies farthest north?",
+      "respuesta1": "Shikoku",
+      "respuesta2": "Hokkaido",
+      "respuesta3": "Kyushu",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which ocean lies east of Japan?",
+      "respuesta1": "Pacific",
+      "respuesta2": "Atlantic",
+      "respuesta3": "Indian",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "What type of mountain is Mount Fuji?",
+      "respuesta1": "Iceberg",
+      "respuesta2": "Sand dune",
+      "respuesta3": "Volcano",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "What blooms during sakura season?",
+      "respuesta1": "Pines",
+      "respuesta2": "Cherry trees",
+      "respuesta3": "Olive trees",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "What does a seismometer measure in Japan?",
+      "respuesta1": "Ground motion",
+      "respuesta2": "Rainfall",
+      "respuesta3": "Sunlight",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "Which Japanese sport takes place in a dohyō?",
+      "respuesta1": "Karate",
+      "respuesta2": "Judo",
+      "respuesta3": "Sumo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Which martial art did Jigoro Kano found?",
+      "respuesta1": "Kendo",
+      "respuesta2": "Judo",
+      "respuesta3": "Aikido",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "Which Japanese city hosted the 1972 Winter Olympics?",
+      "respuesta1": "Sapporo",
+      "respuesta2": "Nagano",
+      "respuesta3": "Osaka",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "Which Japanese art involves folding paper?",
+      "respuesta1": "Ikebana",
+      "respuesta2": "Kabuki",
+      "respuesta3": "Origami",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "Who made The Great Wave off Kanagawa?",
+      "respuesta1": "Bashō",
+      "respuesta2": "Hokusai",
+      "respuesta3": "Hiroshige",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "What material is used in ikebana?",
+      "respuesta1": "Flowers and branches",
+      "respuesta2": "Clay",
+      "respuesta3": "Glass",
+      "respuestaCorrecta": 1
+    }
+  ]
+}

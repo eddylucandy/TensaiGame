@@ -1,0 +1,117 @@
+{
+  "historia": [
+    {
+      "pregunta": "¿En qué año declaró Brasil su independencia?",
+      "respuesta1": "1889",
+      "respuesta2": "1922",
+      "respuesta3": "1822",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué ciudad era la capital antes de Brasilia?",
+      "respuesta1": "Recife",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "Salvador",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿En qué año se inauguró Brasilia como capital?",
+      "respuesta1": "1960",
+      "respuesta2": "1945",
+      "respuesta3": "1980",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "¿Qué océano baña la costa brasileña?",
+      "respuesta1": "Pacífico",
+      "respuesta2": "Índico",
+      "respuesta3": "Atlántico",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué ciudad se encuentra en el estado de Amazonas?",
+      "respuesta1": "Curitiba",
+      "respuesta2": "Manaus",
+      "respuesta3": "Porto Alegre",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿En qué continente se encuentra Brasil?",
+      "respuesta1": "América del Sur",
+      "respuesta2": "África",
+      "respuesta3": "Asia",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "¿Qué gran felino vive en la selva amazónica?",
+      "respuesta1": "León",
+      "respuesta2": "Tigre",
+      "respuesta3": "Jaguar",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué obtiene el cauchero del árbol del caucho?",
+      "respuesta1": "Sal",
+      "respuesta2": "Látex",
+      "respuesta3": "Néctar",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué tipo de animal es el delfín rosado del Amazonas?",
+      "respuesta1": "Mamífero",
+      "respuesta2": "Pez",
+      "respuesta3": "Reptil",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "¿Qué deporte practicó Pelé?",
+      "respuesta1": "Voleibol",
+      "respuesta2": "Tenis",
+      "respuesta3": "Fútbol",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué ciudad brasileña acogió los Juegos Olímpicos de 2016?",
+      "respuesta1": "Brasília",
+      "respuesta2": "Rio de Janeiro",
+      "respuesta3": "São Paulo",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿En qué deporte compitió Ayrton Senna?",
+      "respuesta1": "Automovilismo",
+      "respuesta2": "Natación",
+      "respuesta3": "Boxeo",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "¿Qué ritmo acompaña a las escuelas del carnaval de Río?",
+      "respuesta1": "Tango",
+      "respuesta2": "Flamenco",
+      "respuesta3": "Samba",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué arquitecto diseñó la catedral de Brasilia?",
+      "respuesta1": "Frank Gehry",
+      "respuesta2": "Oscar Niemeyer",
+      "respuesta3": "Antoni Gaudí",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué instrumento guía la roda de capoeira?",
+      "respuesta1": "Berimbau",
+      "respuesta2": "Sitar",
+      "respuesta3": "Clarinete",
+      "respuestaCorrecta": 1
+    }
+  ]
+}

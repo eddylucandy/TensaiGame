@@ -1,0 +1,117 @@
+{
+  "historia": [
+    {
+      "pregunta": "¿Cómo se llamaba Tokio antes de 1868?",
+      "respuesta1": "Nara",
+      "respuesta2": "Kobe",
+      "respuesta3": "Edo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué ciudad fue la capital imperial antes de Tokio?",
+      "respuesta1": "Sapporo",
+      "respuesta2": "Kioto",
+      "respuesta3": "Osaka",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Cómo se conoce a los guerreros del Japón feudal?",
+      "respuesta1": "Samuráis",
+      "respuesta2": "Vikingos",
+      "respuesta3": "Gladiadores",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "geografia": [
+    {
+      "pregunta": "¿En qué isla se encuentra Tokio?",
+      "respuesta1": "Hokkaido",
+      "respuesta2": "Shikoku",
+      "respuesta3": "Honshu",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Cuál es la más septentrional de las cuatro islas principales?",
+      "respuesta1": "Shikoku",
+      "respuesta2": "Hokkaido",
+      "respuesta3": "Kyushu",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué océano se encuentra al este de Japón?",
+      "respuesta1": "Pacífico",
+      "respuesta2": "Atlántico",
+      "respuesta3": "Índico",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "ciencia": [
+    {
+      "pregunta": "¿Qué tipo de montaña es el monte Fuji?",
+      "respuesta1": "Icebergue",
+      "respuesta2": "Duna",
+      "respuesta3": "Volcán",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué florece durante la temporada de sakura?",
+      "respuesta1": "Pinos",
+      "respuesta2": "Cerezos",
+      "respuesta3": "Olivos",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué mide un sismómetro en Japón?",
+      "respuesta1": "Movimiento del suelo",
+      "respuesta2": "Lluvia",
+      "respuesta3": "Luz solar",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "deportes": [
+    {
+      "pregunta": "¿Qué deporte japonés se practica en un dohyō?",
+      "respuesta1": "Karate",
+      "respuesta2": "Judo",
+      "respuesta3": "Sumo",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Qué arte marcial fundó Jigoro Kano?",
+      "respuesta1": "Kendo",
+      "respuesta2": "Judo",
+      "respuesta3": "Aikido",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué ciudad japonesa celebró los Juegos de Invierno de 1972?",
+      "respuesta1": "Sapporo",
+      "respuesta2": "Nagano",
+      "respuesta3": "Osaka",
+      "respuestaCorrecta": 1
+    }
+  ],
+  "artes": [
+    {
+      "pregunta": "¿Qué arte japonés consiste en plegar papel?",
+      "respuesta1": "Ikebana",
+      "respuesta2": "Kabuki",
+      "respuesta3": "Origami",
+      "respuestaCorrecta": 3
+    },
+    {
+      "pregunta": "¿Quién creó La gran ola de Kanagawa?",
+      "respuesta1": "Bashō",
+      "respuesta2": "Hokusai",
+      "respuesta3": "Hiroshige",
+      "respuestaCorrecta": 2
+    },
+    {
+      "pregunta": "¿Qué material se utiliza en el arte del ikebana?",
+      "respuesta1": "Flores y ramas",
+      "respuesta2": "Arcilla",
+      "respuesta3": "Vidrio",
+      "respuestaCorrecta": 1
+    }
+  ]
+}
